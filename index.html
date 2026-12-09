@@ -1,345 +1,136 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b10">
-  <meta name="description" content="ORBIT — your corner of the internet.">
-  <title>ORBIT — your space, your style</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <title>ORBIT — Your Space</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-  <div class="ambient ambient-a"></div>
-  <div class="ambient ambient-b"></div>
-
-  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <canvas id="particles"></canvas>
 
   <header class="topbar">
-
-    <a class="brand" href="./">
-      <span class="brand-mark">O</span>
-      ORBIT
-    </a>
-
-    <div class="top-actions">
-
-      <span id="authStatus" class="status-pill">
-        Not signed in
-      </span>
-
-      <button id="openAuth" class="button button-ghost">
-        Sign in
-      </button>
-
-      <button id="signOut" class="button button-ghost hidden">
-        Sign out
-      </button>
-
-    </div>
-
+    <a class="logo" href="./">ORBIT<span>.</span></a>
+    <nav>
+      <a href="./">Home</a>
+      <button id="loginBtn">Login</button>
+      <button id="logoutBtn" class="hidden">Logout</button>
+    </nav>
   </header>
 
-  <main class="shell">
-
-    <section class="hero">
-
-      <div class="eyebrow">
-        <span class="pulse"></span>
-        YOUR SPACE ON THE INTERNET
+  <main>
+    <section id="homeView" class="hero">
+      <div class="badge">✦ YOUR PERSONAL SPACE</div>
+      <h1>Create your own <span>ORBIT.</span></h1>
+      <p>Build a profile that represents you. Customize your background, banner, avatar, colors and particles.</p>
+      <button class="primary" id="getStarted">Get started</button>
+      <div id="profileSearch" class="search">
+        <input id="searchUsername" placeholder="Enter a username to visit">
+        <button id="visitBtn">Visit</button>
       </div>
-
-      <h1>
-        Make the internet<br>
-        <span>feel like yours.</span>
-      </h1>
-
-      <p class="hero-copy">
-        Build a profile that moves with you.
-        Pick your look, add your links, and share
-        your own little corner of ORBIT.
-      </p>
-
-      <div class="hero-actions">
-
-        <button id="heroCreate" class="button button-primary">
-          Create your profile <span>↗</span>
-        </button>
-
-        <button id="browseDemo" class="button button-ghost">
-          View sample profile
-        </button>
-
-      </div>
-
     </section>
 
-    <section class="workspace">
+    <section id="authView" class="panel hidden">
+      <h2 id="authTitle">Create account</h2>
+      <p>Sign in or create your ORBIT account.</p>
+      <input id="email" type="email" placeholder="Email address">
+      <input id="password" type="password" placeholder="Password">
+      <button class="primary full" id="authSubmit">Create account</button>
+      <button class="text-btn" id="switchAuth">Already have an account? Login</button>
+      <button class="text-btn" id="backHome">Back</button>
+      <p id="authMessage"></p>
+    </section>
 
-      <div class="editor-panel panel">
+    <section id="editorView" class="dashboard hidden">
+      <div class="section-heading">
+        <div>
+          <div class="badge">PROFILE STUDIO</div>
+          <h2>Customize your profile</h2>
+        </div>
+        <button class="primary" id="saveProfile">Save profile</button>
+      </div>
 
-        <div class="section-heading">
+      <div class="editor-grid">
+        <div class="panel">
+          <h3>Profile details</h3>
+          <label>Username</label>
+          <input id="username" maxlength="20" placeholder="yourusername">
+          <label>Display name</label>
+          <input id="displayName" maxlength="40" placeholder="Your display name">
+          <label>About me</label>
+          <textarea id="bio" maxlength="300" placeholder="Tell people about yourself..."></textarea>
 
-          <div>
-            <div class="eyebrow">PROFILE STUDIO</div>
-            <h2>Customize your orbit</h2>
+          <label>Profile picture URL</label>
+          <input id="avatarUrl" placeholder="https://example.com/avatar.png">
+
+          <label>Banner image URL</label>
+          <input id="bannerUrl" placeholder="https://example.com/banner.png">
+
+          <label>Background image URL</label>
+          <input id="backgroundUrl" placeholder="https://example.com/background.jpg">
+
+          <label>Accent color</label>
+          <input id="accent" type="color" value="#8b5cf6">
+
+          <label>Theme</label>
+          <select id="theme">
+            <option value="dark">Midnight</option>
+            <option value="purple">Purple</option>
+            <option value="blue">Ocean</option>
+            <option value="red">Crimson</option>
+          </select>
+
+          <label>Particle effect</label>
+          <select id="particleEffect">
+            <option value="stars">Stars</option>
+            <option value="snow">Snow</option>
+            <option value="bubbles">Bubbles</option>
+            <option value="none">None</option>
+          </select>
+
+          <h3>Social links</h3>
+          <label>Discord</label>
+          <input id="discord" placeholder="https://discord.com/users/...">
+          <label>YouTube</label>
+          <input id="youtube" placeholder="https://youtube.com/@...">
+          <label>TikTok</label>
+          <input id="tiktok" placeholder="https://tiktok.com/@...">
+          <label>Instagram</label>
+          <input id="instagram" placeholder="https://instagram.com/...">
+        </div>
+
+        <div class="panel preview-panel">
+          <h3>Live preview</h3>
+          <div id="preview" class="profile-card">
+            <div id="previewBanner" class="card-banner"></div>
+            <img id="previewAvatar" class="avatar" src="" alt="Profile picture">
+            <h2 id="previewName">Your name</h2>
+            <p id="previewBio">Your bio will appear here.</p>
+            <div id="previewLinks" class="social-links"></div>
           </div>
-
-          <span class="live-tag">
-            <span class="pulse"></span>
-            LIVE PREVIEW
-          </span>
-
+          <p class="muted">Your preview updates as you edit.</p>
+          <button class="secondary full" id="copyProfileLink">Copy profile link</button>
         </div>
-
-        <div class="form-grid">
-
-          <label>
-            Username
-            <span class="field-hint">
-              3–20 letters, numbers, _
-            </span>
-            <input id="username" maxlength="20" placeholder="yourname" autocomplete="off">
-          </label>
-
-          <label>
-            Display name
-            <input id="displayName" maxlength="32" placeholder="Your display name">
-          </label>
-
-          <label class="wide">
-            Bio
-            <textarea id="bio" maxlength="160" rows="3" placeholder="A little about you..."></textarea>
-          </label>
-
-          <label class="wide">
-            Avatar image URL
-            <input id="avatarUrl" type="url" placeholder="https://example.com/avatar.png">
-          </label>
-
-          <label class="wide">
-            Banner image URL
-            <input id="bannerUrl" type="url" placeholder="https://example.com/banner.jpg">
-          </label>
-
-          <label class="wide">
-            Background image URL
-            <input id="backgroundUrl" type="url" placeholder="https://example.com/background.jpg">
-          </label>
-
-          <label>
-            Accent theme
-            <select id="theme">
-              <option value="mint">Orbit mint</option>
-              <option value="violet">Violet haze</option>
-              <option value="blue">Electric blue</option>
-              <option value="rose">Rose glow</option>
-            </select>
-          </label>
-
-          <label>
-            Particles
-            <select id="particle">
-              <option value="stars">Floating stars</option>
-              <option value="bubbles">Bubbles</option>
-              <option value="snow">Snowfall</option>
-              <option value="embers">Embers</option>
-              <option value="none">Off</option>
-            </select>
-          </label>
-
-          <label class="wide">
-            Your link
-            <input id="profileLink" readonly value="Sign in and save to get your public link">
-          </label>
-
-        </div>
-
-        <div class="editor-actions">
-
-          <button id="saveProfile" class="button button-primary">
-            Save profile
-          </button>
-
-          <button id="copyLink" class="button button-ghost">
-            Copy profile link
-          </button>
-
-        </div>
-
-        <p id="message" class="message" role="status">
-          Sign in to save your profile.
-        </p>
-
       </div>
-
-      <aside class="preview-column">
-
-        <div class="preview-label">
-          <span>01 / PREVIEW</span>
-          <span>PUBLIC PROFILE</span>
-        </div>
-
-        <article id="profileCard" class="profile-card panel theme-mint">
-
-          <div id="previewBanner" class="profile-banner"></div>
-
-          <div class="profile-content">
-
-            <div class="avatar-wrap">
-
-              <img
-                id="previewAvatar"
-                alt="Profile avatar"
-                src="https://api.dicebear.com/9.x/shapes/svg?seed=orbit"
-              >
-
-              <span class="online-dot"></span>
-
-            </div>
-
-            <div class="profile-name-row">
-
-              <h2 id="previewName">Your Name</h2>
-              <span class="verified">✦</span>
-
-            </div>
-
-            <div id="previewUsername" class="handle">
-              @yourname
-            </div>
-
-            <p id="previewBio" class="preview-bio">
-              Your bio will appear here. Make it yours.
-            </p>
-
-            <div class="profile-divider"></div>
-
-            <div class="profile-meta">
-
-              <span>✧ ORBIT MEMBER</span>
-              <span id="previewParticle">✦ STARS</span>
-
-            </div>
-
-            <div class="preview-link">
-              orbit.page/<b id="previewSlug">yourname</b>
-            </div>
-
-          </div>
-
-        </article>
-
-        <div class="preview-note">
-          Your profile preview updates as you edit.
-        </div>
-
-      </aside>
-
+      <p id="saveMessage"></p>
     </section>
 
-    <section class="public-lookup panel">
-
-      <div>
-
-        <div class="eyebrow">DISCOVER</div>
-
-        <h2>Find an ORBIT profile</h2>
-
-        <p>
-          Have someone's username?
-          Open their public profile.
-        </p>
-
+    <section id="publicView" class="public-view hidden">
+      <div class="public-card" id="publicCard">
+        <div id="publicBanner" class="public-banner"></div>
+        <img id="publicAvatar" class="public-avatar" src="" alt="Profile picture">
+        <h1 id="publicName"></h1>
+        <p id="publicUsername"></p>
+        <p id="publicBio"></p>
+        <div id="publicLinks" class="social-links"></div>
       </div>
-
-      <form id="lookupForm">
-
-        <input
-          id="lookupUsername"
-          placeholder="Enter username"
-          maxlength="20"
-        >
-
-        <button class="button button-primary">
-          Visit profile ↗
-        </button>
-
-      </form>
-
+      <button class="secondary" id="homeBtn">Back to ORBIT</button>
     </section>
-
-    <footer>
-      ORBIT <span>•</span> Your space. Your style.
-      <span class="footer-right">Built for the curious.</span>
-    </footer>
-
   </main>
 
-  <dialog id="authDialog" class="auth-dialog">
-
-    <form method="dialog" class="dialog-close">
-      <button aria-label="Close">×</button>
-    </form>
-
-    <div class="eyebrow">WELCOME TO ORBIT</div>
-
-    <h2>Get in your orbit.</h2>
-
-    <p class="muted">
-      Use an email and password to create an account or sign in.
-    </p>
-
-    <label>
-      Email
-      <input
-        id="authEmail"
-        type="email"
-        autocomplete="email"
-        placeholder="you@example.com"
-      >
-    </label>
-
-    <label>
-      Password
-      <input
-        id="authPassword"
-        type="password"
-        autocomplete="current-password"
-        minlength="6"
-        placeholder="At least 6 characters"
-      >
-    </label>
-
-    <div class="dialog-actions">
-
-      <button id="loginBtn" class="button button-ghost" type="button">
-        Sign in
-      </button>
-
-      <button id="registerBtn" class="button button-primary" type="button">
-        Create account
-      </button>
-
-    </div>
-
-    <p id="authMessage" class="message"></p>
-
-    <p class="tiny-note">
-      Don't put private information such as your school,
-      address, phone number, or full legal name on a public profile.
-    </p>
-
-  </dialog>
+  <footer>ORBIT © 2026 — Create your own space.</footer>
 
   <script type="module" src="script.js"></script>
-
 </body>
-    </html>
+</html>
