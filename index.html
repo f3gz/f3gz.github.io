@@ -1,0 +1,26 @@
+<div style="background:#151515;padding:25px;margin-top:20px;">
+    <h3 style="color:#ff3030;">CONNECTION INFORMATION</h3>
+
+    <p style="color:#888;">YOUR PUBLIC IP ADDRESS</p>
+
+    <h2 id="visitorIP" style="color:white;">
+        DETECTING...
+    </h2>
+
+    <p id="ipStatus" style="color:#777;font-size:12px;">
+        Loading connection information...
+    </p>
+</div>
+
+<script>
+fetch("https://api.ipify.org?format=json")
+.then(response => response.json())
+.then(data => {
+    document.getElementById("visitorIP").textContent = data.ip;
+    document.getElementById("ipStatus").textContent =
+        "CONNECTION INFORMATION LOADED";
+})
+.catch(() => {
+    document.getElementById("visitorIP").textContent = "UNAVAILABLE";
+});
+</script>
