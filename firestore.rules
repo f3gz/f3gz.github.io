@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /profiles/{username} {
+
+      // Anyone can view an individual public profile.
+      // Collection-wide listing is blocked.
+      allow get: if true;
+      allow list: if false;
+
+      function signedIn() {
+        return request.auth != null;
+      }
+
+      function validProfile() {
+
+        return request.resource.data.keys().hasAll([
+          'uid',
+          'username',
+          'displayName',
+          'bio',
+          'avatarUrl',
+          'bannerUrl',
+          'backgroundUrl',
+          'theme',
+          'particle',
+          'createdAt',
+          'updatedAt'
+        ])
+
+        && request.resource.data.keys().hasOnly([
+          'uid',
+          'username',
+          'displayName',
+          'bio',
+          'avatarUrl',
+          'bannerUrl',
+          'backgroundUrl',
+          'theme',
+          'particle',
+          'createdAt',
+          'updatedAt'
+        ])
+
+        && request.resource.data.username == username
+
+        && request.resource.data.username.matches(
+          '^[a-z0-9_]{3,20}$'
+        )
+
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 32
+
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 160
+
+        && request.resource.data.avatarUrl is string
+        && request.resource.data.avatarUrl.size() <= 2048
+
+        && request.resource.data.bannerUrl is string
+        && request.resource.data.bannerUrl.size() <= 2048
+
+        && request.resource.data.backgroundUrl is string
+        && request.resource.data.backgroundUrl.size() <= 2048
+
+        && request.resource.data.theme in [
+          'mint',
+          'violet',
+          'blue',
+          'rose'
+        ]
+
+        && request.resource.data.particle in [
+          'stars',
+          'bubbles',
+          'snow',
+          'embers',
+          'none'
+        ];
+      }
+
+      // Create a profile only when signed in as its owner.
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && validProfile();
+
+      // Only the existing profile owner can edit it.
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && validProfile();
+
+      // Profile deletion is disabled in this version.
+      allow delete: if false;
+
+    }
+  }
+}
