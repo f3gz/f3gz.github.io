@@ -9,24 +9,31 @@ app.use(cors({
 
 app.use(express.json({ limit: "50kb" }));
 
+app.get("/", (req, res) => {
+    res.json({ status: "F3GZ AI backend online" });
+});
+
 app.post("/api/chat", async (req, res) => {
+    const messages = req.body?.messages;
+
+    if (!process.env.REWIND_API_KEY) {
+        return res.status(500).json({
+            error: "Rewind API key is missing from Render."
+        });
+    }
+
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 20) {
+        return res.status(400).json({
+            error: "Invalid message history."
+        });
+    }
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60000);
+
     try {
-        const { messages } = req.body;
-
-        if (!Array.isArray(messages)) {
-            return res.status(400).json({
-                error: "Invalid messages"
-            });
-        }
-
-        if (messages.length > 20) {
-            return res.status(400).json({
-                error: "Too many messages"
-            });
-        }
-
         const response = await fetch(
-            "https://api.rewind.ai/v1/chat/completions",
+            "https://api.rewind.ai/v1/chat/completions/",
             {
                 method: "POST",
                 headers: {
@@ -34,25 +41,46 @@ app.post("/api/chat", async (req, res) => {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    model: "qwen/qwen-2.5-7b-instruct",
-                    messages
-                })
+                    model: "qwen/qwen3.5-9b",
+                    messages: messages,
+                    stream: false
+                }),
+                signal: controller.signal
             }
         );
 
         const data = await response.json();
 
-        res.status(response.status).json(data);
+        if (!response.ok) {
+            console.error("Rewind error:", response.status, data);
+
+            return res.status(response.status).json({
+                error: data.error?.message ||
+                       data.error ||
+                       "Rewind API request failed."
+            });
+        }
+
+        res.json(data);
 
     } catch (error) {
-        console.error("AI error:", error.message);
+        console.error("Backend error:", error.message);
+
+        if (error.name === "AbortError") {
+            return res.status(504).json({
+                error: "Rewind took too long to respond. Please try again."
+            });
+        }
 
         res.status(500).json({
-            error: "AI service unavailable"
+            error: "Unable to connect to Rewind."
         });
+
+    } finally {
+        clearTimeout(timeout);
     }
 });
 
 app.listen(process.env.PORT || 3000, () => {
-    console.log("F3GZ AI backend online");
+    console.log("F3GZ AI backend online.");
 });
