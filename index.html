@@ -5,70 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080a12">
   <title>ORBIT — Your Space</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
   <canvas id="particles"></canvas>
 
   <header class="topbar">
     <a class="logo" href="./">ORBIT<span>.</span></a>
+
     <nav>
       <a href="./">Home</a>
-      <button id="loginBtn">Login</button>
-      <button id="logoutBtn" class="hidden">Logout</button>
+      <button id="loginBtn" type="button"
+        onclick="orbitShowView('authView')">Login</button>
+      <button id="logoutBtn" class="hidden" type="button">Logout</button>
     </nav>
   </header>
 
   <main>
+    <!-- HOME -->
     <section id="homeView" class="hero">
       <div class="badge">✦ YOUR PERSONAL SPACE</div>
+
       <h1>Create your own <span>ORBIT.</span></h1>
-      <p>Build a profile that represents you. Customize your background, banner, avatar, colors and particles.</p>
-      <button class="primary" id="getStarted">Get started</button>
+
+      <p>
+        Build a profile that represents you. Customize your background,
+        banner, avatar, colors and particles.
+      </p>
+
+      <button class="primary" id="getStarted" type="button"
+        onclick="orbitShowView('authView')">
+        Get started
+      </button>
+
       <div id="profileSearch" class="search">
-        <input id="searchUsername" placeholder="Enter a username to visit">
-        <button id="visitBtn">Visit</button>
+        <input id="searchUsername"
+          placeholder="Enter a username to visit">
+        <button id="visitBtn" type="button">Visit</button>
       </div>
     </section>
 
+    <!-- AUTHENTICATION -->
     <section id="authView" class="panel hidden">
       <h2 id="authTitle">Create account</h2>
+
       <p>Sign in or create your ORBIT account.</p>
+
       <input id="email" type="email" placeholder="Email address">
       <input id="password" type="password" placeholder="Password">
-      <button class="primary full" id="authSubmit">Create account</button>
-      <button class="text-btn" id="switchAuth">Already have an account? Login</button>
-      <button class="text-btn" id="backHome">Back</button>
+
+      <button class="primary full" id="authSubmit" type="button">
+        Create account
+      </button>
+
+      <button class="text-btn" id="switchAuth" type="button">
+        Already have an account? Login
+      </button>
+
+      <button class="text-btn" id="backHome" type="button"
+        onclick="orbitShowView('homeView')">
+        Back
+      </button>
+
       <p id="authMessage"></p>
     </section>
 
+    <!-- PROFILE EDITOR -->
     <section id="editorView" class="dashboard hidden">
+
       <div class="section-heading">
         <div>
           <div class="badge">PROFILE STUDIO</div>
           <h2>Customize your profile</h2>
         </div>
-        <button class="primary" id="saveProfile">Save profile</button>
+
+        <button class="primary" id="saveProfile" type="button">
+          Save profile
+        </button>
       </div>
 
       <div class="editor-grid">
+
         <div class="panel">
           <h3>Profile details</h3>
+
           <label>Username</label>
-          <input id="username" maxlength="20" placeholder="yourusername">
+          <input id="username" maxlength="20"
+            placeholder="yourusername">
+
           <label>Display name</label>
-          <input id="displayName" maxlength="40" placeholder="Your display name">
+          <input id="displayName" maxlength="40"
+            placeholder="Your display name">
+
           <label>About me</label>
-          <textarea id="bio" maxlength="300" placeholder="Tell people about yourself..."></textarea>
+          <textarea id="bio" maxlength="300"
+            placeholder="Tell people about yourself..."></textarea>
 
           <label>Profile picture URL</label>
-          <input id="avatarUrl" placeholder="https://example.com/avatar.png">
+          <input id="avatarUrl"
+            placeholder="https://example.com/avatar.png">
 
           <label>Banner image URL</label>
-          <input id="bannerUrl" placeholder="https://example.com/banner.png">
+          <input id="bannerUrl"
+            placeholder="https://example.com/banner.png">
 
           <label>Background image URL</label>
-          <input id="backgroundUrl" placeholder="https://example.com/background.jpg">
+          <input id="backgroundUrl"
+            placeholder="https://example.com/background.jpg">
 
           <label>Accent color</label>
           <input id="accent" type="color" value="#8b5cf6">
@@ -90,47 +134,117 @@
           </select>
 
           <h3>Social links</h3>
+
           <label>Discord</label>
-          <input id="discord" placeholder="https://discord.com/users/...">
+          <input id="discord"
+            placeholder="https://discord.com/users/...">
+
           <label>YouTube</label>
-          <input id="youtube" placeholder="https://youtube.com/@...">
+          <input id="youtube"
+            placeholder="https://youtube.com/@...">
+
           <label>TikTok</label>
-          <input id="tiktok" placeholder="https://tiktok.com/@...">
+          <input id="tiktok"
+            placeholder="https://tiktok.com/@...">
+
           <label>Instagram</label>
-          <input id="instagram" placeholder="https://instagram.com/...">
+          <input id="instagram"
+            placeholder="https://instagram.com/...">
         </div>
 
+        <!-- PREVIEW -->
         <div class="panel preview-panel">
           <h3>Live preview</h3>
+
           <div id="preview" class="profile-card">
             <div id="previewBanner" class="card-banner"></div>
-            <img id="previewAvatar" class="avatar" src="" alt="Profile picture">
+
+            <img id="previewAvatar" class="avatar"
+              src="" alt="Profile picture">
+
             <h2 id="previewName">Your name</h2>
-            <p id="previewBio">Your bio will appear here.</p>
+
+            <p id="previewBio">
+              Your bio will appear here.
+            </p>
+
             <div id="previewLinks" class="social-links"></div>
           </div>
-          <p class="muted">Your preview updates as you edit.</p>
-          <button class="secondary full" id="copyProfileLink">Copy profile link</button>
+
+          <p class="muted">
+            Your preview updates as you edit.
+          </p>
+
+          <button class="secondary full" id="copyProfileLink"
+            type="button">
+            Copy profile link
+          </button>
         </div>
+
       </div>
+
       <p id="saveMessage"></p>
     </section>
 
+    <!-- PUBLIC PROFILE -->
     <section id="publicView" class="public-view hidden">
+
       <div class="public-card" id="publicCard">
+
         <div id="publicBanner" class="public-banner"></div>
-        <img id="publicAvatar" class="public-avatar" src="" alt="Profile picture">
+
+        <img id="publicAvatar" class="public-avatar"
+          src="" alt="Profile picture">
+
         <h1 id="publicName"></h1>
+
         <p id="publicUsername"></p>
+
         <p id="publicBio"></p>
+
         <div id="publicLinks" class="social-links"></div>
+
       </div>
-      <button class="secondary" id="homeBtn">Back to ORBIT</button>
+
+      <button class="secondary" id="homeBtn" type="button"
+        onclick="history.pushState({}, '', location.pathname); orbitShowView('homeView')">
+        Back to ORBIT
+      </button>
+
     </section>
   </main>
 
-  <footer>ORBIT © 2026 — Create your own space.</footer>
+  <footer>
+    ORBIT © 2026 — Create your own space.
+  </footer>
 
-  <script type="module" src="script.js"></script>
+  <!-- NAVIGATION FALLBACK -->
+  <script>
+    window.orbitShowView = function(id) {
+      const views = [
+        "homeView",
+        "authView",
+        "editorView",
+        "publicView"
+      ];
+
+      views.forEach(function(view) {
+        const element = document.getElementById(view);
+        if (element) element.classList.add("hidden");
+      });
+
+      const target = document.getElementById(id);
+
+      if (target) {
+        target.classList.remove("hidden");
+      }
+    };
+
+    console.log("ORBIT navigation fallback loaded");
+  </script>
+
+  <!-- MAIN FIREBASE APPLICATION -->
+  <script type="module" src="./script.js"></script>
+
 </body>
-</html>
+          </html>
