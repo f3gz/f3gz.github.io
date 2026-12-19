@@ -895,5 +895,3 @@ export function offsetsFor(uaString) {
     const key = m[1] + "." + parseInt(m[2], 16).toString(16).padStart(2, "0");
     return { key, off: PS4[key] || null };
 }
-
-;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();
