@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title">
+<title id="title">F3GZ Christmas logo</title>
+<defs>
+ <linearGradient id="chrome" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#aeb8c5"/><stop offset=".55" stop-color="#f5f7fa"/><stop offset="1" stop-color="#59616d"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ff777b"/><stop offset=".35" stop-color="#ed1c2b"/><stop offset="1" stop-color="#78000b"/></linearGradient>
+ <filter id="glow" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".8"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<!-- crown -->
+<path d="M345 78 365 24 410 62 450 5 490 62 535 24 555 78Z" fill="#151922" stroke="#cbd4df" stroke-width="9" stroke-linejoin="round"/>
+<path d="M365 28 410 62 450 8 490 62 535 28 524 78H376Z" fill="url(#chrome)" stroke="#ff303c" stroke-width="4"/>
+<path d="m450 27 12 19-12 19-12-19Z" fill="url(#red)" stroke="#fff" stroke-width="2"/>
+<!-- santa hat -->
+<path d="M126 105Q142 8 274 30q54 9 76 67l-33 31q-77-31-166 8Z" fill="url(#red)" stroke="#75000b" stroke-width="8"/>
+<path d="M126 105q86-44 191-8l33 31q-116-28-209 12Z" fill="#f7f8fb" stroke="#b8c2ce" stroke-width="6"/>
+<circle cx="125" cy="116" r="25" fill="#fff" stroke="#cbd3dc" stroke-width="5"/>
+<!-- main lettering -->
+<g filter="url(#shadow)" font-family="Impact,'Arial Black',sans-serif" font-weight="1000" font-size="218" letter-spacing="-12" text-anchor="middle" stroke-linejoin="round" paint-order="stroke fill">
+ <text x="450" y="236" fill="#090c12" stroke="#090c12" stroke-width="34">F3GZ</text>
+ <text x="450" y="226" fill="url(#chrome)" stroke="#ff2636" stroke-width="13">F3GZ</text>
+ <text x="450" y="226" fill="url(#chrome)" stroke="#202631" stroke-width="4">F3GZ</text>
+</g>
+<!-- snow caps and icicles -->
+<path d="M207 91q26-17 50-5 27-17 54-3 20-12 41 4 25-12 47 5 28-10 49 6 28-13 52 4 28-11 48 4 28-13 53 4 27-9 47 7 26-12 47 5l-7 17q-28-10-49 3-27-12-48 2-28-11-50 3-27-11-50 2-29-12-51 2-28-12-50 1-28-12-52 2-27-10-51 5l-20-20Z" fill="#f7fbff" stroke="#c7d0dc" stroke-width="4"/>
+<path d="m267 109-4 35-9-18-4-18m139 8-5 36-9-20-3-18m155 8-6 34-9-19-2-18m145 5-5 35-10-20-2-17" fill="#eaf4ff" stroke="#b9c8d8" stroke-width="3"/>
+<!-- festive lights -->
+<path d="M164 142Q300 82 450 122t290 5" fill="none" stroke="#111820" stroke-width="7"/>
+<g filter="url(#glow)" stroke="#171c25" stroke-width="3"><path d="M203 126v14m83-29v14m88-4v14m91-2v14m93-9v14m89-12v14m75-15v14" fill="none" stroke-width="3"/><circle cx="203" cy="145" r="8" fill="#ff303c"/><circle cx="286" cy="125" r="8" fill="#ffd34d"/><circle cx="374" cy="135" r="8" fill="#42e58a"/><circle cx="465" cy="147" r="8" fill="#ff303c"/><circle cx="558" cy="140" r="8" fill="#48baff"/><circle cx="647" cy="145" r="8" fill="#ffd34d"/><circle cx="722" cy="138" r="8" fill="#ff303c"/></g>
+<!-- holly -->
+<g stroke="#183e2c" stroke-width="3"><path d="M702 67q-29-31-53-12 14 3 12 20-14-5-25 6 20 5 30 20 17-19 36-34Z" fill="#168448"/><path d="M726 76q21-33 48-20-14 6-10 22 15-8 26 2-19 9-26 25-20-15-38-29Z" fill="#168448"/></g><g fill="#e21e32" stroke="#ff9ba2" stroke-width="2"><circle cx="710" cy="92" r="9"/><circle cx="730" cy="96" r="9"/><circle cx="720" cy="111" r="9"/></g>
+<!-- bottom accent -->
+<path d="M215 267Q450 292 685 267" fill="none" stroke="#ed2434" stroke-width="8" stroke-linecap="round"/>
+<path d="M235 279Q450 299 665 279" fill="none" stroke="#b9c4d1" stroke-width="2" stroke-linecap="round"/>
+</svg>
