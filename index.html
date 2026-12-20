@@ -946,35 +946,7 @@ html.f3gz-installed-app #showJailbreakDirectory,
 html.f3gz-installed-app #jailbreaks{display:none!important}
 </style>
 
-<style id="f3gz-games-styles">
-/* Games are exclusive to the installed F3GZ app */
-#showGamesDirectory,#games{display:none!important}
-html.f3gz-installed-app #showGamesDirectory{display:inline-flex!important}
-html.f3gz-installed-app #games.active{display:block!important}
-.f3gz-games-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 20px}
-.f3gz-games-tools{display:flex;gap:10px;flex-wrap:wrap;width:100%;margin:12px 0 18px}
-.f3gz-games-tools input,.f3gz-games-tools select{min-width:0;flex:1 1 190px}
-.f3gz-game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
-.f3gz-game-card{appearance:none;text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:17px;background:var(--panel);color:var(--text);cursor:pointer;transition:transform .18s,border-color .18s,background .18s;box-shadow:0 8px 24px #00000012}
-.f3gz-game-card:hover{transform:translateY(-3px);border-color:var(--accent);background:var(--panel2)}
-.f3gz-game-art{height:104px;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 35%,var(--panel2)),var(--panel2));border:1px solid var(--line)}
-.f3gz-game-art:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);filter:blur(2px);right:-35px;top:-52px}
-.f3gz-game-cover{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.f3gz-game-number{z-index:1;background:#090a0eaa;padding:3px 6px;border-radius:5px;color:#fff}
-.f3gz-game-number{position:absolute;left:9px;bottom:7px;font-size:10px;font-weight:900;letter-spacing:.12em;opacity:.7}
-.f3gz-game-title{font-size:14px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
-.f3gz-game-genre{font-size:11px;color:var(--muted);margin-top:auto}
-.f3gz-game-player{position:fixed;inset:0;z-index:1000000;background:#07080bf5;display:none;flex-direction:column;padding:clamp(8px,2vw,20px);gap:10px}
-.f3gz-game-player.open{display:flex!important}
-.f3gz-game-player-bar{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff}
-.f3gz-game-player-title{font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.f3gz-game-player button{border:1px solid #ffffff2b;background:#ffffff12;color:#fff;border-radius:11px;padding:9px 13px;font-weight:700;cursor:pointer}
-.f3gz-game-player button:hover{background:#ffffff25}
-.f3gz-game-frame-wrap{flex:1;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid #ffffff20}
-.f3gz-game-frame-wrap iframe{display:block;width:100%;height:100%;border:0;background:#000}
-.f3gz-game-loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#090a0e;font-weight:700;pointer-events:none}
-.f3gz-game-player:fullscreen{padding:10px}
-@media(max-width:520px){.f3gz-game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f3gz-game-card{padding:9px}.f3gz-game-art{height:90px}.f3gz-game-player{padding:7px}.f3gz-game-player-bar{gap:6px}.f3gz-game-player button{padding:9px 10px}}
-</style>
+
 </head>
 <body class="auth-locked">
 <div id="f3gzChristmasLoading" role="status" aria-live="polite"><div class="load-box"><div class="load-brand">F3GZ</div><div class="load-caption">LOADING CHRISTMAS MAGIC...</div><div class="load-track"><div class="load-fill" id="f3gzLoadFill"></div></div><div class="load-percent" id="f3gzLoadPercent">0%</div></div></div>
@@ -1067,7 +1039,7 @@ html.f3gz-installed-app #games.active{display:block!important}
 <div class="directory-tools"><input id="search" aria-label="Search servers" placeholder="⌕  Search communities..."><select id="category" aria-label="Filter by category"><option value="">All categories</option></select><button id="favoriteSites" class="favorites-icon" type="button" aria-label="Show favorites" title="Favorites">☆</button><button id="allSites" type="button" class="all-channels-btn">All channels</button><button id="featuredSites" class="hidden" type="button">Featured</button><button id="recentSites" class="hidden" type="button">Recently visited</button></div>
 <div class="directory-switch" role="group" aria-label="Directory type">
 <button type="button" id="showDiscordDirectory" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 13 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-5.3-12.6Z"/><circle cx="8.8" cy="12.8" r="1"/><circle cx="15.2" cy="12.8" r="1"/></svg>Discord Servers</button>
-<button type="button" id="showWebsiteDirectory"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Websites</button><button type="button" id="showGamesDirectory" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5.2l-1 3.2a2 2 0 0 1-3.2 1l-2.1-1.7h-5l-2.1 1.7a2 2 0 0 1-3.2-1l-1-3.2A4 4 0 0 1 7 8Z"/><path d="M8 11v4m-2-2h4m6-1h.01M18 14h.01"/></svg>Games</button><button type="button" id="showJailbreakDirectory" data-tab="jailbreaks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.2 7.4 8 9 4.8-1.6 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>Jailbreaks &amp; Settings</button></div><h2 id="directoryHeading">Discord Servers</h2><div id="sites" class="grid"><div class="empty">Loading...</div></div>
+<button type="button" id="showWebsiteDirectory"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Websites</button><button type="button" id="showJailbreakDirectory" data-tab="jailbreaks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.2 7.4 8 9 4.8-1.6 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>Jailbreaks &amp; Settings</button></div><h2 id="directoryHeading">Discord Servers</h2><div id="sites" class="grid"><div class="empty">Loading...</div></div>
 <div id="directoryPagination" class="f3gz-pagination" aria-label="Directory pages"></div>
 </section>
 <section id="jailbreaks" class="section">
@@ -1082,11 +1054,7 @@ html.f3gz-installed-app #games.active{display:block!important}
   </div>
   <button type="button" class="jailbreak-back" data-tab="home">← Back to directory</button>
 </section>
-<section id="games" class="section">
-  <div class="f3gz-games-head"><div class="hero"><h1>Games</h1><p>Pick a game and play right inside F3GZ.</p></div><button type="button" class="jailbreak-back" data-tab="home">← Back to directory</button></div>
-  <div class="f3gz-games-tools"><input id="f3gzGameSearch" type="search" placeholder="⌕  Search 75 games..." autocomplete="off" aria-label="Search games"><select id="f3gzGameGenre" aria-label="Filter games by genre"><option value="all">All genres</option><option>Arcade &amp; Classics</option><option>Sports</option><option>Racing</option><option>Platformers &amp; Adventure</option><option>Strategy, Action &amp; Other</option></select></div>
-  <div id="f3gzGameCount" class="small" style="margin:0 0 12px">75 games</div><div id="f3gzGameGrid" class="f3gz-game-grid"></div>
-</section>
+
 <section id="announcements" class="section"><div class="hero"><h1>Announcements</h1><p>News and updates.</p></div><div id="newsList" class="panel">Loading...</div></section>
 <section id="chat" class="section"><div class="hero"><h1>Community chat</h1><p>Your F3GZ account connects you to the shared room.</p></div>
 <div class="panel chat-panel"><div id="chatLogin"><div class="field"><label>Username</label><input id="chatUsername" maxlength="24" placeholder="Choose a username"></div><button class="primary" id="joinChat">Join chat</button></div>
@@ -2300,59 +2268,7 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 }
 </style>
 
-<div id="f3gzGamePlayer" class="f3gz-game-player" role="dialog" aria-modal="true" aria-label="Game player">
-  <div class="f3gz-game-player-bar"><div id="f3gzGamePlayerTitle" class="f3gz-game-player-title">Game</div><a id="f3gzGameNewTab" href="#" target="_blank" rel="noopener" style="border:1px solid #ffffff2b;background:#ffffff12;color:#fff;border-radius:11px;padding:9px 13px;font-weight:700;text-decoration:none">↗ Open separately</a><button type="button" id="f3gzGameFullscreen" aria-label="Enter fullscreen" title="Fullscreen">⛶ Fullscreen</button><button type="button" id="f3gzGameClose" aria-label="Close game">✕ Close</button></div>
-  <div class="f3gz-game-frame-wrap" id="f3gzGameFrameWrap"><div class="f3gz-game-loading" id="f3gzGameLoading">Loading game…</div><iframe id="f3gzGameFrame" title="F3GZ game" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-</div>
-<script id="f3gz-games-script">
-(()=> {
- const root=document.getElementById("f3gzGameGrid");
- if(!root||root.dataset.ready==="1")return;
- root.dataset.ready="1";
- const source="https://rawcdn.githack.com/CoolDude2349/Offline-HTML-Games-Pack/0279ccc9f1e70e55be32208c41fd5d278978da60/offline/";
- const games=[
- ["2048","2048","Arcade & Classics","🔢"],["agar-io-lite","Agar.io Lite","Arcade & Classics","🟢"],["google-dino","Google Dino","Arcade & Classics","🦖"],["doodle-jump","Doodle Jump","Arcade & Classics","🦘"],["flappy-bird","Flappy Bird","Arcade & Classics","🐤"],["pac-man","Pac-Man","Arcade & Classics","🟡"],["minesweeper","Minesweeper","Arcade & Classics","💣"],["chess","Chess","Arcade & Classics","♟️"],["wordle-unlimited","Wordle Unlimited","Arcade & Classics","🔤"],["coreball","Coreball","Arcade & Classics","🎯"],["trap-the-cat","Trap the Cat","Arcade & Classics","🐈"],["spacebar-clicker","Spacebar Clicker","Arcade & Classics","⌨️"],["sand-game","Sand Game","Arcade & Classics","🏖️"],["stack","Stack","Arcade & Classics","🧱"],["idle-breakout","Idle Breakout","Arcade & Classics","🟠"],["tiny-fishing","Tiny Fishing","Arcade & Classics","🎣"],["candy-crush","Candy Crush","Arcade & Classics","🍬"],["bubble-shooter","Bubble Shooter","Arcade & Classics","🫧"],["tetrominoes","Tetrominoes","Arcade & Classics","🟦"],
- ["retro-ping-pong","Retro Ping Pong","Sports","🏓"],["table-tennis-world-tour","Table Tennis World Tour","Sports","🏓"],["basket-random","Basket Random","Sports","🏀"],["volley-random","Volley Random","Sports","🏐"],["1-on-1-soccer","1-on-1 Soccer","Sports","⚽"],["football-legends","Football Legends","Sports","🏈"],["basketball-legends","Basketball Legends","Sports","🏀"],["retro-bowl","Retro Bowl","Sports","🏆"],["soccer-bros","Soccer Bros","Sports","⚽"],
- ["moto-x3m-pool-party","Moto X3M Pool Party","Racing","🏍️"],["moto-x3m-winter","Moto X3M Winter","Racing","❄️"],["wheelie-bike","Wheelie Bike","Racing","🚲"],["blumgi-racers","Blumgi Racers","Racing","🏎️"],["blumgi-rocket","Blumgi Rocket","Racing","🚀"],["retro-highway","Retro Highway","Racing","🛣️"],["parking-fury","Parking Fury","Racing","🚗"],["polytrack","Polytrack","Racing","🏁"],["free-rider-3","Free Rider 3","Racing","🚴"],["eggy-car","Eggy Car","Racing","🥚"],
- ["ovo","OvO","Platformers & Adventure","🕹️"],["ovo-2","OvO 2","Platformers & Adventure","🕹️"],["run-2","Run 2","Platformers & Adventure","🏃"],["vex-4","Vex 4","Platformers & Adventure","🤸"],["vex-5","Vex 5","Platformers & Adventure","🤸"],["stickman-hook","Stickman Hook","Platformers & Adventure","🪝"],["boxel-rebound","Boxel Rebound","Platformers & Adventure","📦"],["level-devil","Level Devil","Platformers & Adventure","😈"],["worlds-hardest-game","World's Hardest Game","Platformers & Adventure","🔥"],["fireboy-and-watergirl","Fireboy and Watergirl","Platformers & Adventure","🔥"],["bad-ice-cream","Bad Ice Cream","Platformers & Adventure","🍦"],["bad-ice-cream-2","Bad Ice Cream 2","Platformers & Adventure","🍦"],["bad-ice-cream-3","Bad Ice Cream 3","Platformers & Adventure","🍦"],["red-ball-4-vol-1","Red Ball 4","Platformers & Adventure","🔴"],["dadish","Dadish","Platformers & Adventure","🥕"],["dadish-2","Dadish 2","Platformers & Adventure","🥕"],["dadish-3","Dadish 3","Platformers & Adventure","🥕"],["bloxorz","Bloxorz","Platformers & Adventure","🧊"],
- ["duck-life","Duck Life","Strategy, Action & Other","🦆"],["duck-life-2","Duck Life 2","Strategy, Action & Other","🦆"],["duck-life-3","Duck Life 3","Strategy, Action & Other","🦆"],["duck-life-4","Duck Life 4","Strategy, Action & Other","🦆"],["learn-to-fly","Learn to Fly","Strategy, Action & Other","🐧"],["learn-to-fly-2","Learn to Fly 2","Strategy, Action & Other","🐧"],["age-of-war","Age of War","Strategy, Action & Other","⚔️"],["bloons-TD","Bloons TD","Strategy, Action & Other","🎈"],["plants-vs-zombies","Plants vs. Zombies","Strategy, Action & Other","🌻"],["awesome-tanks","Awesome Tanks","Strategy, Action & Other","🛡️"],["iron-snout","Iron Snout","Strategy, Action & Other","🐷"],["poor-bunny","Poor Bunny","Strategy, Action & Other","🐰"],["bacon-may-die","Bacon May Die","Strategy, Action & Other","🥓"],["stick-fighter","Stick Fighter","Strategy, Action & Other","🥋"],["getaway-shootout","Getaway Shootout","Strategy, Action & Other","🏃"],["among-us","Among Us","Strategy, Action & Other","🚀"],["geometry-dash","Geometry Dash","Strategy, Action & Other","🔺"],["cluster-rush","Cluster Rush","Strategy, Action & Other","🚚"],["fruit-ninja","Fruit Ninja","Strategy, Action & Other","🍉"]
- ];
- const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const artwork=(g,i)=>{if(g[0]==="google-dino")return "/assets/games/google-dino.webp";const palettes={"Arcade & Classics":["#f7b733","#fc4a1a"],"Sports":["#1676d2","#19b6a5"],"Racing":["#ef3340","#f7a928"],"Platformers & Adventure":["#7557d5","#21a6a8"],"Strategy, Action & Other":["#596579","#b42d49"]};const p=palettes[g[2]]||["#555","#b22"];const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient></defs><rect width="320" height="190" fill="url(#g)"/><circle cx="'+(70+(i*37)%180)+'" cy="82" r="'+(35+(i%4)*8)+'" fill="#fff" opacity=".18"/><path d="M0 155 75 105 140 150 220 92 320 150V190H0Z" fill="#000" opacity=".22"/><path d="M0 166h320" stroke="#fff" stroke-opacity=".45" stroke-width="4"/><text x="16" y="28" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff" opacity=".8">F3GZ • '+g[2].toUpperCase()+'</text><text x="160" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+(g[1].length>17?20:26)+'" font-weight="900" fill="#fff" stroke="#000" stroke-opacity=".25" stroke-width="1">'+g[1].replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text></svg>';return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg)};
- const search=document.getElementById("f3gzGameSearch"),genre=document.getElementById("f3gzGameGenre"),count=document.getElementById("f3gzGameCount");
- function render(){
-  const q=(search.value||"").trim().toLowerCase(),g=genre.value;
-  const list=games.filter(x=>(g==="all"||x[2]===g)&&(!q||(x[1]+" "+x[2]).toLowerCase().includes(q)));
-  count.textContent=list.length+" of "+games.length+" games";
-  root.innerHTML=list.map((x,i)=>'<button type="button" class="f3gz-game-card" data-game="'+esc(x[0])+'" aria-label="Play '+esc(x[1])+'"><span class="f3gz-game-art"><img class="f3gz-game-cover" src="'+artwork(x,i)+'" alt="'+esc(x[1])+' artwork" loading="lazy"><span class="f3gz-game-number">F3GZ PLAY</span></span><span class="f3gz-game-title">'+esc(x[1])+'</span><span class="f3gz-game-genre">'+esc(x[2])+'</span></button>').join("")||'<div class="empty">No games match your search.</div>';
-  root.querySelectorAll("[data-game]").forEach(card=>{const game=games.find(x=>x[0]===card.dataset.game);if(game)card.addEventListener("click",()=>openGame(game));});
- }
- search.addEventListener("input",render);genre.addEventListener("change",render);
- const player=document.getElementById("f3gzGamePlayer"),frame=document.getElementById("f3gzGameFrame"),title=document.getElementById("f3gzGamePlayerTitle"),loading=document.getElementById("f3gzGameLoading"),wrap=document.getElementById("f3gzGameFrameWrap"),full=document.getElementById("f3gzGameFullscreen");
- function close(){
-  frame.src="about:blank";player.classList.remove("open");document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- }
- const newTab=document.getElementById("f3gzGameNewTab");let loadTimer;
- function openGame(game){
-  if(!game)return;
-  const url=source+game[0]+".html";
-  title.textContent=game[1];newTab.href=url;loading.textContent="Loading "+game[1]+"…";loading.style.display="grid";
-  player.classList.add("open");document.body.style.overflow="hidden";
-  clearTimeout(loadTimer);frame.src="about:blank";
-  requestAnimationFrame(()=>{frame.src=url});
-  loadTimer=setTimeout(()=>{if(loading.style.display!=="none")loading.innerHTML='<div style="text-align:center;padding:24px"><strong>This game is taking too long to load here.</strong><br><br><a href="'+url+'" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Open game in a new tab</a></div>';},12000);
- }
- frame.addEventListener("load",()=>{if(frame.src!=="about:blank"){clearTimeout(loadTimer);loading.style.display="none"}});
- document.getElementById("f3gzGameClose").addEventListener("click",close);
- full.addEventListener("click",async()=>{
-  try{if(document.fullscreenElement){await document.exitFullscreen()}else{await (player.requestFullscreen?player.requestFullscreen():wrap.requestFullscreen())}}
-  catch(e){full.textContent="Fullscreen unavailable"}
- });
- render();
- document.addEventListener("fullscreenchange",()=>{full.textContent=document.fullscreenElement?"⤢ Exit fullscreen":"⛶ Fullscreen";full.setAttribute("aria-label",document.fullscreenElement?"Exit fullscreen":"Enter fullscreen")});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&player.classList.contains("open")&&!document.fullscreenElement)close()});
-})();
-</script>
+
 
 </body>
 </html>
