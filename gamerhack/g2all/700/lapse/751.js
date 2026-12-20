@@ -39,4 +39,4 @@ export const patch_elf_loc = "./700/kpatch/750.elf";
 // It's the `off_kstr` variable in THIS file, the kernel patches are the same.
 // That's why 7.51/7.55 are seperate from 7.50, but using the same kpatch file.
 
-;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"&&h!=="www.f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();
+;(()=>{const h=location.hostname.toLowerCase();if(h!=="f3gz.github.io"){location.replace("https://f3gz.github.io/");throw new Error("F3GZ access restricted");}})();
