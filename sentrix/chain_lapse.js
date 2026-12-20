@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 import { establishPrimitive } from "./core.js";
 import { installWindowP } from "./mem.js";
 import { int64 } from "./int64.js";

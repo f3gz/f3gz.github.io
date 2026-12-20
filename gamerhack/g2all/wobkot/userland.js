@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 //#region Constants
 const fn = {};
 const structs = new Map();

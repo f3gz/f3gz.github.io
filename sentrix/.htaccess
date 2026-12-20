@@ -1,3 +1,4 @@
+# F3GZ PROJECT
 # Static hosting for the ps4 launcher. No PHP gate, no rewrites --
 # every file in this directory is meant to be fetched directly over HTTP.
 #

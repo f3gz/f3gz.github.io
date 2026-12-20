@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 let DRAIN_COUNT = 512;
 const AUTO_RETRY_DELAY_MS = 50;
 

@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 (function () {
   // ===================================================================
   // G4 -- the 14.04 GoldHEN loader (goldhen.bin, GoldHEN v2.4b19).

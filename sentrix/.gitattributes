@@ -1,3 +1,4 @@
+# F3GZ PROJECT
 # Every file here is byte-frozen. cache.appcache pins a sha256 next to each
 # entry, so any end-of-line translation silently changes a file's hash: the
 # console then treats the entry as stale, and a self-hosted copy reports

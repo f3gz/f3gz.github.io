@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 const MAIN_CORE = 7;
 const syscalls = new Map();
 

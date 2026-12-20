@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 const SHOW_LOG = /[?&]log=1(?:&|$)/.test(location.search);
 
 const logger = {

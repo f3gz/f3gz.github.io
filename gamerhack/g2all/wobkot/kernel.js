@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 //#region Constants
 const PAGE_SIZE = 0x4000;
 const UCRED_SIZE = 0x168;

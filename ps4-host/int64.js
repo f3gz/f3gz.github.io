@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 function zeroFill(number, width) {
     width -= number.toString().length;
 

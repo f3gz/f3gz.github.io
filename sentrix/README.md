@@ -1,3 +1,4 @@
+<!-- F3GZ PROJECT -->
 # PS4 WebKit Exploit (10.01, 11.00 – 13.00)
 
 A static WebKit exploit chain for the PlayStation 4. Everything runs in the

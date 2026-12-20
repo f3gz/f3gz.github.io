@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 /* Copyright (C) 2024-2025 anonymous
 
 This file is part of PSFree.

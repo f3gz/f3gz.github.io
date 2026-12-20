@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 // Keep this specifier byte-for-byte identical to mem.js.  A distinct URL
 // creates a second ES-module instance and prevents promotion from releasing
 // the bootstrap carrier owned by establishPrimitive().

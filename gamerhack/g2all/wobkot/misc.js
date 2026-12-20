@@ -1,3 +1,4 @@
+/* F3GZ PROJECT */
 //#region Constants
 const is_worker = typeof WorkerGlobalScope !== 'undefined' && globalThis instanceof WorkerGlobalScope;
 const version = {
