@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ps4 lapse</title>
+<style>
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; padding:0; background:#080b12; color:#edf2fa;
+               font:16px/1.5 Arial, Helvetica, sans-serif; }
+  body { min-height:100vh; background:linear-gradient(145deg,#111d30 0%,#080b12 65%); }
+  #brand { display:flex; align-items:center; justify-content:center; gap:10px;
+           min-height:68px; padding:12px 16px; background:#101a29;
+           border-bottom:1px solid #29384d; }
+  #brand img { width:34px; height:34px; margin:0; border-radius:9px; vertical-align:middle; }
+  #brand b { font-size:16px; font-weight:800; letter-spacing:.16em; color:#f4f7fc; }
+  #wrap { max-width:1100px; margin:28px auto; padding:20px; }
+  #state { font-size:24px; font-weight:800; margin:0 0 14px; color:#f4f7fc; overflow-wrap:anywhere; }
+  #out { white-space:pre-wrap; font:14px/1.55 Consolas,monospace; background:#101927;
+         color:#dce7f5; border:1px solid #2a3a50; border-radius:12px;
+         padding:18px; min-height:180px; height:calc(100vh - 170px); overflow-y:auto;
+         box-shadow:0 14px 34px rgba(0,0,0,.35); }
+  .ok { color:#70e0a4; } .bad { color:#ff8997; } .warn { color:#ffd078; }
+  #out:focus { outline:3px solid #fff; outline-offset:3px; }
+  @media (max-width:700px), (orientation:portrait) {
+    #wrap { margin:16px 10px; padding:10px; }
+    #state { font-size:21px; }
+    #out { height:calc(100vh - 150px); padding:14px; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<div id="brand"><img src="logo_raw.png" alt="" width="28" height="28"><b>RAW GAME</b></div>
+<div id="wrap">
+  <div id="state">loading lapse chain...</div>
+  <div id="out"></div>
+</div>
+<script type="module">import "./chain_lapse.js";</script>
+<script>;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();</script>
+</body>
+</html>
