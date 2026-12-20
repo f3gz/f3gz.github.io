@@ -582,7 +582,220 @@ body>header #f3gzSettingsButton{height:42px!important;min-height:42px!important;
 @media(max-height:650px){.f3gz-settings-panel{height:92svh!important;min-height:92svh!important;max-height:92svh!important}}
 
 .f3gz-youtube-player{width:100%;aspect-ratio:16/9;max-height:170px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{width:100%;height:100%;border:0}.f3gz-track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
-.f3gz-music-card{display:flex;flex-direction:column;gap:12px}.f3gz-youtube-player{display:block;position:relative;width:100%;height:auto;min-height:150px;aspect-ratio:16/9;max-height:220px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{display:block;width:100%!important;height:100%!important;min-height:150px;border:0}.f3gz-track-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent)}.f3gz-music-card{display:flex;flex-direction:column;gap:12px}.f3gz-youtube-player{display:block;position:relative;width:100%;aspect-ratio:16/9;min-height:160px;max-height:230px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{display:block;width:100%;height:100%;min-height:160px;border:0}.f3gz-track-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent)}</style>
+.f3gz-music-card{display:flex;flex-direction:column;gap:12px}.f3gz-youtube-player{display:block;position:relative;width:100%;height:auto;min-height:150px;aspect-ratio:16/9;max-height:220px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{display:block;width:100%!important;height:100%!important;min-height:150px;border:0}.f3gz-track-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent)}.f3gz-music-card{display:flex;flex-direction:column;gap:12px}.f3gz-youtube-player{display:block;position:relative;width:100%;aspect-ratio:16/9;min-height:160px;max-height:230px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{display:block;width:100%;height:100%;min-height:160px;border:0}.f3gz-track-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent)}
+/* Restored current F3GZ music player styles only. */
+/* --- F3GZ music player: scoped CodePen-inspired Web Audio player --- */
+#f3gzCodepenMusic{width:100%;min-width:0}
+#f3gzCodepenMusic .player-block{display:flex;align-self:center;justify-self:center;overflow:hidden;width:100%;max-height:453px;border-radius:28px;font-family:"Manrope","DM Sans",sans-serif;background:#131414}
+#f3gzCodepenMusic .player{position:relative;z-index:1;overflow:hidden;box-sizing:border-box;padding:34px;max-width:625px;width:100%;flex:1 1 625px;background:linear-gradient(-65deg,#0b0b0d,#121213,#313334);border-radius:28px;border:1px solid rgba(255,255,255,.08);color:#fff}
+#f3gzCodepenMusic .player img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#f3gzCodepenMusic .player__settings{display:flex;align-items:center;justify-content:flex-end;gap:18px;min-height:40px}
+#f3gzCodepenMusic .player__playlist-btn,#f3gzCodepenMusic .player__settings-btn{display:flex;align-items:center;justify-content:center;padding:8px;border-radius:50%;background:transparent;cursor:pointer;transition:filter .2s,background .2s}
+#f3gzCodepenMusic .player__playlist-btn.active,#f3gzCodepenMusic .player__settings-btn.active{filter:brightness(0) invert(1)}
+#f3gzCodepenMusic .player__settings-block{display:flex;align-items:center;overflow:hidden;width:0;transition:width .35s}
+#f3gzCodepenMusic .player__settings-btn.active+.player__settings-block{width:auto;max-width:100%;flex:1}
+#f3gzCodepenMusic .player__autoplay-block{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;color:#ddd}
+#f3gzCodepenMusic .player__settings-checkbox{position:relative;display:flex;width:44px;height:22px}
+#f3gzCodepenMusic .player__settings-checkbox input{position:absolute;opacity:0;width:1px;height:1px}
+#f3gzCodepenMusic .player__settings-switch{position:absolute;inset:0;border-radius:24px;background:#676767;cursor:pointer;transition:.3s}
+#f3gzCodepenMusic .player__settings-switch:before{content:"";position:absolute;width:14px;height:14px;left:4px;bottom:4px;border-radius:50%;background:#fff;transition:.3s}
+#f3gzCodepenMusic .player__settings-checkbox input:checked+.player__settings-switch{background:#338e33}
+#f3gzCodepenMusic .player__settings-checkbox input:checked+.player__settings-switch:before{transform:translateX(22px)}
+#f3gzCodepenMusic .player__box{margin-top:12px}
+#f3gzCodepenMusic .player__bars{position:relative;display:flex;align-items:flex-end;gap:4px;width:100%;height:125px;cursor:pointer}
+#f3gzCodepenMusic .player__bar{flex:1 1 0;min-width:2px;min-height:2px;height:0;max-height:125px;background:linear-gradient(to bottom,rgba(255,255,255,.4),rgba(255,255,255,.05));transition:height .15s ease-out,background .4s}
+#f3gzCodepenMusic .player__bar.color{background:linear-gradient(120deg,rgba(59,180,155,.7),rgba(137,58,255,.7) 53%,rgba(253,134,241,.6))}
+#f3gzCodepenMusic .player__audio{display:none}
+#f3gzCodepenMusic .player__info{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:24px}
+#f3gzCodepenMusic .player__music-info{display:flex;flex-direction:column;min-width:0}
+#f3gzCodepenMusic .player__music-author,#f3gzCodepenMusic .player__duration{font-size:12px;line-height:1.5;font-weight:600;color:rgba(255,255,255,.48);text-transform:uppercase}
+#f3gzCodepenMusic .player__music-title{margin:2px 0 0;font-size:clamp(16px,2.4vw,23px);line-height:1.35;font-weight:700;color:#fff;text-transform:uppercase;overflow-wrap:anywhere}
+#f3gzCodepenMusic .player__controller{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+#f3gzCodepenMusic .player__controls{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px)}
+#f3gzCodepenMusic .player__next-btn,#f3gzCodepenMusic .player__prev-btn{display:flex;align-items:center;justify-content:center;padding:5px;border-radius:50%;cursor:pointer;transition:background .2s}
+#f3gzCodepenMusic .player__next-btn.disabled,#f3gzCodepenMusic .player__prev-btn.disabled{opacity:.3;cursor:default;pointer-events:none}
+#f3gzCodepenMusic .player__play-icon,#f3gzCodepenMusic .player__pause-icon,#f3gzCodepenMusic .player__replay-btn img{display:flex;align-items:center;justify-content:center;padding:9px;border-radius:50%;cursor:pointer;transition:background .2s}
+#f3gzCodepenMusic .player__pause-icon.hidden,#f3gzCodepenMusic .player__play-icon.hidden,#f3gzCodepenMusic .player__play-btn.hidden,#f3gzCodepenMusic .player__replay-btn.hidden,#f3gzCodepenMusic .hidden{display:none!important}
+#f3gzCodepenMusic .player__volume-btn{position:relative;flex:0 0 24px;cursor:pointer;padding-right:5px;height:24px}
+#f3gzCodepenMusic .player__volume-icon{position:absolute;inset:0;opacity:1;width:24px!important;height:24px!important;visibility:visible;transition:opacity .2s}
+#f3gzCodepenMusic .player__volume-default.hidden,#f3gzCodepenMusic .player__volume-high.hidden,#f3gzCodepenMusic .player__volume-mute.hidden{opacity:0;visibility:hidden}
+#f3gzCodepenMusic .player__volume-block{position:absolute;overflow:hidden;z-index:10;width:0;bottom:-10px;left:30px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#414143;transition:width .25s}
+#f3gzCodepenMusic .player__volume-btn:hover .player__volume-block,#f3gzCodepenMusic .player__volume-btn:focus-within .player__volume-block{width:150px}
+#f3gzCodepenMusic .player__volume-block input{margin:16px;width:calc(100% - 32px);height:8px;appearance:none;outline:none;border-radius:4px;background:linear-gradient(to right,#fff var(--range,20%),rgba(87,87,87,.46) var(--range,20%));cursor:pointer}
+#f3gzCodepenMusic .player__volume-block input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#fff}
+#f3gzCodepenMusic .player__random-btn{display:flex;align-items:center;justify-content:center;padding:8px;border-radius:50%;background:transparent;cursor:pointer;transition:filter .2s}
+#f3gzCodepenMusic .player__random-btn.active{filter:brightness(0) invert(1)}
+#f3gzCodepenMusic .playlist{width:0;height:100%;overflow:hidden;transition:all .35s}
+#f3gzCodepenMusic .playlist__content{box-sizing:border-box;display:flex;flex-direction:column;height:100%;gap:18px;padding:34px 24px;opacity:0;transition:opacity .2s}
+#f3gzCodepenMusic .player.open-playlist+.playlist,#f3gzCodepenMusic .player.open-playlist+.playlist .playlist__content{width:500px;opacity:1}
+#f3gzCodepenMusic .playlist__top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+#f3gzCodepenMusic .playlist__title{margin:0;font-size:19px;line-height:1.5;font-weight:700;color:#a0a0a0;text-transform:uppercase}
+#f3gzCodepenMusic .playlist__control{position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;cursor:pointer}
+#f3gzCodepenMusic .playlist__content i{position:absolute;width:15px;height:3px;background:#a0a0a0;transition:background .2s}
+#f3gzCodepenMusic .playlist__content i:first-child{transform:rotate(-45deg)}
+#f3gzCodepenMusic .playlist__content i:last-child{transform:rotate(45deg)}
+#f3gzCodepenMusic .playlist__list{display:flex;flex-direction:column;gap:5px;overflow-y:auto;max-height:310px;padding-right:10px}
+#f3gzCodepenMusic .playlist__item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;min-height:34px;border:0;border-radius:7px;background:transparent;cursor:pointer;transition:background .2s;font-family:inherit;text-align:left}
+#f3gzCodepenMusic .playlist__item.current{background:rgba(255,255,255,.08)}
+#f3gzCodepenMusic .playlist__song,#f3gzCodepenMusic .playlist__duration{margin:0;font-size:12px;font-weight:500;line-height:1.4;color:#999}
+#f3gzCodepenMusic .playlist__song-name{color:#eee}
+#f3gzCodepenMusic .playlist__duration{flex:0 0 auto}
+@media(max-width:1280px){
+  #f3gzCodepenMusic .player-block{flex-direction:column;max-height:none}
+  #f3gzCodepenMusic .player{max-width:none;flex:1 1 auto}
+  #f3gzCodepenMusic .player.open-playlist+.playlist,#f3gzCodepenMusic .player.open-playlist+.playlist .playlist__content{width:100%;height:270px;opacity:1}
+  #f3gzCodepenMusic .playlist{width:100%;height:0}
+  #f3gzCodepenMusic .playlist__list{max-height:none}
+}
+@media(max-width:620px){
+  #f3gzCodepenMusic .player{padding:26px 20px 20px}
+  #f3gzCodepenMusic .player__controls{gap:10px}
+  #f3gzCodepenMusic .player__bars{height:95px;gap:3px}
+  #f3gzCodepenMusic .player__controller{gap:8px}
+  #f3gzCodepenMusic .player__volume-btn{width:24px}
+  #f3gzCodepenMusic .playlist__content{padding:20px}
+}
+@media(hover:hover) and (pointer:fine){
+  #f3gzCodepenMusic .playlist__control:hover i{background:#fff}
+  #f3gzCodepenMusic .player__pause-icon:hover,#f3gzCodepenMusic .player__play-icon:hover,#f3gzCodepenMusic .player__replay-icon:hover,#f3gzCodepenMusic .player__random-btn:hover,#f3gzCodepenMusic .player__next-btn:hover,#f3gzCodepenMusic .player__prev-btn:hover{background:rgba(255,255,255,.07)}
+  #f3gzCodepenMusic .player__playlist-btn:hover,#f3gzCodepenMusic .player__settings-btn:hover{filter:brightness(0) invert(1);background:rgba(255,255,255,.06)}
+  #f3gzCodepenMusic .playlist__item:hover{background:rgba(255,255,255,.06)}
+}
+
+
+/* --- Music player color + playlist scrolling refinements --- */
+#f3gzCodepenMusic .player-block{
+  background:#131414;
+  border-radius:40px;
+}
+#f3gzCodepenMusic .player{
+  background:linear-gradient(-65deg,rgba(11,11,13,1),rgba(18,18,19,1),rgba(49,51,52,1));
+  border:1px solid transparent;
+  border-radius:40px;
+  padding:38px;
+}
+#f3gzCodepenMusic .player__playlist-btn.active,
+#f3gzCodepenMusic .player__settings-btn.active,
+#f3gzCodepenMusic .player__random-btn.active{
+  filter:brightness(0) saturate(100%) invert(97%) sepia(100%) saturate(0%) hue-rotate(66deg) brightness(105%) contrast(104%);
+}
+#f3gzCodepenMusic .playlist{
+  min-width:0;
+  min-height:0;
+}
+#f3gzCodepenMusic .playlist__content{
+  min-width:0;
+  min-height:0;
+}
+#f3gzCodepenMusic .playlist__list{
+  min-height:0;
+  flex:1 1 auto;
+  max-height:310px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.18) transparent;
+}
+#f3gzCodepenMusic .playlist__list::-webkit-scrollbar{width:5px}
+#f3gzCodepenMusic .playlist__list::-webkit-scrollbar-track{background:transparent}
+#f3gzCodepenMusic .playlist__list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px}
+#f3gzCodepenMusic .playlist__item{flex:0 0 auto;min-height:38px;max-height:none}
+@media(max-width:1280px){
+  #f3gzCodepenMusic .player-block{max-height:none}
+  #f3gzCodepenMusic .playlist{
+    height:0;
+    width:100%;
+    min-height:0;
+    flex:0 0 auto;
+  }
+  #f3gzCodepenMusic .player.open-playlist+.playlist{
+    height:280px;
+    min-height:280px;
+    width:100%;
+    flex:0 0 280px;
+    overflow:hidden;
+  }
+  #f3gzCodepenMusic .player.open-playlist+.playlist .playlist__content{
+    box-sizing:border-box;
+    width:100%;
+    height:280px;
+    min-height:0;
+    padding:22px 24px;
+    opacity:1;
+  }
+  #f3gzCodepenMusic .playlist__list{
+    height:auto;
+    min-height:0;
+    max-height:none;
+    flex:1 1 auto;
+    overflow-y:auto;
+  }
+}
+@media(max-width:620px){
+  #f3gzCodepenMusic .player{padding:28px 20px 22px;border-radius:28px}
+  #f3gzCodepenMusic .player-block{border-radius:28px}
+  #f3gzCodepenMusic .player.open-playlist+.playlist,
+  #f3gzCodepenMusic .player.open-playlist+.playlist .playlist__content{
+    height:250px;
+    min-height:250px;
+  }
+  #f3gzCodepenMusic .player.open-playlist+.playlist{flex-basis:250px}
+  #f3gzCodepenMusic .playlist__content{padding:18px 20px}
+}
+
+/* --- Music player follows the active F3GZ theme --- */
+#f3gzCodepenMusic .player-block{
+  background:var(--panel)!important;
+  border:1px solid var(--line);
+}
+#f3gzCodepenMusic .player{
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--panel) 88%,var(--accent) 12%),
+    var(--panel2) 58%,
+    color-mix(in srgb,var(--panel2) 72%,var(--accent) 28%))!important;
+  border:1px solid var(--line)!important;
+  color:var(--text)!important;
+}
+#f3gzCodepenMusic .player__music-title,
+#f3gzCodepenMusic .player__autoplay-block,
+#f3gzCodepenMusic .playlist__song-name{color:var(--text)!important}
+#f3gzCodepenMusic .player__music-author,
+#f3gzCodepenMusic .player__duration,
+#f3gzCodepenMusic .playlist__title,
+#f3gzCodepenMusic .playlist__song,
+#f3gzCodepenMusic .playlist__duration{color:var(--muted)!important}
+#f3gzCodepenMusic .player__bar{
+  background:linear-gradient(to top,
+    color-mix(in srgb,var(--accent) 25%,transparent),
+    color-mix(in srgb,var(--accent) 65%,var(--text) 35%))!important;
+}
+#f3gzCodepenMusic .player__bar.color{
+  background:linear-gradient(to top,var(--accent),color-mix(in srgb,var(--accent) 45%,var(--text)))!important;
+}
+#f3gzCodepenMusic .player__settings-switch{background:var(--line)!important}
+#f3gzCodepenMusic .player__settings-checkbox input:checked+.player__settings-switch{background:var(--accent)!important}
+#f3gzCodepenMusic .playlist{
+  background:var(--panel2);
+  border-left:1px solid var(--line);
+}
+#f3gzCodepenMusic .playlist__item.current,
+#f3gzCodepenMusic .playlist__item:hover{
+  background:color-mix(in srgb,var(--accent) 16%,var(--panel2))!important;
+}
+#f3gzCodepenMusic .playlist__content i{background:var(--muted)!important}
+#f3gzCodepenMusic .player__playlist-btn.active,
+#f3gzCodepenMusic .player__settings-btn.active,
+#f3gzCodepenMusic .player__random-btn.active{
+  filter:none!important;
+  background:color-mix(in srgb,var(--accent) 18%,transparent)!important;
+}
+#f3gzCodepenMusic .player__bar.color{box-shadow:0 0 8px color-mix(in srgb,var(--accent) 30%,transparent)}
+
+
+</style>
 <style>
 /* -- f3gz project -- natural-scroll theme glass header */
 html{scroll-padding-top:0!important}
@@ -688,7 +901,76 @@ body>header #f3gzSettingsButton svg{width:25px!important;height:25px!important;d
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
 <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button id="themeToggle" type="button" class="icon-btn theme-btn" aria-label="Change color theme" title="Change color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeToggleLabel">Theme: Blue</span></button><button id="profileButton" type="button" class="profile-chip hidden"></button><button id="memberSignOut" type="button" class="hidden">Sign out</button>
 </div></nav></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Customize how the discovery hub looks and feels.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button class="active" data-stab="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.3-3.5 1.8 1.8 0 0 1 1.2-3.1H18a3 3 0 0 0 3-3c0-4.6-4-8.4-9-8.4Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.2" r="1"/></svg>Themes</button><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabThemes" class="f3gz-theme-page"><div id="f3gzThemeGrid" class="f3gz-theme-grid"></div><div class="f3gz-theme-pagination"><button id="f3gzThemePrev" type="button" aria-label="Previous themes"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="f3gzThemePageLabel">1 / 4</span><button id="f3gzThemeNext" type="button" aria-label="Next themes"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></section><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3><label class="f3gz-settings-option"><span>Christmas decorations<small>Toggle snow and festive effects</small></span><input id="f3gzChristmasToggle" type="checkbox"></label>
-<label class="f3gz-settings-option"><span>New Year fireworks<small>Colourful fireworks across the screen</small></span><input id="f3gzFireworksToggle" type="checkbox"></label></section><section id="f3gzTabMusic" class="f3gz-settings-section" hidden><h3>Background music</h3><div class="f3gz-settings-option f3gz-music-card"><div class="f3gz-music-card-head"><div><strong>F3GZ Playlist</strong><small id="f3gzMusicStatus">Choose a song</small></div><label class="f3gz-music-power"><span>On</span><input id="f3gzMusicToggleSetting" type="checkbox" aria-label="Enable music"></label></div><div id="f3gzYouTubePlayer" class="f3gz-youtube-player"></div><div id="f3gzTrackList" class="f3gz-track-list"></div><div class="f3gz-music-controls"><button id="f3gzMusicPrevious" type="button">⏮</button><button id="f3gzMusicPlayPause" type="button">▶</button><button id="f3gzMusicNext" type="button">⏭</button><div class="f3gz-music-volume"><div><label for="f3gzMusicVolume">Volume</label><output id="f3gzMusicVolumeValue">30%</output></div><input id="f3gzMusicVolume" type="range" min="0" max="100" value="30"></div></div></div></section></div></div>
+<label class="f3gz-settings-option"><span>New Year fireworks<small>Colourful fireworks across the screen</small></span><input id="f3gzFireworksToggle" type="checkbox"></label></section><section id="f3gzTabMusic" class="f3gz-settings-section" hidden><h3>Background music</h3>
+<div id="f3gzCodepenMusic" class="f3gz-codepen-music">
+  <div class="player-block">
+    <div class="player">
+      <div class="player__settings">
+        <div id="settingsPlayer" class="player__settings-btn" tabindex="0" role="button" aria-label="Player settings">
+          <img src="https://bato-web-agency.github.io/bato-shared/img/music-player/settings.svg" alt="" width="24" height="24" loading="lazy">
+        </div>
+        <div class="player__settings-block">
+          <div class="player__autoplay-block">Autoplay:
+            <label class="player__settings-checkbox">
+              <input type="checkbox" checked name="autoplay" id="autoplay">
+              <span class="player__settings-switch"></span>
+            </label>
+          </div>
+        </div>
+        <div id="musicPlaylist" class="player__playlist-btn" tabindex="0" role="button" aria-label="Open playlist">
+          <img src="https://bato-web-agency.github.io/bato-shared/img/music-player/playlist.svg" alt="" width="24" height="24" loading="lazy">
+        </div>
+      </div>
+      <div class="player__box">
+        <div class="player__wave-box"><div class="player__bars" id="bars" aria-label="Audio waveform seek control"></div></div>
+        <audio crossorigin="anonymous" id="audioPlayer" class="player__audio" preload="metadata"></audio>
+      </div>
+      <div class="player__info">
+        <div class="player__music-info">
+          <span class="player__music-author" id="musicArtist">Artist Name</span>
+          <h3 class="player__music-title" id="musicTitle">Track Title</h3>
+        </div>
+        <span class="player__duration" id="musicDuration">00:00</span>
+      </div>
+      <div class="player__controller">
+        <div id="musicVolume" class="player__volume-btn" role="button" tabindex="0" aria-label="Volume">
+          <img class="player__volume-icon player__volume-default" src="https://bato-web-agency.github.io/bato-shared/img/music-player/volume.svg" alt="" width="24" height="24" loading="lazy">
+          <img class="player__volume-icon player__volume-high hidden" src="https://bato-web-agency.github.io/bato-shared/img/music-player/volume-high.svg" alt="" width="24" height="24" loading="lazy">
+          <img class="player__volume-icon player__volume-mute hidden" src="https://bato-web-agency.github.io/bato-shared/img/music-player/volume-mute.svg" alt="" width="24" height="24" loading="lazy">
+          <div class="player__volume-block"><input name="volume" id="volumeInput" value="20" type="range" min="0" max="100" aria-label="Music volume"></div>
+        </div>
+        <div class="player__controls">
+          <div class="player__prev-btn" id="prevBtn" tabindex="0" role="button" aria-label="Previous track">
+            <img src="https://bato-web-agency.github.io/bato-shared/img/music-player/prev.svg" alt="" width="44" height="44" loading="lazy">
+          </div>
+          <div class="player__play-btn" id="playBtn" tabindex="0" role="button" aria-label="Play or pause">
+            <img class="player__play-icon" src="https://bato-web-agency.github.io/bato-shared/img/music-player/play.svg" alt="" width="32" height="32" loading="lazy">
+            <img class="player__pause-icon hidden" src="https://bato-web-agency.github.io/bato-shared/img/music-player/pause.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="player__replay-btn hidden" id="replayBtn" tabindex="0" role="button" aria-label="Replay track">
+            <img class="player__replay-icon" src="https://bato-web-agency.github.io/bato-shared/img/music-player/replay.svg" alt="" width="32" height="32" loading="lazy">
+          </div>
+          <div class="player__next-btn" id="nextBtn" tabindex="0" role="button" aria-label="Next track">
+            <img src="https://bato-web-agency.github.io/bato-shared/img/music-player/next.svg" alt="" width="44" height="44" loading="lazy">
+          </div>
+        </div>
+        <div class="player__random-btn" id="randomBtn" tabindex="0" role="button" aria-label="Shuffle">
+          <img src="https://bato-web-agency.github.io/bato-shared/img/music-player/random.svg" alt="" width="24" height="24" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <div class="playlist">
+      <div class="playlist__content">
+        <div class="playlist__top">
+          <h2 class="playlist__title">Now Playing</h2>
+          <div class="playlist__control" tabindex="0" role="button" aria-label="Close playlist"><i></i><i></i></div>
+        </div>
+        <div class="playlist__list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section></div></div>
 <main>
 <section id="home" class="section active">
 <div class="directory-tools"><input id="search" aria-label="Search servers" placeholder="⌕  Search communities..."><select id="category" aria-label="Filter by category"><option value="">All categories</option></select><button id="favoriteSites" class="favorites-icon" type="button" aria-label="Show favorites" title="Favorites">☆</button><button id="allSites" type="button" class="all-channels-btn">All channels</button><button id="featuredSites" class="hidden" type="button">Featured</button><button id="recentSites" class="hidden" type="button">Recently visited</button></div>
@@ -1444,19 +1726,276 @@ adminNav.onclick=()=>{if(!isAdmin)return;document.querySelectorAll(".section").f
 
 </script>
 <script>
-/* F3GZ playlist — direct embedded YouTube iframe, no IFrame API */
-(()=>{
-const ids=["VptzFcVBcyE","3gcxJ6onNQQ","SjAw01W9KoU","5OUvWRoFBKo"];
-const names=["Song 1","Song 2","Song 3","Song 4"];
-const $=id=>document.getElementById(id),list=$("f3gzTrackList"),frame=$("f3gzYouTubePlayer"),status=$("f3gzMusicStatus"),play=$("f3gzMusicPlayPause"),prev=$("f3gzMusicPrevious"),next=$("f3gzMusicNext");
-if(!list||!frame||!status||!play||!prev||!next)return;
-let current=0,playing=false;
-function load(n,auto){current=(n+ids.length)%ids.length;playing=!!auto;frame.innerHTML="";const iframe=document.createElement("iframe");iframe.src="https://www.youtube-nocookie.com/embed/"+ids[current]+"?autoplay="+(auto?1:0)+"&playsinline=1&rel=0&controls=1";iframe.title=names[current];iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.allowFullscreen=true;iframe.referrerPolicy="strict-origin-when-cross-origin";frame.appendChild(iframe);status.textContent=(auto?"Playing · ":"Selected · ")+names[current];paint()}
-function paint(){Array.from(list.children).forEach((b,n)=>b.classList.toggle("active",n===current));play.textContent=playing?"Ⅱ":"▶"}
-ids.forEach((id,n)=>{const b=document.createElement("button");b.type="button";b.className="f3gz-track-choice";const img=document.createElement("img");img.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";img.alt="";img.onerror=()=>{img.style.display="none"};const label=document.createElement("span");label.textContent=names[n];b.append(img,label);b.addEventListener("click",()=>load(n,true));list.append(b)});
-prev.addEventListener("click",()=>load(current-1,true));next.addEventListener("click",()=>load(current+1,true));play.addEventListener("click",()=>{if(!frame.querySelector("iframe"))load(current,true);else{status.textContent="Use the play/pause control inside the YouTube player";}});
-load(0,false);
-})();</script>
+/* F3GZ music player — adapted from the open-source Bato Web Agency CodePen player.
+   Uses the Web Audio API for the live frequency bars and keeps all controls inside Settings. */
+(()=> {
+  const root=document.getElementById("f3gzCodepenMusic");
+  if(!root || root.dataset.initialized==="1") return;
+  root.dataset.initialized="1";
+
+  const defaults={
+    random:false,
+    volume:1,
+    music:[
+      {title:"The Weeknd - Blinding Lights",url:"https://bato-web-agency.github.io/bato-shared/music/blinding-lights.mp3"},
+      {title:"The Weeknd - Call Out My Name",url:"https://bato-web-agency.github.io/bato-shared/music/call-out-my-name.mp3"},
+      {title:"The Weeknd - Starboy",url:"https://bato-web-agency.github.io/bato-shared/music/starboy.mp3"},
+      {title:"The Weeknd - The Hills",url:"https://bato-web-agency.github.io/bato-shared/music/the-hills.mp3"}
+    ]
+  };
+
+  const $=selector=>root.querySelector(selector);
+  const audio=$("#audioPlayer"), bars=$("#bars"), title=$("#musicTitle"), artist=$("#musicArtist");
+  const duration=$("#musicDuration"), playBtn=$("#playBtn"), replayBtn=$("#replayBtn");
+  const playIcon=$(".player__play-icon"), pauseIcon=$(".player__pause-icon");
+  const nextBtn=$("#nextBtn"), prevBtn=$("#prevBtn"), randomBtn=$("#randomBtn");
+  const autoplayBtn=$("#autoplay"), volumeInput=$("#volumeInput");
+  const playlist=$("#musicPlaylist"), player=$(".player"), playlistList=$(".playlist__list");
+  const settingsBtn=$("#settingsPlayer"), playlistClose=$(".playlist__control");
+  const volumeBtn=$("#musicVolume"), volumeDefault=$(".player__volume-default");
+  const volumeHigh=$(".player__volume-high"), volumeMute=$(".player__volume-mute");
+  if(!audio||!bars||!playBtn||!playlistList) return;
+
+  let currentIndex=0, random=defaults.random, barsCount=innerWidth<620?25:50;
+  let audioContext=null, gainNode=null, analyser=null, sourceNode=null, dataArray=null;
+  let playlistItems=[], animationFrame=0, muted=false, previousVolume=defaults.volume;
+
+  const makeTime=value=>{
+    if(!Number.isFinite(value)||value<0)return "00:00";
+    return String(Math.floor(value/60)).padStart(2,"0")+":"+String(Math.floor(value%60)).padStart(2,"0");
+  };
+
+  function ensureAudioGraph(){
+    if(audioContext)return audioContext.resume();
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)return Promise.resolve();
+    try{
+      audioContext=new AudioContextClass();
+      gainNode=audioContext.createGain();
+      analyser=audioContext.createAnalyser();
+      sourceNode=audioContext.createMediaElementSource(audio);
+      analyser.fftSize=512;
+      dataArray=new Uint8Array(analyser.frequencyBinCount);
+      sourceNode.connect(gainNode);
+      gainNode.connect(analyser);
+      analyser.connect(audioContext.destination);
+      gainNode.gain.value=audio.volume;
+      return audioContext.resume();
+    }catch(error){
+      console.warn("F3GZ audio visualizer unavailable:",error);
+      audioContext=null;
+      return Promise.resolve();
+    }
+  }
+
+  function createBars(){
+    barsCount=innerWidth<620?25:50;
+    bars.replaceChildren();
+    for(let i=0;i<barsCount;i++){
+      const bar=document.createElement("div");
+      bar.className="player__bar";
+      bars.appendChild(bar);
+    }
+  }
+
+  function updateBars(){
+    if(!analyser||!dataArray||audio.paused)return;
+    analyser.getByteFrequencyData(dataArray);
+    const nodes=bars.children;
+    const step=Math.max(1,Math.floor(dataArray.length/barsCount));
+    const segment=audio.duration/barsCount;
+    const progress=Number.isFinite(segment)&&segment>0?Math.floor(audio.currentTime/segment):-1;
+    for(let i=0;i<nodes.length;i++){
+      let sum=0;
+      for(let j=0;j<step;j++)sum+=dataArray[i*step+j]||0;
+      nodes[i].style.height=Math.min(100,(sum/step)/2)+"%";
+      nodes[i].classList.toggle("color",i<=progress);
+    }
+  }
+
+  function updateButtons(isPlaying,ended=false){
+    prevBtn.classList.toggle("disabled",currentIndex===0);
+    nextBtn.classList.toggle("disabled",currentIndex===defaults.music.length-1&&!random);
+    if(ended&&!autoplayBtn.checked){
+      replayBtn.classList.remove("hidden");
+      playBtn.classList.add("hidden");
+      return;
+    }
+    replayBtn.classList.add("hidden");
+    playBtn.classList.remove("hidden");
+    playIcon.classList.toggle("hidden",isPlaying);
+    pauseIcon.classList.toggle("hidden",!isPlaying);
+    playBtn.setAttribute("aria-label",isPlaying?"Pause":"Play");
+  }
+
+  function updatePlaylistSelection(){
+    playlistItems.forEach((item,index)=>item.classList.toggle("current",index===currentIndex));
+  }
+
+  function loadTrack(index){
+    if(index<0||index>=defaults.music.length)return;
+    currentIndex=index;
+    const parts=defaults.music[index].title.split(" - ");
+    artist.textContent=parts[0]||"Unknown Artist";
+    title.textContent=parts.slice(1).join(" - ")||"Unknown Track";
+    audio.src=defaults.music[index].url;
+    audio.load();
+    updatePlaylistSelection();
+    updateButtons(false);
+    createBars();
+  }
+
+  async function startPlayback(){
+    try{
+      await ensureAudioGraph();
+      await audio.play();
+      updateButtons(true);
+    }catch(error){
+      updateButtons(false);
+      console.warn("F3GZ music playback was blocked or unavailable:",error);
+    }
+  }
+
+  function nextTrack(automatic=false){
+    if(automatic&&!autoplayBtn.checked)return;
+    let next=currentIndex+1;
+    if(random&&defaults.music.length>1){
+      do{next=Math.floor(Math.random()*defaults.music.length)}while(next===currentIndex);
+    }
+    if(next>=defaults.music.length){
+      updateButtons(false,true);
+      return;
+    }
+    loadTrack(next);
+    startPlayback();
+  }
+
+  function previousTrack(){
+    if(currentIndex===0)return;
+    loadTrack(currentIndex-1);
+    if(autoplayBtn.checked)startPlayback();
+  }
+
+  function updateVolume(value){
+    const amount=Math.max(0,Math.min(100,Number(value)||0));
+    audio.volume=amount/100;
+    if(gainNode)gainNode.gain.value=amount/100;
+    volumeInput.value=String(amount);
+    volumeInput.style.setProperty("--range",amount+"%");
+    muted=amount===0;
+    volumeDefault.classList.toggle("hidden",amount===0||amount>=60);
+    volumeHigh.classList.toggle("hidden",amount<60);
+    volumeMute.classList.toggle("hidden",amount!==0);
+    if(amount>0)previousVolume=amount/100;
+  }
+
+  function setupPlaylist(){
+    playlistItems=[];
+    defaults.music.forEach((track,index)=>{
+      const item=document.createElement("div");
+      item.className="playlist__item";
+      item.tabIndex=0;
+      item.setAttribute("role","button");
+      item.innerHTML='<span class="playlist__song"></span><span class="playlist__duration">--:--</span>';
+      const song=item.querySelector(".playlist__song");
+      const parts=track.title.split(" - ");
+      song.textContent=parts[0]+" - ";
+      const name=document.createElement("span");
+      name.className="playlist__song-name";
+      name.textContent=parts.slice(1).join(" - ");
+      song.append(name);
+      const probe=new Audio();
+      probe.preload="metadata";
+      probe.src=track.url;
+      probe.addEventListener("loadedmetadata",()=>{
+        item.querySelector(".playlist__duration").textContent=makeTime(probe.duration);
+      },{once:true});
+      const choose=()=>{
+        loadTrack(index);
+        if(autoplayBtn.checked)startPlayback();
+      };
+      item.addEventListener("click",choose);
+      item.addEventListener("keydown",event=>{
+        if(event.key==="Enter"||event.key===" "){event.preventDefault();choose()}
+      });
+      playlistList.append(item);
+      playlistItems.push(item);
+    });
+    updatePlaylistSelection();
+  }
+
+  playBtn.addEventListener("click",()=>{
+    if(audio.paused)startPlayback();
+    else{audio.pause();updateButtons(false)}
+  });
+  replayBtn.addEventListener("click",()=>{audio.currentTime=0;startPlayback()});
+  nextBtn.addEventListener("click",()=>nextTrack(false));
+  prevBtn.addEventListener("click",previousTrack);
+  randomBtn.addEventListener("click",()=>{
+    random=!random;
+    randomBtn.classList.toggle("active",random);
+    updateButtons(!audio.paused);
+  });
+  autoplayBtn.addEventListener("change",()=>{});
+  playlist.addEventListener("click",()=>{
+    player.classList.toggle("open-playlist");
+    playlist.classList.toggle("active",player.classList.contains("open-playlist"));
+  });
+  playlistClose.addEventListener("click",()=>{
+    player.classList.remove("open-playlist");
+    playlist.classList.remove("active");
+  });
+  settingsBtn.addEventListener("click",()=>settingsBtn.classList.toggle("active"));
+  volumeBtn.addEventListener("click",()=>{
+    if(muted)updateVolume(previousVolume*100);
+    else updateVolume(0);
+  });
+  volumeBtn.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){event.preventDefault();volumeBtn.click()}
+  });
+  volumeInput.addEventListener("input",event=>updateVolume(event.target.value));
+  audio.addEventListener("volumechange",()=>{
+    const amount=Math.round(audio.volume*100);
+    volumeInput.value=String(amount);
+    volumeInput.style.setProperty("--range",amount+"%");
+    muted=audio.muted||amount===0;
+    volumeDefault.classList.toggle("hidden",muted||amount>=60);
+    volumeHigh.classList.toggle("hidden",muted||amount<60);
+    volumeMute.classList.toggle("hidden",!muted);
+    if(!muted)previousVolume=audio.volume;
+  });
+  audio.addEventListener("timeupdate",()=>{
+    duration.textContent=makeTime(audio.duration-audio.currentTime);
+    if(!audio.paused)updateBars();
+  });
+  audio.addEventListener("loadedmetadata",()=>{duration.textContent=makeTime(audio.duration)});
+  audio.addEventListener("play",()=>{
+    updateButtons(true);
+    const animate=()=>{
+      if(audio.paused){animationFrame=0;return}
+      updateBars();
+      animationFrame=requestAnimationFrame(animate);
+    };
+    if(!animationFrame)animationFrame=requestAnimationFrame(animate);
+  });
+  audio.addEventListener("pause",()=>updateButtons(false));
+  audio.addEventListener("ended",()=>nextTrack(true));
+  bars.addEventListener("click",event=>{
+    if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+    const rect=bars.getBoundingClientRect();
+    const ratio=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+    audio.currentTime=ratio*audio.duration;
+    updateBars();
+  });
+  window.addEventListener("resize",createBars,{passive:true});
+
+  createBars();
+  setupPlaylist();
+  updateVolume(100);
+  loadTrack(0);
+  updateButtons(false);
+})();
+</script>
 
 <script>
 /* F3GZ CHRISTMAS SNOW — small canvas, no images or dependencies */
