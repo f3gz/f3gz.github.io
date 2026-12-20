@@ -7,7 +7,6 @@
 <title>F3GZ Finder</title>
 <link rel="icon" type="image/png" href="https://img.icons8.com/fluent-systems-regular/1200/f3-key.jpg">
 <meta name="theme-color" content="#0b0e14">
-<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -836,22 +835,6 @@ body>header #f3gzSettingsButton{height:42px!important;min-height:42px!important;
   border-color:var(--accent)!important;
 }
 
-
-/* F3GZ INSTALL BUTTON — exact 48px match and 14px spacing */
-body>header #f3gzInstallApp{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex:0 0 48px!important;box-sizing:border-box!important;padding:11px!important;margin-right:14px!important;display:inline-grid!important;place-items:center!important;border-radius:14px!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
-body>header #f3gzInstallApp svg{width:25px!important;height:25px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-body>header #f3gzInstallApp:hover{border-color:var(--accent)!important;color:var(--accent)!important}
-body>header #f3gzInstallApp[hidden]{display:none!important}
-.f3gz-install-backdrop{position:fixed;inset:0;z-index:260;display:none;place-items:center;padding:18px;background:#02040bdc;backdrop-filter:blur(12px)}
-.f3gz-install-backdrop.open{display:grid}
-.f3gz-install-card{position:relative;width:min(440px,100%);padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 25px 90px #0009;color:var(--text)}
-.f3gz-install-close{position:absolute;top:12px;right:12px;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:12px;font-size:24px;line-height:1}
-.f3gz-install-mark{width:54px;height:54px;margin-bottom:16px;display:grid;place-items:center;border-radius:16px;background:var(--panel2);color:var(--accent);border:1px solid var(--line)}
-.f3gz-install-mark svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.f3gz-install-card h2{margin:0 42px 7px 0;font-size:23px}.f3gz-install-card>p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.55}
-.f3gz-install-help{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);font-size:13px;line-height:1.65;color:var(--muted)}.f3gz-install-help strong{color:var(--text)}
-.f3gz-install-action{width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:13px;background:var(--accent);color:#08111c;font-weight:800}
-@media(max-width:620px){.f3gz-install-card{padding:21px;border-radius:19px}.f3gz-install-card h2{font-size:21px}}
 </style>
 <style>
 /* -- f3gz project -- natural-scroll theme glass header */
@@ -954,7 +937,7 @@ body>header #f3gzSettingsButton svg{width:25px!important;height:25px!important;d
 <header>
 <a class="logo" href="https://f3gz.github.io/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io</text></svg></a><nav id="topNav">
 
-<button id="f3gzInstallApp" type="button" aria-label="Install F3GZ Finder" title="Install F3GZ Finder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></button><button id="f3gzSettingsButton" type="button" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.6-1.5L13.6 2h-3.2L10 5.1a8 8 0 0 0-2.6 1.5L5 5.6 3 9l2 1.5a7 7 0 0 0 0 3L3 15l2 3.4 2.4-1a8 8 0 0 0 2.6 1.5l.4 3.1h3.2l.4-3.1a8 8 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="Open menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><svg class="menu-lines-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button id="f3gzSettingsButton" type="button" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.6-1.5L13.6 2h-3.2L10 5.1a8 8 0 0 0-2.6 1.5L5 5.6 3 9l2 1.5a7 7 0 0 0 0 3L3 15l2 3.4 2.4-1a8 8 0 0 0 2.6 1.5l.4 3.1h3.2l.4-3.1a8 8 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="Open menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><svg class="menu-lines-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
 <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button id="themeToggle" type="button" class="icon-btn theme-btn" aria-label="Change color theme" title="Change color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeToggleLabel">Theme: Blue</span></button><button id="profileButton" type="button" class="profile-chip hidden"></button><button id="memberSignOut" type="button" class="hidden">Sign out</button>
 </div></nav></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Customize how the discovery hub looks and feels.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button class="active" data-stab="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.3-3.5 1.8 1.8 0 0 1 1.2-3.1H18a3 3 0 0 0 3-3c0-4.6-4-8.4-9-8.4Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.2" r="1"/></svg>Themes</button><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabThemes" class="f3gz-theme-page"><div id="f3gzThemeGrid" class="f3gz-theme-grid"></div><div class="f3gz-theme-pagination"><button id="f3gzThemePrev" type="button" aria-label="Previous themes"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="f3gzThemePageLabel">1 / 4</span><button id="f3gzThemeNext" type="button" aria-label="Next themes"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></section><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3><label class="f3gz-settings-option"><span>Christmas decorations<small>Toggle snow and festive effects</small></span><input id="f3gzChristmasToggle" type="checkbox"></label>
@@ -2261,41 +2244,5 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 }
 </style>
 
-<div id="f3gzInstallModal" class="f3gz-install-backdrop" role="dialog" aria-modal="true" aria-labelledby="f3gzInstallTitle" hidden><div class="f3gz-install-card"><button id="f3gzInstallClose" class="f3gz-install-close" type="button" aria-label="Close install instructions">×</button><div class="f3gz-install-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div><h2 id="f3gzInstallTitle">Install F3GZ Finder</h2><p>Add F3GZ Finder to your home screen for quick access and an app-like experience.</p><div id="f3gzInstallHelp" class="f3gz-install-help"></div><button id="f3gzInstallAction" class="f3gz-install-action" type="button" hidden>Install app</button></div></div>
-<script>
-(()=>{
- const button=document.getElementById("f3gzInstallApp");
- const modal=document.getElementById("f3gzInstallModal");
- const closeButton=document.getElementById("f3gzInstallClose");
- const help=document.getElementById("f3gzInstallHelp");
- const action=document.getElementById("f3gzInstallAction");
- if(!button||!modal||!help||!action)return;
- let deferredPrompt=null;
- const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
- const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
- const close=()=>{modal.classList.remove("open");modal.hidden=true;button.focus({preventScroll:true});};
- const render=()=>{
-  if(deferredPrompt){help.innerHTML="<strong>Ready to install</strong><br>Tap the button below and confirm the browser's installation prompt.";action.hidden=false;return;}
-  action.hidden=true;
-  if(isIOS){help.innerHTML="<strong>Install on iPhone or iPad</strong><br>1. Open this website in Safari.<br>2. Tap the Share button.<br>3. Choose <strong>Add to Home Screen</strong>.<br>4. Tap <strong>Add</strong> to finish.";}
-  else{help.innerHTML="<strong>Install from your browser</strong><br>Open your browser menu (⋮) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. If that option is not shown, try opening F3GZ in Chrome.";}
- };
- const open=()=>{if(isStandalone()){button.hidden=true;return;}render();modal.hidden=false;modal.classList.add("open");closeButton.focus({preventScroll:true});};
- if(isStandalone()){button.hidden=true;return;}
- button.addEventListener("click",open);
- closeButton.addEventListener("click",close);
- modal.addEventListener("click",event=>{if(event.target===modal)close();});
- document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!modal.hidden)close();});
- action.addEventListener("click",async()=>{
-  if(!deferredPrompt){render();return;}
-  const promptEvent=deferredPrompt;deferredPrompt=null;
-  try{await promptEvent.prompt();const result=await promptEvent.userChoice;if(result&&result.outcome==="accepted")close();else render();}
-  catch(error){console.warn("F3GZ install prompt unavailable:",error);render();}
- });
- window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredPrompt=event;if(!modal.hidden)render();});
- window.addEventListener("appinstalled",()=>{deferredPrompt=null;button.hidden=true;if(!modal.hidden)close();});
- if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(error=>console.warn("F3GZ app install support unavailable:",error)));
-})();
-</script>
 </body>
 </html>
