@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="Install F3GZ Finder on your device.">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/f3gz-app-icon.svg">
+<title>Install F3GZ Finder</title>
+<style>
+:root{color-scheme:dark;--bg:#090d14;--panel:#121a27;--line:#26364a;--text:#f4f7fc;--muted:#a6b3c5;--accent:#e34b55}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 18px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0,#273247 0,transparent 52%),var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+.wrap{width:min(100%,560px)}.brand{text-align:center;margin-bottom:24px}.brand img{width:104px;height:104px;border-radius:25px;box-shadow:0 15px 45px #0008}.brand h1{font-size:clamp(28px,7vw,40px);margin:16px 0 7px;letter-spacing:-1.5px}.brand p{margin:0;color:var(--muted);font-size:14px}
+.card{background:linear-gradient(145deg,#172131,#101722);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 22px 70px #0007}.card h2{font-size:19px;margin:0 0 8px}.card>p{color:var(--muted);line-height:1.6;margin:0 0 20px;font-size:14px}
+.install{width:100%;border:0;border-radius:14px;padding:15px 18px;background:linear-gradient(135deg,#f05c66,#a92d3b);color:white;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 9px 26px #d83b4b40}.install:active{transform:translateY(1px)}
+.steps{display:grid;gap:12px;margin-top:22px}.step{display:flex;gap:13px;align-items:flex-start;padding:13px;background:#ffffff06;border:1px solid #ffffff12;border-radius:14px}.num{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:9px;background:#e34b5525;color:#ff9ca4;font-weight:800;font-size:13px}.step strong{display:block;font-size:14px;margin:1px 0 3px}.step span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.note{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:17px 5px 0}.back{display:block;text-align:center;color:#dbe5f4;text-decoration:none;font-size:13px;margin-top:19px}.back:hover{color:#fff}
+#iosHelp{display:none;margin-top:15px;padding:13px;border-radius:13px;background:#ffffff08;border:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--muted)}#iosHelp strong{color:var(--text)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="brand"><img src="/f3gz-app-icon.svg" alt="F3GZ Finder icon"><h1>Get F3GZ Finder</h1><p>Your discovery hub, right on your home screen.</p></header>
+<section class="card">
+<h2>Install the app</h2>
+<p>Add F3GZ Finder to your device for a standalone app experience. It uses the same website and account.</p>
+<button class="install" id="installButton" type="button">Install F3GZ Finder</button>
+<div id="iosHelp"><strong>Install on iPhone or iPad</strong><br>1. Open this page in Safari.<br>2. Tap the Share button.<br>3. Choose <strong>Add to Home Screen</strong>.<br>4. Tap <strong>Add</strong> to finish.</div>
+<div class="steps" id="androidHelp">
+<div class="step"><div class="num">1</div><div><strong>Tap Install</strong><span>Your browser will show the app installation prompt when supported.</span></div></div>
+<div class="step"><div class="num">2</div><div><strong>Confirm installation</strong><span>F3GZ Finder will be added to your home screen and app list.</span></div></div>
+</div>
+<p class="note">If the install prompt doesn't appear, open your browser menu and choose “Install app” or “Add to Home screen”.</p>
+</section>
+<a class="back" href="/">← Back to F3GZ Finder</a>
+</main>
+<script>
+let deferredPrompt=null;
+const btn=document.getElementById("installButton");
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(ios){document.getElementById("iosHelp").style.display="block";document.getElementById("androidHelp").style.display="none";btn.textContent="How to install on iPhone";}
+if(standalone){btn.textContent="F3GZ Finder is already installed";btn.disabled=true;btn.style.opacity=".65";}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredPrompt=event;});
+btn.addEventListener("click",async()=>{
+ if(ios){document.getElementById("iosHelp").scrollIntoView({behavior:"smooth",block:"center"});return;}
+ if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;return;}
+ if(!standalone)alert("To install F3GZ Finder, open your browser menu and choose “Install app” or “Add to Home screen”.");
+});
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{}));
+</script>
+</body>
+</html>
