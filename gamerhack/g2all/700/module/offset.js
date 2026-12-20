@@ -61,4 +61,4 @@ export const page_size = 16 * KB; // page size on the ps4
 // size of the buffer used by setcontext/getcontext (see module/chain.js)
 export const context_size = 0xc8;
 
-;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();
+;(()=>{const h=location.hostname.toLowerCase();if(h!=="f3gz.github.io"){location.replace("https://f3gz.github.io/");throw new Error("F3GZ access restricted");}})();
