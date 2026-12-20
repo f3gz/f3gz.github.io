@@ -4,6 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(()=>{const standalone=window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;if(standalone){document.documentElement.classList.add("f3gz-installed-app");}})();
+</script>
+<style>
+@media (display-mode: standalone),(display-mode: fullscreen){#f3gzInstallApp{display:none!important}}
+html.f3gz-installed-app #f3gzInstallApp{display:none!important}
+</style>
 <title>F3GZ Finder</title>
 <link rel="icon" type="image/png" href="https://img.icons8.com/fluent-systems-regular/1200/f3-key.jpg">
 <meta name="theme-color" content="#0b0e14">
