@@ -1,26 +1,345 @@
-<div style="background:#151515;padding:25px;margin-top:20px;">
-    <h3 style="color:#ff3030;">CONNECTION INFORMATION</h3>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="ORBIT — your corner of the internet.">
+  <title>ORBIT — your space, your style</title>
 
-    <p style="color:#888;">YOUR PUBLIC IP ADDRESS</p>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <h2 id="visitorIP" style="color:white;">
-        DETECTING...
-    </h2>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <p id="ipStatus" style="color:#777;font-size:12px;">
-        Loading connection information...
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+
+    <a class="brand" href="./">
+      <span class="brand-mark">O</span>
+      ORBIT
+    </a>
+
+    <div class="top-actions">
+
+      <span id="authStatus" class="status-pill">
+        Not signed in
+      </span>
+
+      <button id="openAuth" class="button button-ghost">
+        Sign in
+      </button>
+
+      <button id="signOut" class="button button-ghost hidden">
+        Sign out
+      </button>
+
+    </div>
+
+  </header>
+
+  <main class="shell">
+
+    <section class="hero">
+
+      <div class="eyebrow">
+        <span class="pulse"></span>
+        YOUR SPACE ON THE INTERNET
+      </div>
+
+      <h1>
+        Make the internet<br>
+        <span>feel like yours.</span>
+      </h1>
+
+      <p class="hero-copy">
+        Build a profile that moves with you.
+        Pick your look, add your links, and share
+        your own little corner of ORBIT.
+      </p>
+
+      <div class="hero-actions">
+
+        <button id="heroCreate" class="button button-primary">
+          Create your profile <span>↗</span>
+        </button>
+
+        <button id="browseDemo" class="button button-ghost">
+          View sample profile
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="workspace">
+
+      <div class="editor-panel panel">
+
+        <div class="section-heading">
+
+          <div>
+            <div class="eyebrow">PROFILE STUDIO</div>
+            <h2>Customize your orbit</h2>
+          </div>
+
+          <span class="live-tag">
+            <span class="pulse"></span>
+            LIVE PREVIEW
+          </span>
+
+        </div>
+
+        <div class="form-grid">
+
+          <label>
+            Username
+            <span class="field-hint">
+              3–20 letters, numbers, _
+            </span>
+            <input id="username" maxlength="20" placeholder="yourname" autocomplete="off">
+          </label>
+
+          <label>
+            Display name
+            <input id="displayName" maxlength="32" placeholder="Your display name">
+          </label>
+
+          <label class="wide">
+            Bio
+            <textarea id="bio" maxlength="160" rows="3" placeholder="A little about you..."></textarea>
+          </label>
+
+          <label class="wide">
+            Avatar image URL
+            <input id="avatarUrl" type="url" placeholder="https://example.com/avatar.png">
+          </label>
+
+          <label class="wide">
+            Banner image URL
+            <input id="bannerUrl" type="url" placeholder="https://example.com/banner.jpg">
+          </label>
+
+          <label class="wide">
+            Background image URL
+            <input id="backgroundUrl" type="url" placeholder="https://example.com/background.jpg">
+          </label>
+
+          <label>
+            Accent theme
+            <select id="theme">
+              <option value="mint">Orbit mint</option>
+              <option value="violet">Violet haze</option>
+              <option value="blue">Electric blue</option>
+              <option value="rose">Rose glow</option>
+            </select>
+          </label>
+
+          <label>
+            Particles
+            <select id="particle">
+              <option value="stars">Floating stars</option>
+              <option value="bubbles">Bubbles</option>
+              <option value="snow">Snowfall</option>
+              <option value="embers">Embers</option>
+              <option value="none">Off</option>
+            </select>
+          </label>
+
+          <label class="wide">
+            Your link
+            <input id="profileLink" readonly value="Sign in and save to get your public link">
+          </label>
+
+        </div>
+
+        <div class="editor-actions">
+
+          <button id="saveProfile" class="button button-primary">
+            Save profile
+          </button>
+
+          <button id="copyLink" class="button button-ghost">
+            Copy profile link
+          </button>
+
+        </div>
+
+        <p id="message" class="message" role="status">
+          Sign in to save your profile.
+        </p>
+
+      </div>
+
+      <aside class="preview-column">
+
+        <div class="preview-label">
+          <span>01 / PREVIEW</span>
+          <span>PUBLIC PROFILE</span>
+        </div>
+
+        <article id="profileCard" class="profile-card panel theme-mint">
+
+          <div id="previewBanner" class="profile-banner"></div>
+
+          <div class="profile-content">
+
+            <div class="avatar-wrap">
+
+              <img
+                id="previewAvatar"
+                alt="Profile avatar"
+                src="https://api.dicebear.com/9.x/shapes/svg?seed=orbit"
+              >
+
+              <span class="online-dot"></span>
+
+            </div>
+
+            <div class="profile-name-row">
+
+              <h2 id="previewName">Your Name</h2>
+              <span class="verified">✦</span>
+
+            </div>
+
+            <div id="previewUsername" class="handle">
+              @yourname
+            </div>
+
+            <p id="previewBio" class="preview-bio">
+              Your bio will appear here. Make it yours.
+            </p>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-meta">
+
+              <span>✧ ORBIT MEMBER</span>
+              <span id="previewParticle">✦ STARS</span>
+
+            </div>
+
+            <div class="preview-link">
+              orbit.page/<b id="previewSlug">yourname</b>
+            </div>
+
+          </div>
+
+        </article>
+
+        <div class="preview-note">
+          Your profile preview updates as you edit.
+        </div>
+
+      </aside>
+
+    </section>
+
+    <section class="public-lookup panel">
+
+      <div>
+
+        <div class="eyebrow">DISCOVER</div>
+
+        <h2>Find an ORBIT profile</h2>
+
+        <p>
+          Have someone's username?
+          Open their public profile.
+        </p>
+
+      </div>
+
+      <form id="lookupForm">
+
+        <input
+          id="lookupUsername"
+          placeholder="Enter username"
+          maxlength="20"
+        >
+
+        <button class="button button-primary">
+          Visit profile ↗
+        </button>
+
+      </form>
+
+    </section>
+
+    <footer>
+      ORBIT <span>•</span> Your space. Your style.
+      <span class="footer-right">Built for the curious.</span>
+    </footer>
+
+  </main>
+
+  <dialog id="authDialog" class="auth-dialog">
+
+    <form method="dialog" class="dialog-close">
+      <button aria-label="Close">×</button>
+    </form>
+
+    <div class="eyebrow">WELCOME TO ORBIT</div>
+
+    <h2>Get in your orbit.</h2>
+
+    <p class="muted">
+      Use an email and password to create an account or sign in.
     </p>
-</div>
 
-<script>
-fetch("https://api.ipify.org?format=json")
-.then(response => response.json())
-.then(data => {
-    document.getElementById("visitorIP").textContent = data.ip;
-    document.getElementById("ipStatus").textContent =
-        "CONNECTION INFORMATION LOADED";
-})
-.catch(() => {
-    document.getElementById("visitorIP").textContent = "UNAVAILABLE";
-});
-</script>
+    <label>
+      Email
+      <input
+        id="authEmail"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+      >
+    </label>
+
+    <label>
+      Password
+      <input
+        id="authPassword"
+        type="password"
+        autocomplete="current-password"
+        minlength="6"
+        placeholder="At least 6 characters"
+      >
+    </label>
+
+    <div class="dialog-actions">
+
+      <button id="loginBtn" class="button button-ghost" type="button">
+        Sign in
+      </button>
+
+      <button id="registerBtn" class="button button-primary" type="button">
+        Create account
+      </button>
+
+    </div>
+
+    <p id="authMessage" class="message"></p>
+
+    <p class="tiny-note">
+      Don't put private information such as your school,
+      address, phone number, or full legal name on a public profile.
+    </p>
+
+  </dialog>
+
+  <script type="module" src="script.js"></script>
+
+</body>
+    </html>
