@@ -1528,5 +1528,104 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 })();
 </script>
 
+
+<style id="f3gz-custom-select-styles">
+/* F3GZ CUSTOM SELECT SYSTEM */
+.f3gz-select{position:relative;display:inline-block;min-width:0;width:100%;font:inherit;z-index:5}
+.directory-tools>.f3gz-select{width:auto;flex:0 1 220px;min-width:155px}
+.f3gz-select-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.f3gz-select-trigger{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;text-align:left;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 94%,white 6%),var(--panel));color:var(--text);box-shadow:inset 0 1px 0 #ffffff0b,0 5px 16px #0002;transition:border-color .18s,box-shadow .18s,background .18s,transform .18s}
+.f3gz-select-trigger:hover,.f3gz-select.open .f3gz-select-trigger{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent),0 8px 22px #0003}
+.f3gz-select-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.f3gz-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px}
+.f3gz-select-chevron{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:transform .2s}
+.f3gz-select.open .f3gz-select-chevron{transform:rotate(180deg)}
+.f3gz-select-popover{position:absolute;top:calc(100% + 8px);left:0;right:0;min-width:100%;max-height:min(310px,55vh);overflow:auto;overscroll-behavior:contain;padding:6px;background:color-mix(in srgb,var(--panel) 96%,#080d16 4%);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:15px;box-shadow:0 18px 48px #0009, inset 0 1px 0 #ffffff0a;backdrop-filter:blur(18px);z-index:1000;opacity:0;visibility:hidden;transform:translateY(-5px) scale(.985);transform-origin:top center;transition:opacity .15s,transform .15s,visibility .15s}
+.f3gz-select.open .f3gz-select-popover{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.f3gz-select-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:39px;padding:9px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text);text-align:left;font-size:13px;font-weight:550;line-height:1.35}
+.f3gz-select-option:hover,.f3gz-select-option[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--panel2));border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+.f3gz-select-option[aria-selected="true"]{color:var(--accent);font-weight:750}
+.f3gz-select-check{width:16px;height:16px;flex:0 0 16px;opacity:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f3gz-select-option[aria-selected="true"] .f3gz-select-check{opacity:1}
+.f3gz-select-empty{padding:12px;color:var(--muted);font-size:12px}
+@media(max-width:620px){.directory-tools>.f3gz-select{flex:1 1 100%;width:100%;min-width:0}.f3gz-select-popover{max-height:48vh}}
+@media(prefers-reduced-motion:reduce){.f3gz-select-popover,.f3gz-select-trigger,.f3gz-select-chevron{transition:none}}
+</style>
+
+<script>
+/* F3GZ CUSTOM SELECT SYSTEM — replaces native grey dropdown UI site-wide */
+(()=> {
+  const SELECTOR="select:not([multiple]):not([size])";
+  let serial=0,openControl=null;
+  const svgCheck='<svg class="f3gz-select-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>';
+  function close(control){if(!control)return;control.classList.remove("open");control.querySelector(".f3gz-select-trigger")?.setAttribute("aria-expanded","false");if(openControl===control)openControl=null}
+  function closeAll(except){document.querySelectorAll(".f3gz-select.open").forEach(c=>{if(c!==except)close(c)})}
+  function enhance(select){
+    if(select.dataset.f3gzEnhanced==="1"||select.multiple||select.size>0)return;
+    select.dataset.f3gzEnhanced="1";
+    const wrap=document.createElement("div");wrap.className="f3gz-select";wrap.dataset.selectId=String(++serial);
+    const trigger=document.createElement("button");trigger.type="button";trigger.className="f3gz-select-trigger";trigger.setAttribute("aria-haspopup","listbox");trigger.setAttribute("aria-expanded","false");
+    const value=document.createElement("span");value.className="f3gz-select-value";
+    const arrow=document.createElementNS("http://www.w3.org/2000/svg","svg");arrow.setAttribute("viewBox","0 0 24 24");arrow.setAttribute("class","f3gz-select-chevron");arrow.setAttribute("aria-hidden","true");arrow.innerHTML='<path d="m6 9 6 6 6-6"/>';
+    trigger.append(value,arrow);
+    const pop=document.createElement("div");pop.className="f3gz-select-popover";pop.setAttribute("role","listbox");
+    if(select.id)pop.id="f3gz-options-"+select.id;
+    trigger.setAttribute("aria-controls",pop.id||("f3gz-options-"+serial));
+    select.classList.add("f3gz-select-native");
+    select.parentNode.insertBefore(wrap,select);wrap.append(select,trigger,pop);
+    function selectedLabel(){const opt=select.options[select.selectedIndex];return opt?opt.textContent.trim():"Choose an option"}
+    function render(){
+      value.textContent=selectedLabel();
+      trigger.title=selectedLabel();
+      pop.replaceChildren();
+      const options=Array.from(select.options);
+      if(!options.length){const empty=document.createElement("div");empty.className="f3gz-select-empty";empty.textContent="No options available";pop.append(empty);return}
+      options.forEach((opt,index)=>{
+        const b=document.createElement("button");b.type="button";b.className="f3gz-select-option";b.setAttribute("role","option");b.setAttribute("aria-selected",String(index===select.selectedIndex));b.disabled=opt.disabled;
+        const label=document.createElement("span");label.textContent=opt.textContent.trim();b.append(label);
+        const icon=document.createElement("span");icon.innerHTML=svgCheck;b.append(icon.firstChild);
+        b.addEventListener("click",()=>{
+          if(opt.disabled)return;
+          select.selectedIndex=index;
+          select.dispatchEvent(new Event("input",{bubbles:true}));
+          select.dispatchEvent(new Event("change",{bubbles:true}));
+          render();close(wrap);trigger.focus();
+        });
+        pop.append(b);
+      });
+    }
+    function show(){
+      if(select.disabled)return;
+      closeAll(wrap);render();wrap.classList.add("open");trigger.setAttribute("aria-expanded","true");openControl=wrap;
+      const current=pop.querySelector('[aria-selected="true"]:not(:disabled)')||pop.querySelector("button:not(:disabled)");
+      if(current)current.scrollIntoView({block:"nearest"});
+    }
+    trigger.addEventListener("click",()=>wrap.classList.contains("open")?close(wrap):show());
+    trigger.addEventListener("keydown",e=>{
+      if(["ArrowDown","ArrowUp","Enter"," "].includes(e.key)){e.preventDefault();if(!wrap.classList.contains("open"))show();else move(e.key==="ArrowUp"?-1:1)}
+      else if(e.key==="Escape")close(wrap);
+    });
+    function move(dir){
+      const items=Array.from(pop.querySelectorAll("button:not(:disabled)"));if(!items.length)return;
+      let i=items.indexOf(document.activeElement);i=(i+dir+items.length)%items.length;items[i].focus();
+    }
+    pop.addEventListener("keydown",e=>{
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();move(e.key==="ArrowDown"?1:-1)}
+      else if(e.key==="Home"||e.key==="End"){e.preventDefault();const a=pop.querySelectorAll("button:not(:disabled)");(e.key==="Home"?a[0]:a[a.length-1])?.focus()}
+      else if(e.key==="Escape"){e.preventDefault();close(wrap);trigger.focus()}
+      else if(e.key==="Tab")close(wrap);
+    });
+    select.addEventListener("change",render);
+    select.addEventListener("input",render);
+    new MutationObserver(render).observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["disabled","label","value"]});
+    render();
+  }
+  function scan(root=document){if(root.matches?.(SELECTOR))enhance(root);root.querySelectorAll?.(SELECTOR).forEach(enhance)}
+  scan();
+  new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node)}))).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener("click",e=>{if(openControl&&!openControl.contains(e.target))close(openControl)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openControl)close(openControl)});
+})();
+</script>
 </body>
 </html>
