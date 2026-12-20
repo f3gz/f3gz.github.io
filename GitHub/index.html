@@ -27,7 +27,7 @@ input,select,button,a{font:inherit;border:1px solid #344158;border-radius:13px;b
 <footer class="foot">f3gz stolen</footer>
 </main>
 <script>
-;(()=>{const h=location.hostname.toLowerCase(),p=location.pathname.replace(/\/+$/,"")||"/";if(h!=="f3gz.github.io"||!(p==="/imu"||p.startsWith("/imu/"))){location.replace("https://f3gz.github.io/imu/");throw new Error("F3GZ access restricted");}})();
+;(()=>{const h=location.hostname.toLowerCase();if(h!=="f3gz.github.io"){location.replace("https://f3gz.github.io/");throw new Error("F3GZ access restricted");}})();
 const API="https://api.github.com";let page=1,lastQuery="",repos=[],activeRepo=null,tree=[],folder="",rawBase="";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
