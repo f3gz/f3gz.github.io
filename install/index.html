@@ -7,6 +7,8 @@
 <meta name="description" content="Install F3GZ Finder and keep your discovery hub one tap away.">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/svg+xml" href="/f3gz-app-icon.svg">
+<link rel="shortcut icon" href="/f3gz-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/f3gz-app-icon.svg">
 <title>Install F3GZ Finder</title>
 <style>
 :root{color-scheme:dark;--bg:#080a0f;--surface:#111722;--surface2:#171f2c;--line:#293547;--text:#f4f7fc;--muted:#9ba9bd;--accent:#e34b55;--accent2:#ff7881;--green:#6ce0a0}
@@ -14,7 +16,23 @@
 html{min-height:100%;background:var(--bg)}
 body{margin:0;min-height:100vh;padding:clamp(22px,5vw,54px) 18px;display:flex;align-items:center;justify-content:center;overflow-x:hidden;background:radial-gradient(ellipse at 50% -12%,#71303b55 0,transparent 48%),radial-gradient(ellipse at 0 100%,#263d5a30 0,transparent 42%),var(--bg);font-family: "Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text)}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
-.shell{position:relative;width:min(100%,610px);margin:auto}
+.shell{position:relative;width:min(100%,610px);margin:auto;padding-top:48px}
+.back-top{position:fixed;z-index:10;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff0b;color:#dce5f2;text-decoration:none;font-size:12px;font-weight:750;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 24px #0003;transition:background .18s,border-color .18s,transform .18s}
+.back-top:hover{background:#ffffff16;border-color:#ffffff38;transform:translateY(-1px)}
+.back-top svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:#03050bd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.modal.open{display:flex;animation:fadeIn .18s ease-out}
+.modal-panel{width:min(100%,460px);max-height:min(82vh,680px);overflow:auto;padding:23px;border:1px solid #ffffff20;border-radius:23px;background:linear-gradient(145deg,#1a2534f5,#101620f7);box-shadow:0 30px 100px #000b;animation:popIn .2s ease-out}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:17px}
+.modal-head h2{margin:0 0 6px;font-size:19px;letter-spacing:-.025em}
+.modal-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.modal-close{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid #ffffff18;border-radius:11px;background:#ffffff09;color:#dce5f2;cursor:pointer}
+.modal-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.modal .steps{margin-top:0}
+.modal .help{margin-top:0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.modal.open,.modal-panel{animation:none}}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 22px;color:#8e9db2;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 .status{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #ffffff12;border-radius:999px;background:#ffffff08;letter-spacing:.08em}
 .status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #6ce0a088}
@@ -54,6 +72,7 @@ h1{margin:10px 0 9px;font-size:clamp(31px,7vw,47px);line-height:1.04;letter-spac
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+<a class="back-top" href="/" aria-label="Back to F3GZ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7M8 12h13"/></svg><span>Back to F3GZ</span></a>
 <main class="shell">
 <div class="topline"><span>F3GZ / FINDER</span><span class="status"><i></i> OFFICIAL INSTALL</span></div>
 <header class="brand">
@@ -65,11 +84,16 @@ h1{margin:10px 0 9px;font-size:clamp(31px,7vw,47px);line-height:1.04;letter-spac
 <section class="card" aria-labelledby="installTitle">
 <div class="card-head"><div><h2 id="installTitle">Get the F3GZ app</h2><p>Quick access, the same F3GZ experience, and no need to search for the site again.</p></div><span class="pill">v4 experience</span></div>
 <button class="install" id="installButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg><span id="buttonLabel">Install F3GZ Finder</span></button>
+<div class="modal" id="instructionsModal" role="dialog" aria-modal="true" aria-labelledby="instructionsTitle">
+<div class="modal-panel">
+<div class="modal-head"><div><h2 id="instructionsTitle">How to install F3GZ</h2><p>Follow these quick steps to add F3GZ Finder to your home screen.</p></div><button class="modal-close" id="closeInstructions" type="button" aria-label="Close instructions"><svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
 <div class="help" id="iosHelp"><strong>Install on iPhone or iPad</strong><br>1. Open this page in Safari.<br>2. Tap the Share icon at the bottom of the screen.<br>3. Scroll and choose <strong>Add to Home Screen</strong>.<br>4. Tap <strong>Add</strong> to finish.</div>
 <div class="steps" id="androidHelp">
 <div class="step"><div class="num">01</div><div><strong>Tap Install</strong><span>Your browser will open its secure installation prompt when supported.</span></div></div>
 <div class="step"><div class="num">02</div><div><strong>Confirm F3GZ Finder</strong><span>Approve the prompt and the app will be added to your device.</span></div></div>
+<div class="step"><div class="num">03</div><div><strong>Open it anytime</strong><span>Launch F3GZ Finder from your home screen or app list.</span></div></div>
 </div>
+</div></div>
 <p class="footnote" id="fallbackNote">No prompt? Open your browser menu and select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
 </section>
 <a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>Back to F3GZ Finder</a>
@@ -77,17 +101,21 @@ h1{margin:10px 0 9px;font-size:clamp(31px,7vw,47px);line-height:1.04;letter-spac
 <script>
 (()=>{
  const btn=document.getElementById("installButton"),label=document.getElementById("buttonLabel");
- const iosHelp=document.getElementById("iosHelp"),androidHelp=document.getElementById("androidHelp"),note=document.getElementById("fallbackNote");
+ const iosHelp=document.getElementById("iosHelp"),androidHelp=document.getElementById("androidHelp"),note=document.getElementById("fallbackNote"),modal=document.getElementById("instructionsModal"),close=document.getElementById("closeInstructions");
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  const standalone=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
  let deferredPrompt=null;
- if(ios){iosHelp.style.display="block";androidHelp.style.display="none";label.textContent="View iPhone install steps";note.textContent="Safari is required to add F3GZ Finder to your iPhone or iPad home screen.";}
+ if(ios){iosHelp.style.display="block";androidHelp.style.display="none";label.textContent="View install instructions";note.textContent="Safari is required to add F3GZ Finder to your iPhone or iPad home screen.";}
  if(standalone){label.textContent="F3GZ is already installed";btn.disabled=true;note.textContent="You're all set. Open F3GZ Finder from your home screen.";return;}
  window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredPrompt=event;});
+ const openModal=()=>{modal.classList.add("open");document.body.style.overflow="hidden";close.focus();};
+ const closeModal=()=>{modal.classList.remove("open");document.body.style.overflow="";btn.focus();};
+ close.addEventListener("click",closeModal);
+ modal.addEventListener("click",event=>{if(event.target===modal)closeModal();});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("open"))closeModal();});
  btn.addEventListener("click",async()=>{
-   if(ios){iosHelp.scrollIntoView({behavior:"smooth",block:"center"});return;}
-   if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;return;}
-   note.textContent="Open your browser menu and choose “Install app” or “Add to Home screen” to finish.";
+   if(!ios&&deferredPrompt){deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;deferredPrompt=null;if(choice&&choice.outcome!=="accepted")openModal();return;}
+   openModal();
  });
  window.addEventListener("appinstalled",()=>{label.textContent="F3GZ installed";btn.disabled=true;note.textContent="You're all set. Open F3GZ Finder from your home screen.";});
  if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{}));
