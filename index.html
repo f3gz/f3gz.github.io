@@ -3,702 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090f">
-<title>F3GZ Studio</title>
+<meta name="theme-color" content="#0b0b0e">
+<title>We've Moved | New Location</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script>
+<meta name="description" content="We've moved! Visit our new website at our updated address.">
 
 <style>
-:root {
-    --bg: #09090f;
-    --panel: #11111b;
-    --panel2: #171725;
-    --border: rgba(255,255,255,.08);
-    --text: #f5f5ff;
-    --muted: #9292a8;
-    --accent: #8b5cf6;
-    --accent2: #6d4aff;
-    --green: #43d99b;
-    --red: #ff647c;
-}
-
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    background:
-        radial-gradient(ellipse at 15% 0%, rgba(109,74,255,.13), transparent 40%),
-        var(--bg);
-    color: var(--text);
-    font-family: Inter, sans-serif;
     min-height: 100vh;
-}
-
-button, input, textarea {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-.app {
-    display: flex;
-    min-height: 100vh;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: 245px;
-    background: rgba(13,13,22,.96);
-    border-right: 1px solid var(--border);
-    padding: 25px 16px;
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-}
-
-.logo {
     display: flex;
     align-items: center;
-    gap: 11px;
-    font-size: 19px;
-    font-weight: 800;
-    margin-bottom: 38px;
-    padding: 0 10px;
-}
-
-.logo-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #a78bfa, #6d4aff);
-    display: grid;
-    place-items: center;
-    color: white;
-}
-
-.logo span {
-    color: #a78bfa;
-}
-
-.nav-label {
-    color: #66667d;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    padding: 0 12px;
-    margin: 18px 0 10px;
-}
-
-.nav-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    margin-bottom: 5px;
-    color: var(--muted);
-    background: transparent;
-    border: 0;
-    border-radius: 9px;
-    text-align: left;
-    font-size: 13px;
-    font-weight: 600;
-    transition: .2s;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-    background: rgba(139,92,246,.14);
-    color: #c4b5fd;
-}
-
-.nav-btn.active {
-    box-shadow: inset 3px 0 #9b7aff;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-    border-top: 1px solid var(--border);
-    padding-top: 18px;
-}
-
-.status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 10px var(--green);
-}
-
-/* MAIN */
-
-.main {
-    flex: 1;
-    min-width: 0;
-    padding: 30px;
-}
-
-.topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.page-title {
-    font-size: 23px;
-    font-weight: 800;
-}
-
-.page-subtitle {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 6px;
-}
-
-.top-badge {
-    border: 1px solid rgba(139,92,246,.3);
-    background: rgba(139,92,246,.1);
-    color: #c4b5fd;
-    border-radius: 30px;
-    padding: 9px 13px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.page {
-    display: none;
-    animation: fade .25s ease;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes fade {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* DASHBOARD */
-
-.hero {
-    border: 1px solid rgba(167,139,250,.2);
+    justify-content: center;
+    padding: 25px;
+    font-family: Arial, Helvetica, sans-serif;
     background:
-        radial-gradient(circle at 85% 20%, rgba(139,92,246,.25), transparent 35%),
-        linear-gradient(120deg, #171329, #11111b);
-    border-radius: 17px;
-    padding: 32px;
-    margin-bottom: 22px;
-}
-
-.hero-tag {
-    color: #b9a5ff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 14px;
-}
-
-.hero h2 {
-    font-size: clamp(25px, 5vw, 38px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    max-width: 550px;
-}
-
-.hero p {
-    color: #aaa8c0;
-    font-size: 13px;
-    line-height: 1.7;
-    max-width: 490px;
-    margin: 13px 0 20px;
-}
-
-.primary-btn {
-    border: 0;
-    background: linear-gradient(135deg, #9b7aff, #7048e8);
-    color: white;
-    border-radius: 9px;
-    padding: 12px 17px;
-    font-size: 12px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: .2s;
-}
-
-.primary-btn:hover {
-    filter: brightness(1.15);
-    transform: translateY(-1px);
-}
-
-.secondary-btn {
-    border: 1px solid var(--border);
-    background: var(--panel2);
-    color: var(--text);
-    border-radius: 9px;
-    padding: 11px 15px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.stat-card,
-.card {
-    background: rgba(17,17,27,.88);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 19px;
-}
-
-.stat-card small {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.stat-card h3 {
-    font-size: 25px;
-    margin-top: 10px;
-}
-
-.section-heading {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 14px;
-}
-
-.quick-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 13px;
-}
-
-.quick-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 19px;
-    text-align: left;
-    color: white;
-    transition: .2s;
-}
-
-.quick-card:hover {
-    border-color: rgba(167,139,250,.5);
-    transform: translateY(-2px);
-}
-
-.quick-card i {
-    color: #a78bfa;
-    margin-bottom: 15px;
-}
-
-.quick-card h4 {
-    font-size: 13px;
-    margin-bottom: 7px;
-}
-
-.quick-card p {
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--muted);
-}
-
-/* PROMPT LIBRARY */
-
-.toolbar {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
-}
-
-.search-input,
-.field,
-textarea {
-    width: 100%;
-    background: #0c0c14;
-    border: 1px solid var(--border);
-    color: white;
-    border-radius: 9px;
-    padding: 12px;
-    outline: none;
-    font-size: 12px;
-}
-
-.search-input {
-    flex: 1;
-    min-width: 180px;
-}
-
-.search-input:focus,
-.field:focus,
-textarea:focus {
-    border-color: #8b5cf6;
-}
-
-.prompt-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-}
-
-.prompt-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 18px;
-    border-radius: 12px;
-}
-
-.prompt-card h3 {
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.prompt-card p {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
-    margin-bottom: 15px;
-    overflow-wrap: anywhere;
-}
-
-.prompt-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.small-btn {
-    border: 1px solid var(--border);
-    background: #1a1928;
-    color: #d4d0e5;
-    padding: 8px 11px;
-    border-radius: 7px;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.small-btn:hover {
-    border-color: #8b5cf6;
-}
-
-.empty {
-    color: var(--muted);
-    font-size: 12px;
-    padding: 30px;
-    text-align: center;
-    grid-column: 1/-1;
-}
-
-/* AI CHAT */
-
-.chat-layout {
-    display: flex;
-    flex-direction: column;
-    height: min(680px, calc(100vh - 180px));
-    min-height: 440px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+        radial-gradient(circle at 50% 0%, rgba(220,30,45,.17), transparent 45%),
+        #0b0b0e;
+    color: #fff;
     overflow: hidden;
 }
 
-.chat-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 15px 18px;
-    border-bottom: 1px solid var(--border);
-}
-
-.ai-avatar {
-    width: 34px;
-    height: 34px;
-    background: linear-gradient(135deg, #9b7aff, #6541db);
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-}
-
-.chat-header h3 {
-    font-size: 13px;
-}
-
-.chat-header p {
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 4px;
-}
-
-.chat-messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.message {
-    max-width: 85%;
-    padding: 12px 14px;
-    border-radius: 12px;
-    font-size: 12px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.message.ai {
-    align-self: flex-start;
-    background: #1b1a2b;
-    border: 1px solid var(--border);
-}
-
-.message.user {
-    align-self: flex-end;
-    background: #6745d5;
-    color: white;
-}
-
-.chat-input-area {
-    border-top: 1px solid var(--border);
-    padding: 13px;
-    display: flex;
-    gap: 9px;
-    align-items: flex-end;
-}
-
-.chat-input-area textarea {
-    resize: none;
-    min-height: 43px;
-    max-height: 120px;
-}
-
-.send-btn {
-    height: 43px;
-    min-width: 85px;
-    border: 0;
-    border-radius: 9px;
-    background: #8058ed;
-    color: white;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 0 13px;
-}
-
-.send-btn:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-}
-
-/* THINKING SPINNER */
-
-.spinner {
-    display: inline-block;
-    width: 13px;
-    height: 13px;
-    border: 2px solid rgba(255,255,255,.3);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin .7s linear infinite;
-    vertical-align: middle;
-    margin-right: 7px;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.typing {
-    color: #bba8ff;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-/* DISCORD EDITOR */
-
-.editor-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.form-card,
-.preview-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 19px;
-    min-width: 0;
-}
-
-.form-card h3,
-.preview-card h3 {
-    font-size: 14px;
-    margin-bottom: 17px;
-}
-
-.form-group {
-    margin-bottom: 14px;
-}
-
-.form-group label {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 700;
-    margin-bottom: 7px;
-}
-
-.form-group textarea {
-    min-height: 95px;
-    resize: vertical;
-}
-
-.color-field {
+.container {
     width: 100%;
-    height: 40px;
-    background: #0c0c14;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 4px;
+    max-width: 540px;
+    text-align: center;
+    padding: 55px 35px;
+    background: rgba(20,20,25,.88);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 24px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.5);
+    animation: appear .8s ease;
 }
 
-.discord-preview {
-    background: #313338;
-    border-radius: 9px;
+.icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    background: rgba(220,30,45,.13);
+    border: 1px solid rgba(220,30,45,.3);
+    font-size: 32px;
+    color: #ff394d;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: rgba(220,30,45,.12);
+    color: #ff5363;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+}
+
+h1 span {
+    color: #ed3548;
+}
+
+.description {
+    color: #9999a5;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.destination {
     padding: 17px;
-    color: #dbdee1;
-    font-family: Arial, sans-serif;
-    min-height: 190px;
+    background: #111115;
+    border: 1px solid #29292f;
+    border-radius: 13px;
+    margin-bottom: 25px;
 }
 
-.discord-embed {
-    border-left: 4px solid #8b5cf6;
-    background: #2b2d31;
-    border-radius: 4px;
-    padding: 13px;
-    max-width: 100%;
-}
-
-.discord-embed h4 {
-    font-size: 14px;
+.destination small {
+    display: block;
+    color: #777783;
+    font-size: 10px;
+    letter-spacing: 2px;
     margin-bottom: 9px;
 }
 
-.discord-embed p {
-    font-size: 12px;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+.destination a {
+    color: #ff5263;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    word-break: break-all;
 }
 
-.discord-footer {
-    font-size: 10px;
-    color: #aaa;
-    margin-top: 12px;
+.countdown {
+    margin-bottom: 22px;
 }
 
-/* ADD PROMPT */
-
-.add-form {
-    max-width: 650px;
+.countdown p {
+    color: #92929e;
+    font-size: 13px;
+    margin-bottom: 12px;
 }
 
-/* MOBILE */
+.timer {
+    font-size: 38px;
+    font-weight: 900;
+    color: white;
+}
 
-@media(max-width: 800px) {
-    .sidebar {
-        width: 65px;
-        padding: 18px 8px;
+.timer span {
+    color: #ed3548;
+}
+
+.progress {
+    width: 100%;
+    height: 5px;
+    background: #29292f;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #b91c30, #ff5263);
+    border-radius: 20px;
+    animation: progress 5s linear forwards;
+}
+
+.button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: linear-gradient(135deg, #e52b40, #b8172d);
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(220,30,45,.25);
+}
+
+.footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    color: #666672;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer strong {
+    color: #ed3548;
+}
+
+@keyframes progress {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
-
-    .logo {
-        justify-content: center;
-        padding: 0;
-    }
-
-    .logo-text,
-    .nav-btn span,
-    .nav-label,
-    .sidebar-bottom {
-        display: none;
-    }
-
-    .nav-btn {
-        justify-content: center;
-        padding: 13px 5px;
-    }
-
-    .nav-btn i {
-        width: 19px;
-        height: 19px;
-    }
-
-    .main {
-        padding: 20px 14px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@media(max-width: 600px) {
-    .stats,
-    .quick-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .prompt-grid,
-    .editor-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 23px;
-    }
-
-    .topbar {
-        align-items: flex-start;
-    }
-
-    .top-badge {
-        font-size: 9px;
-        padding: 8px;
-    }
-
-    .chat-layout {
-        height: calc(100vh - 175px);
-    }
-
-    .message {
-        max-width: 94%;
+@media(max-width:480px) {
+    .container {
+        padding: 40px 23px;
     }
 }
 </style>
@@ -706,681 +203,62 @@ textarea:focus {
 
 <body>
 
-<div class="app">
+<main class="container">
 
-<!-- SIDEBAR -->
+    <div class="icon">↗</div>
 
-<aside class="sidebar">
+    <div class="badge">IMPORTANT ANNOUNCEMENT</div>
 
-    <div class="logo">
-        <div class="logo-icon"><i data-lucide="orbit"></i></div>
-        <div class="logo-text">F3GZ <span>STUDIO</span></div>
+    <h1>WE HAVE <span>MOVED.</span></h1>
+
+    <p class="description">
+        We've officially moved to a new location!
+        This page is no longer our active destination.
+        Please use our new link to access the updated website.
+    </p>
+
+    <div class="destination">
+        <small>OUR NEW LOCATION</small>
+        <a href="https://f3gz.github.io/imu/">
+            f3gz.github.io/imu/
+        </a>
     </div>
 
-    <div class="nav-label">WORKSPACE</div>
-
-    <button class="nav-btn active" data-page="dashboard">
-        <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
-    </button>
-
-    <button class="nav-btn" data-page="prompts">
-        <i data-lucide="library"></i><span>Prompt Library</span>
-    </button>
-
-    <button class="nav-btn" data-page="ai">
-        <i data-lucide="bot"></i><span>AI Generator</span>
-    </button>
-
-    <div class="nav-label">TOOLS</div>
-
-    <button class="nav-btn" data-page="discord">
-        <i data-lucide="message-square"></i><span>Discord Editor</span>
-    </button>
-
-    <button class="nav-btn" data-page="add">
-        <i data-lucide="plus-circle"></i><span>Add Prompt</span>
-    </button>
-
-    <div class="sidebar-bottom">
-        <div class="status">
-            <span class="status-dot"></span>
-            Studio online
+    <div class="countdown">
+        <p>You will be automatically redirected in</p>
+        <div class="timer">
+            <span id="seconds">5</span> seconds
         </div>
     </div>
 
-</aside>
+    <div class="progress">
+        <div class="progress-bar"></div>
+    </div>
 
-<!-- MAIN CONTENT -->
+    <a class="button" href="https://f3gz.github.io/imu/">
+        GO TO NEW WEBSITE →
+    </a>
 
-<main class="main">
-
-    <header class="topbar">
-        <div>
-            <h1 class="page-title" id="pageTitle">Dashboard</h1>
-            <p class="page-subtitle" id="pageSubtitle">Your creative workspace.</p>
-        </div>
-        <div class="top-badge">F3GZ STUDIO V2</div>
-    </header>
-
-    <!-- DASHBOARD -->
-
-    <section class="page active" id="dashboard">
-
-        <div class="hero">
-            <div class="hero-tag">YOUR CREATIVE WORKSPACE</div>
-            <h2>Build something<br>extraordinary.</h2>
-            <p>
-                Welcome to F3GZ Studio. Create prompts, generate ideas
-                with AI, and design Discord embeds from one workspace.
-            </p>
-            <button class="primary-btn" onclick="showPage('ai')">
-                <i data-lucide="sparkles"></i>
-                Open AI Generator
-            </button>
-        </div>
-
-        <div class="stats">
-            <div class="stat-card">
-                <small>Saved prompts</small>
-                <h3 id="promptCount">3</h3>
-            </div>
-
-            <div class="stat-card">
-                <small>AI assistant</small>
-                <h3 style="color:#a78bfa">Ready</h3>
-            </div>
-
-            <div class="stat-card">
-                <small>Workspace</small>
-                <h3 style="color:#43d99b">Online</h3>
-            </div>
-        </div>
-
-        <h3 class="section-heading">Quick access</h3>
-
-        <div class="quick-grid">
-
-            <button class="quick-card" onclick="showPage('prompts')">
-                <i data-lucide="library"></i>
-                <h4>Prompt Library</h4>
-                <p>Browse and manage your saved prompts.</p>
-            </button>
-
-            <button class="quick-card" onclick="showPage('ai')">
-                <i data-lucide="bot"></i>
-                <h4>AI Generator</h4>
-                <p>Chat with your connected AI assistant.</p>
-            </button>
-
-            <button class="quick-card" onclick="showPage('discord')">
-                <i data-lucide="message-square"></i>
-                <h4>Discord Editor</h4>
-                <p>Create and preview Discord embed JSON.</p>
-            </button>
-
-        </div>
-    </section>
-
-    <!-- PROMPT LIBRARY -->
-
-    <section class="page" id="prompts">
-
-        <div class="toolbar">
-            <input
-                class="search-input"
-                id="promptSearch"
-                placeholder="Search your prompts..."
-                oninput="renderPrompts()"
-            >
-
-            <button class="primary-btn" onclick="showPage('add')">
-                <i data-lucide="plus"></i>
-                Add prompt
-            </button>
-        </div>
-
-        <div class="prompt-grid" id="promptGrid"></div>
-
-    </section>
-
-    <!-- AI GENERATOR -->
-
-    <section class="page" id="ai">
-
-        <div class="chat-layout">
-
-            <div class="chat-header">
-                <div class="ai-avatar">
-                    <i data-lucide="bot"></i>
-                </div>
-                <div>
-                    <h3>F3GZ AI Assistant</h3>
-                    <p>Connected through your Render backend</p>
-                </div>
-            </div>
-
-            <div class="chat-messages" id="chatMessages">
-
-                <div class="message ai">
-                    Welcome to F3GZ AI. What would you like to create today?
-                </div>
-
-            </div>
-
-            <div class="chat-input-area">
-
-                <textarea
-                    id="chatInput"
-                    placeholder="Message F3GZ AI..."
-                    rows="1"
-                    onkeydown="handleChatKey(event)"
-                ></textarea>
-
-                <button class="send-btn" id="sendButton" onclick="sendChat()">
-                    Send
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- DISCORD EDITOR -->
-
-    <section class="page" id="discord">
-
-        <div class="editor-grid">
-
-            <div class="form-card">
-                <h3>Embed configuration</h3>
-
-                <div class="form-group">
-                    <label>EMBED TITLE</label>
-                    <input class="field" id="embedTitle"
-                        placeholder="Enter embed title"
-                        oninput="updateEmbed()">
-                </div>
-
-                <div class="form-group">
-                    <label>DESCRIPTION</label>
-                    <textarea id="embedDescription"
-                        placeholder="Write your embed description..."
-                        oninput="updateEmbed()"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>FOOTER</label>
-                    <input class="field" id="embedFooter"
-                        placeholder="Embed footer"
-                        oninput="updateEmbed()">
-                </div>
-
-                <div class="form-group">
-                    <label>EMBED COLOR</label>
-                    <input class="color-field" type="color"
-                        id="embedColor" value="#8b5cf6"
-                        oninput="updateEmbed()">
-                </div>
-
-                <button class="primary-btn" onclick="copyEmbed()">
-                    <i data-lucide="copy"></i>
-                    Copy JSON
-                </button>
-
-            </div>
-
-            <div class="preview-card">
-                <h3>Live preview</h3>
-
-                <div class="discord-preview">
-                    <div class="discord-embed" id="discordEmbed">
-
-                        <h4 id="previewTitle">Embed title</h4>
-
-                        <p id="previewDescription">
-                            Your description will appear here.
-                        </p>
-
-                        <div class="discord-footer" id="previewFooter">
-                            F3GZ Studio
-                        </div>
-
-                    </div>
-                </div>
-
-                <p style="color:var(--muted);font-size:10px;margin-top:12px">
-                    Preview of your Discord-style embed.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ADD PROMPT -->
-
-    <section class="page" id="add">
-
-        <div class="form-card add-form">
-            <h3>Create a prompt</h3>
-
-            <div class="form-group">
-                <label>PROMPT NAME</label>
-                <input class="field" id="newPromptName"
-                    placeholder="Example: Website Developer">
-            </div>
-
-            <div class="form-group">
-                <label>PROMPT DESCRIPTION</label>
-                <textarea id="newPromptText"
-                    placeholder="Write your prompt here..."></textarea>
-            </div>
-
-            <button class="primary-btn" onclick="savePrompt()">
-                <i data-lucide="save"></i>
-                Save prompt
-            </button>
-        </div>
-
-    </section>
+    <div class="footer">
+        CREATED BY <strong>F3GZ</strong>
+    </div>
 
 </main>
-</div>
 
 <script>
+let seconds = 5;
+const destination = "https://f3gz.github.io/imu/";
 
-/* CONFIGURATION */
+const timer = setInterval(() => {
+    seconds--;
 
-const API_URL = "https://f3gz-ai.onrender.com";
+    document.getElementById("seconds").textContent = seconds;
 
-/* NAVIGATION */
-
-const pageInfo = {
-    dashboard: ["Dashboard", "Your creative workspace."],
-    prompts: ["Prompt Library", "Manage your saved prompts."],
-    ai: ["AI Generator", "Create something with your AI assistant."],
-    discord: ["Discord Editor", "Design and preview Discord embeds."],
-    add: ["Add Prompt", "Create and save your own prompts."]
-};
-
-function showPage(page) {
-
-    document.querySelectorAll(".page").forEach(el => {
-        el.classList.remove("active");
-    });
-
-    document.querySelectorAll(".nav-btn").forEach(el => {
-        el.classList.remove("active");
-    });
-
-    const selectedPage = document.getElementById(page);
-
-    if (!selectedPage) return;
-
-    selectedPage.classList.add("active");
-
-    const button = document.querySelector(
-        `.nav-btn[data-page="${page}"]`
-    );
-
-    if (button) button.classList.add("active");
-
-    document.getElementById("pageTitle").textContent =
-        pageInfo[page][0];
-
-    document.getElementById("pageSubtitle").textContent =
-        pageInfo[page][1];
-
-    if (page === "prompts") renderPrompts();
-
-    if (window.lucide) lucide.createIcons();
-}
-
-document.querySelectorAll(".nav-btn").forEach(button => {
-    button.addEventListener("click", () => {
-        showPage(button.dataset.page);
-    });
-});
-
-/* PROMPT LIBRARY */
-
-const starterPrompts = [
-    {
-        id: 1,
-        name: "Website Developer",
-        text: "Act as a professional web developer. Help me build responsive, modern websites using clean HTML, CSS, and JavaScript. Explain important steps and provide complete working code."
-    },
-    {
-        id: 2,
-        name: "Discord Server Designer",
-        text: "Act as a Discord server designer. Help me plan channels, roles, permissions, server layouts, rules, and professional community experiences."
-    },
-    {
-        id: 3,
-        name: "Creative Assistant",
-        text: "Act as a creative assistant. Help me brainstorm original ideas, improve designs, write content, and organize projects into practical steps."
+    if (seconds <= 0) {
+        clearInterval(timer);
+        window.location.replace(destination);
     }
-];
-
-let prompts = [];
-
-try {
-    prompts = JSON.parse(localStorage.getItem("f3gz_prompts")) || starterPrompts;
-} catch {
-    prompts = starterPrompts;
-}
-
-function savePromptStorage() {
-    localStorage.setItem("f3gz_prompts", JSON.stringify(prompts));
-    document.getElementById("promptCount").textContent = prompts.length;
-}
-
-function renderPrompts() {
-
-    const grid = document.getElementById("promptGrid");
-    const search = document.getElementById("promptSearch").value.toLowerCase();
-
-    const filtered = prompts.filter(prompt =>
-        prompt.name.toLowerCase().includes(search) ||
-        prompt.text.toLowerCase().includes(search)
-    );
-
-    grid.innerHTML = "";
-
-    if (!filtered.length) {
-        grid.innerHTML = '<div class="empty">No prompts found.</div>';
-        return;
-    }
-
-    filtered.forEach(prompt => {
-
-        const card = document.createElement("div");
-        card.className = "prompt-card";
-
-        const title = document.createElement("h3");
-        title.textContent = prompt.name;
-
-        const description = document.createElement("p");
-        description.textContent = prompt.text;
-
-        const actions = document.createElement("div");
-        actions.className = "prompt-actions";
-
-        const useButton = document.createElement("button");
-        useButton.className = "small-btn";
-        useButton.textContent = "Use prompt";
-
-        useButton.onclick = () => {
-            showPage("ai");
-            document.getElementById("chatInput").value = prompt.text;
-        };
-
-        const copyButton = document.createElement("button");
-        copyButton.className = "small-btn";
-        copyButton.textContent = "Copy";
-
-        copyButton.onclick = async () => {
-            try {
-                await navigator.clipboard.writeText(prompt.text);
-                copyButton.textContent = "Copied!";
-                setTimeout(() => copyButton.textContent = "Copy", 1200);
-            } catch {
-                alert("Copy failed. Please select and copy the prompt manually.");
-            }
-        };
-
-        const deleteButton = document.createElement("button");
-        deleteButton.className = "small-btn";
-        deleteButton.textContent = "Delete";
-
-        deleteButton.onclick = () => {
-            prompts = prompts.filter(item => item.id !== prompt.id);
-            savePromptStorage();
-            renderPrompts();
-        };
-
-        actions.append(useButton, copyButton, deleteButton);
-        card.append(title, description, actions);
-        grid.appendChild(card);
-    });
-}
-
-function savePrompt() {
-
-    const name = document.getElementById("newPromptName").value.trim();
-    const text = document.getElementById("newPromptText").value.trim();
-
-    if (!name || !text) {
-        alert("Please enter a prompt name and description.");
-        return;
-    }
-
-    prompts.unshift({
-        id: Date.now(),
-        name,
-        text
-    });
-
-    savePromptStorage();
-
-    document.getElementById("newPromptName").value = "";
-    document.getElementById("newPromptText").value = "";
-
-    showPage("prompts");
-    renderPrompts();
-}
-
-savePromptStorage();
-renderPrompts();
-
-/* AI CHAT */
-
-let chatHistory = [];
-
-function addMessage(text, type) {
-
-    const messages = document.getElementById("chatMessages");
-    const message = document.createElement("div");
-
-    message.className = "message " + type;
-    message.textContent = text;
-
-    messages.appendChild(message);
-    messages.scrollTop = messages.scrollHeight;
-
-    return message;
-}
-
-function handleChatKey(event) {
-    if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        sendChat();
-    }
-}
-
-async function sendChat() {
-
-    const input = document.getElementById("chatInput");
-    const button = document.getElementById("sendButton");
-
-    const userText = input.value.trim();
-
-    if (!userText || button.disabled) return;
-
-    addMessage(userText, "user");
-
-    input.value = "";
-
-    chatHistory.push({
-        role: "user",
-        content: userText
-    });
-
-    // Keep recent conversation history manageable.
-    chatHistory = chatHistory.slice(-20);
-
-    button.disabled = true;
-    button.innerHTML = '<span class="spinner"></span> Thinking...';
-
-    const loadingMessage = document.createElement("div");
-    loadingMessage.className = "message ai typing";
-    loadingMessage.innerHTML = '<span class="spinner"></span> Thinking...';
-
-    const messages = document.getElementById("chatMessages");
-    messages.appendChild(loadingMessage);
-    messages.scrollTop = messages.scrollHeight;
-
-    try {
-
-        const response = await fetch(`${API_URL}/api/chat`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                messages: chatHistory
-            })
-        });
-
-        let data;
-
-        try {
-            data = await response.json();
-        } catch {
-            throw new Error("The AI server returned an invalid response.");
-        }
-
-        if (!response.ok) {
-            throw new Error(
-                data.error || `AI request failed (${response.status}).`
-            );
-        }
-
-        const aiText =
-            data.choices?.[0]?.message?.content ||
-            data.message?.content ||
-            data.output ||
-            data.response;
-
-        if (!aiText) {
-            throw new Error("The AI returned an empty response.");
-        }
-
-        loadingMessage.remove();
-
-        addMessage(aiText, "ai");
-
-        chatHistory.push({
-            role: "assistant",
-            content: aiText
-        });
-
-        chatHistory = chatHistory.slice(-20);
-
-    } catch (error) {
-
-        loadingMessage.remove();
-
-        addMessage(
-            "Unable to get a response: " + error.message,
-            "ai"
-        );
-
-        // Remove the unanswered user message from history
-        // so it does not get sent again accidentally.
-        chatHistory.pop();
-
-    } finally {
-
-        button.disabled = false;
-        button.textContent = "Send";
-        input.focus();
-
-    }
-}
-
-/* DISCORD EMBED EDITOR */
-
-function updateEmbed() {
-
-    const title =
-        document.getElementById("embedTitle").value.trim();
-
-    const description =
-        document.getElementById("embedDescription").value.trim();
-
-    const footer =
-        document.getElementById("embedFooter").value.trim();
-
-    const color =
-        document.getElementById("embedColor").value;
-
-    document.getElementById("previewTitle").textContent =
-        title || "Embed title";
-
-    document.getElementById("previewDescription").textContent =
-        description || "Your description will appear here.";
-
-    document.getElementById("previewFooter").textContent =
-        footer || "F3GZ Studio";
-
-    document.getElementById("discordEmbed").style.borderLeftColor =
-        color;
-}
-
-async function copyEmbed() {
-
-    const title =
-        document.getElementById("embedTitle").value.trim();
-
-    const description =
-        document.getElementById("embedDescription").value.trim();
-
-    const footer =
-        document.getElementById("embedFooter").value.trim();
-
-    const color =
-        document.getElementById("embedColor").value;
-
-    const hexColor = parseInt(color.replace("#", ""), 16);
-
-    const embed = {
-        embeds: [
-            {
-                title: title || "New Embed",
-                description: description || "",
-                color: hexColor,
-                footer: {
-                    text: footer || "F3GZ Studio"
-                }
-            }
-        ]
-    };
-
-    try {
-
-        await navigator.clipboard.writeText(
-            JSON.stringify(embed, null, 2)
-        );
-
-        alert("Embed JSON copied!");
-
-    } catch {
-
-        alert("Clipboard access failed. Please try again.");
-
-    }
-}
-
-/* INITIALIZE */
-
-updateEmbed();
-
-if (window.lucide) {
-    lucide.createIcons();
-}
-
+}, 1000);
 </script>
 
 </body>
