@@ -1627,5 +1627,23 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openControl)close(openControl)});
 })();
 </script>
+
+<style id="f3gz-admin-sort-spacing">
+/* F3GZ — give listing reorder controls their own breathing room */
+.admin-sort-item{padding:16px 0}
+.admin-sort-item>button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:12px 9px 0 0;padding:9px 13px;vertical-align:middle}
+.admin-sort-item>button:nth-of-type(1),
+.admin-sort-item>button:nth-of-type(2){min-width:112px;border-radius:11px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 15%,var(--panel2)),var(--panel2));border-color:color-mix(in srgb,var(--accent) 35%,var(--line));font-weight:700;gap:7px}
+.admin-sort-item>button:nth-of-type(1):not(:disabled):hover,
+.admin-sort-item>button:nth-of-type(2):not(:disabled):hover{background:color-mix(in srgb,var(--accent) 22%,var(--panel2));transform:translateY(-1px)}
+.admin-sort-item>button:nth-of-type(1):disabled,
+.admin-sort-item>button:nth-of-type(2):disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:520px){
+ .admin-sort-item>button{margin:10px 8px 0 0}
+ .admin-sort-item>button:nth-of-type(1),
+ .admin-sort-item>button:nth-of-type(2){min-width:calc(50% - 8px)}
+}
+</style>
+
 </body>
 </html>
