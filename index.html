@@ -940,6 +940,11 @@ body>header #f3gzSettingsButton svg{width:25px!important;height:25px!important;d
 #f3gzInstallApp svg{width:23px!important;height:23px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 #f3gzInstallApp:hover{border-color:var(--accent)!important;color:var(--accent)!important}
 </style>
+<style>
+/* F3GZ installed app: keep the app focused on Websites and Discord only */
+html.f3gz-installed-app #showJailbreakDirectory,
+html.f3gz-installed-app #jailbreaks{display:none!important}
+</style>
 </head>
 <body class="auth-locked">
 <div id="f3gzChristmasLoading" role="status" aria-live="polite"><div class="load-box"><div class="load-brand">F3GZ</div><div class="load-caption">LOADING CHRISTMAS MAGIC...</div><div class="load-track"><div class="load-fill" id="f3gzLoadFill"></div></div><div class="load-percent" id="f3gzLoadPercent">0%</div></div></div>
