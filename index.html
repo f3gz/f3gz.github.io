@@ -804,6 +804,37 @@ body>header #f3gzSettingsButton{height:42px!important;min-height:42px!important;
 .f3gz-pagination button:disabled{opacity:.35;cursor:not-allowed}
 .f3gz-pagination .f3gz-page-arrow svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:520px){.f3gz-pagination{gap:6px;margin-top:22px}.f3gz-pagination button{width:38px;height:38px;border-radius:11px}}
+
+/* F3GZ — keep directory search and favorites controls theme-aware */
+.directory-tools input,
+.directory-tools select{
+  background:var(--panel2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+.directory-tools input::placeholder{color:var(--muted);opacity:1}
+.directory-tools input:focus,
+.directory-tools select:focus{
+  border-color:var(--accent)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+.directory-tools .favorites-icon{
+  color:var(--accent)!important;
+  background:var(--panel2)!important;
+  border-color:var(--line)!important;
+}
+.directory-tools .favorites-icon:hover{
+  color:var(--accent)!important;
+  background:color-mix(in srgb,var(--accent) 14%,var(--panel2))!important;
+  border-color:var(--accent)!important;
+}
+#favoriteSites.is-active,
+.directory-tools button.is-active#favoriteSites{
+  color:var(--accent)!important;
+  background:color-mix(in srgb,var(--accent) 18%,var(--panel2))!important;
+  border-color:var(--accent)!important;
+}
+
 </style>
 <style>
 /* -- f3gz project -- natural-scroll theme glass header */
