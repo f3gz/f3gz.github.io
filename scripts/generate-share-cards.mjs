@@ -67,7 +67,8 @@ for(const [base,items] of groups){
     if(!previous.slugs?.includes(slug)||!oldHtml.includes("F3GZ Finder"))throw new Error("Legacy URL conflicts with existing repository path: /"+slug+"/");
   }else fs.mkdirSync(legacyFolder,{recursive:true});
   const target="/cards/"+slug+"/";
-  fs.writeFileSync(legacyIndex,"<!doctype html>\\n<html lang=\\"en\\"><head><meta charset=\\"utf-8\\"><meta http-equiv=\\"refresh\\" content=\\"0;url="+target+"\\"><link rel=\\"canonical\\" href=\\"https://f3gz.github.io"+target+"\\"><title>Listing moved | F3GZ Finder</title><script>location.replace("+JSON.stringify(target)+");</script></head><body><a href=\\""+target+"\\">Continue to listing</a></body></html>\\n","utf8");
+  const redirectHtml=`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${target}"><link rel="canonical" href="https://f3gz.github.io${target}"><title>Listing moved | F3GZ Finder</title><script>location.replace(${JSON.stringify("/cards/"+slug+"/")});</script></head><body><a href="${target}">Continue to listing</a></body></html>\n`;
+  fs.writeFileSync(legacyIndex,redirectHtml,"utf8");
   generatedSlugs.push(slug);
  }
 }
