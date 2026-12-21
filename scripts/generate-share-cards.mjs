@@ -24,10 +24,11 @@ fs.mkdirSync(assetsDir,{recursive:true});
 for(const [base,items] of groups){
  for(const site of items){
   const slug=items.length>1?base+"-"+String(site.id).slice(0,6):base;
-  const folder=path.join(root,slug);
-  if(fs.existsSync(folder)&&!previous.slugs?.includes(slug))throw new Error("Share-card URL conflicts with existing repository path: /"+slug+"/");
+  const folder=path.join(root,"cards",slug);
+  const legacyFolder=path.join(root,slug);
+  if(fs.existsSync(folder)&&!previous.slugs?.includes(slug))throw new Error("Share-card URL conflicts with existing repository path: /cards/"+slug+"/");
   fs.mkdirSync(folder,{recursive:true});
-  const url="https://f3gz.github.io/"+slug+"/";
+  const url="https://f3gz.github.io/cards/"+slug+"/";
   let image=String(site.image||site.cardBackgroundImage||"").trim();
   const data=image.match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,([a-z0-9+/=]+)$/i);
   if(data){
@@ -59,10 +60,18 @@ for(const [base,items] of groups){
    "</head><body><main><h1>"+esc(title)+"</h1><p>"+esc(description)+"</p><p><a href=\"/?f3gz_card="+encodeURIComponent(site.id)+"\">View this listing on F3GZ Finder</a></p></main></body></html>"
   ];
   fs.writeFileSync(path.join(folder,"index.html"),lines.join("\n"),"utf8");
+  // Preserve the previous root-level URL as a redirect.
+  const legacyIndex=path.join(legacyFolder,"index.html");
+  if(fs.existsSync(legacyFolder)){
+    const oldHtml=fs.existsSync(legacyIndex)?fs.readFileSync(legacyIndex,"utf8"):"";
+    if(!previous.slugs?.includes(slug)||!oldHtml.includes("F3GZ Finder"))throw new Error("Legacy URL conflicts with existing repository path: /"+slug+"/");
+  }else fs.mkdirSync(legacyFolder,{recursive:true});
+  const target="/cards/"+slug+"/";
+  fs.writeFileSync(legacyIndex,"<!doctype html>\\n<html lang=\\"en\\"><head><meta charset=\\"utf-8\\"><meta http-equiv=\\"refresh\\" content=\\"0;url="+target+"\\"><link rel=\\"canonical\\" href=\\"https://f3gz.github.io"+target+"\\"><title>Listing moved | F3GZ Finder</title><script>location.replace("+JSON.stringify(target)+");</script></head><body><a href=\\""+target+"\\">Continue to listing</a></body></html>\\n","utf8");
   generatedSlugs.push(slug);
  }
 }
-for(const old of previous.slugs||[]){if(!generatedSlugs.includes(old)){const p=path.join(root,old);if(fs.existsSync(p)&&fs.existsSync(path.join(p,"index.html"))){const body=fs.readFileSync(path.join(p,"index.html"),"utf8");if(body.includes("F3GZ Finder"))fs.rmSync(p,{recursive:true,force:true});}}}
+for(const old of previous.slugs||[]){if(!generatedSlugs.includes(old)){const p=path.join(root,"cards",old);if(fs.existsSync(p)&&fs.existsSync(path.join(p,"index.html"))){const body=fs.readFileSync(path.join(p,"index.html"),"utf8");if(body.includes("F3GZ Finder"))fs.rmSync(p,{recursive:true,force:true});}}}
 for(const old of previous.assets||[]){if(!generatedAssets.includes(old)){const p=path.join(assetsDir,old);if(fs.existsSync(p))fs.rmSync(p,{force:true});}}
 if(fs.existsSync(assetsDir)&&fs.readdirSync(assetsDir).length===0)fs.rmdirSync(assetsDir);
 fs.writeFileSync(manifestPath,JSON.stringify({slugs:generatedSlugs,assets:generatedAssets},null,2)+"\n");
