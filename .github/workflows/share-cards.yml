@@ -21,23 +21,30 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
       - name: Check out F3GZ
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
+      - name: Check Firebase credential
+        if: env.FIREBASE_SERVICE_ACCOUNT == ''
+        run: echo "::warning::Add the FIREBASE_SERVICE_ACCOUNT repository secret to enable automatic card-page generation."
       - name: Set up Node.js
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Install Firebase Admin SDK
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
         run: npm install --no-save --no-package-lock firebase-admin@13
       - name: Generate listing pages and Discord metadata
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
         run: node scripts/generate-share-cards.mjs
       - name: Publish generated pages
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
