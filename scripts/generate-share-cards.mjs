@@ -25,7 +25,6 @@ for(const [base,items] of groups){
  for(const site of items){
   const slug=items.length>1?base+"-"+String(site.id).slice(0,6):base;
   const folder=path.join(root,"cards",slug);
-  const legacyFolder=path.join(root,slug);
   if(fs.existsSync(folder)&&!previous.slugs?.includes(slug))throw new Error("Share-card URL conflicts with existing repository path: /cards/"+slug+"/");
   fs.mkdirSync(folder,{recursive:true});
   const url="https://f3gz.github.io/cards/"+slug+"/";
@@ -60,15 +59,6 @@ for(const [base,items] of groups){
    "</head><body><main><h1>"+esc(title)+"</h1><p>"+esc(description)+"</p><p><a href=\"/?f3gz_card="+encodeURIComponent(site.id)+"\">View this listing on F3GZ Finder</a></p></main></body></html>"
   ];
   fs.writeFileSync(path.join(folder,"index.html"),lines.join("\n"),"utf8");
-  // Preserve the previous root-level URL as a redirect.
-  const legacyIndex=path.join(legacyFolder,"index.html");
-  if(fs.existsSync(legacyFolder)){
-    const oldHtml=fs.existsSync(legacyIndex)?fs.readFileSync(legacyIndex,"utf8"):"";
-    if(!previous.slugs?.includes(slug)||!oldHtml.includes("F3GZ Finder"))throw new Error("Legacy URL conflicts with existing repository path: /"+slug+"/");
-  }else fs.mkdirSync(legacyFolder,{recursive:true});
-  const target="/cards/"+slug+"/";
-  const redirectHtml=`<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${target}"><link rel="canonical" href="https://f3gz.github.io${target}"><title>Listing moved | F3GZ Finder</title><script>location.replace(${JSON.stringify("/cards/"+slug+"/")});</script></head><body><a href="${target}">Continue to listing</a></body></html>\n`;
-  fs.writeFileSync(legacyIndex,redirectHtml,"utf8");
   generatedSlugs.push(slug);
  }
 }
