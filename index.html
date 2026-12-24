@@ -2415,33 +2415,39 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 
 
 <style>
-#adminSites ., #adminWebsites .server-drag-handle{display:block;touch-action:none;user-select:none;cursor:grab;color:var(--accent);font-size:12px;font-weight:700;padding:10px 0}
-#adminSites ., #adminWebsites .admin-sort-item.dragging{opacity:.5;outline:2px solid var(--accent)}
+#adminSites [data-listing-id],#adminWebsites [data-listing-id]{user-select:none;-webkit-user-select:none}
+#adminSites .server-drag-handle,#adminWebsites .server-drag-handle{display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;color:var(--accent);font-size:12px;font-weight:700;padding:14px 0}
+#adminSites .admin-sort-item.dragging,#adminWebsites .admin-sort-item.dragging{opacity:.55;outline:2px solid var(--accent)}
 </style>
 <script>
 (()=>{
- ['adminSites','adminWebsites'].forEach(listId=>{
- const list=document.getElementById(listId);if(!list)return;
- let drag=null,timer=null,busy=false;
+ for(const listId of ['adminSites','adminWebsites']){
+ const list=document.getElementById(listId);if(!list)continue;
+ let pending=null,busy=false;
  const rows=()=>Array.from(list.querySelectorAll('[data-listing-id]'));
- function clear(){clearTimeout(timer);timer=null;if(drag)drag.card.classList.remove('dragging');drag=null;}
+ function cleanup(p){
+  clearTimeout(p.timer);p.handle.removeEventListener('pointermove',p.move);p.handle.removeEventListener('pointerup',p.end);p.handle.removeEventListener('pointercancel',p.end);
+  p.card.classList.remove('dragging');if(p.handle.hasPointerCapture(p.id))p.handle.releasePointerCapture(p.id);if(pending===p)pending=null;
+ }
  list.addEventListener('pointerdown',e=>{
-  const card=e.target.closest('[data-listing-id]');
-  if(busy||!card||e.button!==0||e.target.closest('button'))return;
-  if(e.pointerType!=='mouse'&&!e.target.closest('.server-drag-handle'))return;
-  clear();const id=e.pointerId,startX=e.clientX,startY=e.clientY;
-  timer=setTimeout(()=>{drag={card,id,from:rows().indexOf(card)};card.classList.add('dragging');list.setPointerCapture(id);},350);
-  const move=ev=>{if(ev.pointerId!==id)return;if(!drag){if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>8)clear();return;}
+  const handle=e.target.closest('.server-drag-handle');if(!handle||busy||pending||e.button!==0)return;
+  const card=handle.closest('[data-listing-id]');if(!card)return;
+  e.preventDefault();const p={id:e.pointerId,handle,card,from:rows().indexOf(card),x:e.clientX,y:e.clientY,active:false};pending=p;
+  handle.setPointerCapture(e.pointerId);
+  p.timer=setTimeout(()=>{if(pending!==p)return;p.active=true;card.classList.add('dragging');if(navigator.vibrate)navigator.vibrate(25);},300);
+  p.move=ev=>{if(ev.pointerId!==p.id)return;
+   if(!p.active){if(Math.hypot(ev.clientX-p.x,ev.clientY-p.y)>10)cleanup(p);return;}
    ev.preventDefault();const other=rows().find(x=>x!==card&&(()=>{const b=x.getBoundingClientRect();return ev.clientY>=b.top&&ev.clientY<=b.bottom;})());
    if(other){const b=other.getBoundingClientRect();list.insertBefore(card,ev.clientY<b.top+b.height/2?other:other.nextSibling);}
+   const edge=50;if(ev.clientY<edge)window.scrollBy(0,-12);else if(ev.clientY>window.innerHeight-edge)window.scrollBy(0,12);
   };
-  const end=async ev=>{if(ev.pointerId!==id)return;list.removeEventListener('pointermove',move);list.removeEventListener('pointerup',end);list.removeEventListener('pointercancel',end);
-   if(!drag){clear();return;}const from=drag.from,to=rows().indexOf(card);clear();if(ev.type==='pointercancel'||from===to){loadAdmin();return;}
+  p.end=async ev=>{if(ev.pointerId!==p.id)return;const active=p.active,from=p.from,to=rows().indexOf(card);cleanup(p);
+   if(!active||from===to)return;if(ev.type==='pointercancel'){loadAdmin();return;}
    busy=true;try{if(!isAdmin)throw Error('Admin access required');const snap=await db.collection('websites').get();const order=rows().map(x=>x.dataset.listingId);const batch=db.batch();order.forEach((key,n)=>{const doc=snap.docs.find(d=>d.id===key);if(doc)batch.update(doc.ref,{sortOrder:n});});await batch.commit();websites=websites.map(x=>order.includes(x.id)?{...x,sortOrder:order.indexOf(x.id)}:x);await loadAdmin();renderSites();toast('Listing order saved.','success',1800);}catch(err){console.error(err);toast('Could not save listing order.');loadAdmin();}finally{busy=false;}
   };
-  list.addEventListener('pointermove',move,{passive:false});list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);
+  handle.addEventListener('pointermove',p.move,{passive:false});handle.addEventListener('pointerup',p.end);handle.addEventListener('pointercancel',p.end);
  });
- });
+ }
 })();
 </script>
 </body>
