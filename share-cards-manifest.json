@@ -1,5 +1,6 @@
 {
   "slugs": [
+    "nova-hub",
     "lushmodz-discord",
     "psn-modz",
     "no-signups",
@@ -15,6 +16,7 @@
     "apollo",
     "akatsuki-hideout",
     "weedware-discord",
+    "planet-lounge",
     "ojailbreak",
     "spectrum-sprx",
     "uhq-discord",
@@ -26,6 +28,7 @@
     "save-garage-gta-6"
   ],
   "assets": [
+    "nova-hub.jpg",
     "lushmodz-discord.jpg",
     "psn-modz.jpg",
     "no-signups.jpg",
@@ -41,6 +44,7 @@
     "apollo.jpg",
     "akatsuki-hideout.jpg",
     "weedware-discord.jpg",
+    "planet-lounge.jpg",
     "ojailbreak.jpg",
     "spectrum-sprx.jpg",
     "uhq-discord.jpg",
