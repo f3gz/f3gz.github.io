@@ -2508,7 +2508,7 @@ window.f3gzOpenJailbreak=function(event,card){
  modal.addEventListener('click',function(e){if(e.target===modal)close();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hasAttribute('hidden'))close();});
  document.getElementById('jailbreakProceed').onclick=function(){if(window.f3gzJailbreakUrl)location.href=window.f3gzJailbreakUrl;};
- document.getElementById('jailbreakReport').onclick=function(){close();var submit=document.querySelector('[data-tab="submit"]');if(submit)submit.click();var type=document.getElementById('reportType'),details=document.getElementById('reportDetails');if(type)type.value='Broken link';if(details){details.value=(window.f3gzJailbreakTitle||'PS4')+' jailbreak link is broken or unavailable: ';details.scrollIntoView({behavior:'smooth',block:'center'});details.focus({preventScroll:true});}};
+ document.getElementById('jailbreakReport').onclick=function(){close();var title=window.f3gzJailbreakTitle||'PS4';location.href='/report/?type='+encodeURIComponent('Broken link')+'&title='+encodeURIComponent(title);};
 })();
 </script></body>
 </html>
