@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downloads | F3GZ</title>
+<style>
+:root{color-scheme:dark;--accent:#9b7cff}*{box-sizing:border-box}body{margin:0;background:#0d0d14;color:#f4f1ff;font:15px system-ui,sans-serif}main{max-width:560px;margin:auto;padding:32px 18px}a{color:var(--accent)}h1{font-size:clamp(28px,7vw,42px);margin-bottom:8px}.panel{margin-top:24px;padding:20px;border:1px solid #302a40;border-radius:20px;background:#17131f}button{font:inherit;cursor:pointer;border:1px solid #493d62;border-radius:12px;padding:12px 16px;color:inherit;background:#29213a}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.primary{background:#8055d8;border-color:#8055d8;font-weight:700;width:100%}#fileInfo{overflow-wrap:anywhere;margin:16px 0}#removeFile{display:none}small{color:#b8b0c7}
+</style>
+</head>
+<body><main>
+<a href="/">← Back to F3GZ</a>
+<h1>Community Downloads</h1>
+<p>Select a menu file from your device.</p>
+<div class="panel">
+<input type="file" id="menuFile" accept=".sprx,.ini,.zip" hidden>
+<button class="primary" id="chooseFile" type="button">Upload Menu File</button>
+<div id="fileInfo" role="status" aria-live="polite">No file selected.</div>
+<button id="removeFile" type="button">Remove file</button>
+<p><small>Supported formats: SPRX, INI and ZIP. Files are not uploaded or published yet.</small></p>
+</div>
+</main>
+<script>
+const picker=document.getElementById('menuFile');
+const info=document.getElementById('fileInfo');
+const remove=document.getElementById('removeFile');
+document.getElementById('chooseFile').addEventListener('click',()=>picker.click());
+picker.addEventListener('change',()=>{
+ const file=picker.files[0];
+ if(!file)return;
+ const extension=file.name.split('.').pop().toLowerCase();
+ if(!['sprx','ini','zip'].includes(extension)){
+  picker.value='';info.textContent='Unsupported file. Choose an SPRX, INI or ZIP file.';remove.style.display='none';return;
+ }
+ const units=['B','KB','MB','GB'];let size=file.size,unit=0;
+ while(size>=1024&&unit<units.length-1){size/=1024;unit++}
+ info.textContent=file.name+' — '+(unit?size.toFixed(2):size)+' '+units[unit];
+ remove.style.display='inline-block';
+});
+remove.addEventListener('click',()=>{picker.value='';info.textContent='No file selected.';remove.style.display='none';});
+</script>
+</body>
+</html>
