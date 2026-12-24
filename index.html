@@ -2472,14 +2472,24 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 </div></div>
 <script>
 (()=>{
- const modal=document.getElementById('jailbreakInstructions'),grid=document.getElementById('jailbreakGrid');if(!modal||!grid)return;
- let url='',title='',lastCard=null;const close=()=>{modal.hidden=true;lastCard?.focus({preventScroll:true});};
- grid.addEventListener('click',e=>{const card=e.target.closest('[data-jailbreak-instructions="ps4"]');if(!card||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();url=card.href;title=card.dataset.jailbreakTitle;modal.querySelector('h2').textContent=title+' instructions';lastCard=card;modal.hidden=false;modal.querySelector('.instruction-close').focus({preventScroll:true});});
+ const modal=document.getElementById('jailbreakInstructions');if(!modal)return;
+ let url='',title='',lastCard=null;
+ const close=()=>{modal.hidden=true;modal.style.display='none';lastCard?.focus({preventScroll:true});};
+ modal.hidden=true;modal.style.display='none';
+ document.addEventListener('click',e=>{
+  const card=e.target instanceof Element?e.target.closest('#jailbreakGrid a[data-jailbreak-instructions="ps4"]'):null;
+  if(!card||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();e.stopPropagation();
+  url=card.href;title=card.dataset.jailbreakTitle||card.querySelector('h2')?.textContent||'PS4';
+  modal.querySelector('h2').textContent=title+' instructions';lastCard=card;
+  modal.hidden=false;modal.style.display='grid';
+  modal.querySelector('.instruction-close').focus({preventScroll:true});
+ },true);
  modal.querySelector('.instruction-close').onclick=close;
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
  modal.addEventListener('click',e=>{if(e.target===modal)close();});
  document.getElementById('jailbreakProceed').onclick=()=>{if(url)location.href=url;};
  document.getElementById('jailbreakReport').onclick=()=>{close();const submit=document.querySelector('[data-tab="submit"]');if(submit)submit.click();const type=document.getElementById('reportType'),details=document.getElementById('reportDetails');if(type)type.value='Broken link';if(details){details.value=title+' jailbreak link is broken or unavailable: ';details.scrollIntoView({behavior:'smooth',block:'center'});details.focus({preventScroll:true});}};
 })();
-</script></body>
+</script></body></body>
 </html>
