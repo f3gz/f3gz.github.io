@@ -2452,13 +2452,15 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 </script>
 
 <style>
-#jailbreakInstructions{border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);width:min(540px,calc(100% - 28px));max-height:85vh;padding:22px;overflow:auto}
-#jailbreakInstructions::backdrop{background:#000a;backdrop-filter:blur(4px)}
+#jailbreakInstructions{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:14px;background:#000b;color:var(--text)}
+#jailbreakInstructions[hidden]{display:none!important}
+#jailbreakInstructions .instruction-panel{width:min(540px,100%);max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px;box-shadow:0 20px 80px #0009}
+
 #jailbreakInstructions p,#jailbreakInstructions li{line-height:1.5;margin-bottom:10px}
 #jailbreakInstructions .instruction-actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--panel);padding-top:12px}
 #jailbreakInstructions .instruction-close{float:right}
 </style>
-<dialog id="jailbreakInstructions" aria-labelledby="jailbreakInstructionsTitle">
+<div id="jailbreakInstructions" role="dialog" aria-modal="true" aria-labelledby="jailbreakInstructionsTitle" hidden><div class="instruction-panel">
 <button type="button" class="instruction-close" aria-label="Close instructions">×</button>
 <h2 id="jailbreakInstructionsTitle">Jailbreak instructions</h2>
 <p><strong>Proceed to jailbreak</strong></p>
@@ -2467,16 +2469,17 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 <ol><li>Press the Options button on your controller.</li><li>Go to Settings and clear cookies and site data.</li><li>Bookmark the host website to save it, then close all browser windows.</li><li>Clear your browser history and close all windows again.</li><li>Restart your PS4, open the browser, and access your saved bookmark.</li><li>Wait for the host to load.</li><li>The reported loading time is around 4–5 minutes, but this is not guaranteed.</li></ol>
 <p>If the link doesn't work or has been taken down, feel free to report it.</p>
 <div class="instruction-actions"><button type="button" id="jailbreakProceed" class="primary">Proceed to jailbreak</button><button type="button" id="jailbreakReport">Report broken link</button></div>
-</dialog>
+</div></div>
 <script>
 (()=>{
  const modal=document.getElementById('jailbreakInstructions'),grid=document.getElementById('jailbreakGrid');if(!modal||!grid)return;
- let url='',title='';
- grid.addEventListener('click',e=>{const card=e.target.closest('[data-jailbreak-instructions="ps4"]');if(!card||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();url=card.href;title=card.dataset.jailbreakTitle;modal.querySelector('h2').textContent=title+' instructions';modal.showModal();});
- modal.querySelector('.instruction-close').onclick=()=>modal.close();
- modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+ let url='',title='',lastCard=null;const close=()=>{modal.hidden=true;lastCard?.focus({preventScroll:true});};
+ grid.addEventListener('click',e=>{const card=e.target.closest('[data-jailbreak-instructions="ps4"]');if(!card||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();url=card.href;title=card.dataset.jailbreakTitle;modal.querySelector('h2').textContent=title+' instructions';lastCard=card;modal.hidden=false;modal.querySelector('.instruction-close').focus({preventScroll:true});});
+ modal.querySelector('.instruction-close').onclick=close;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
  document.getElementById('jailbreakProceed').onclick=()=>{if(url)location.href=url;};
- document.getElementById('jailbreakReport').onclick=()=>{modal.close();const submit=document.querySelector('[data-tab="submit"]');if(submit)submit.click();const type=document.getElementById('reportType'),details=document.getElementById('reportDetails');if(type)type.value='Broken link';if(details){details.value=title+' jailbreak link is broken or unavailable: ';details.scrollIntoView({behavior:'smooth',block:'center'});details.focus({preventScroll:true});}};
+ document.getElementById('jailbreakReport').onclick=()=>{close();const submit=document.querySelector('[data-tab="submit"]');if(submit)submit.click();const type=document.getElementById('reportType'),details=document.getElementById('reportDetails');if(type)type.value='Broken link';if(details){details.value=title+' jailbreak link is broken or unavailable: ';details.scrollIntoView({behavior:'smooth',block:'center'});details.focus({preventScroll:true});}};
 })();
 </script></body>
 </html>
