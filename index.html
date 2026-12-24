@@ -2452,23 +2452,37 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 </script>
 
 <style>
-#jailbreakInstructions{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:14px;background:#000b;color:var(--text)}
+#jailbreakInstructions{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:18px;background:rgba(3,7,14,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text);font-family:"DM Sans",system-ui,sans-serif}
 #jailbreakInstructions[hidden]{display:none!important}
-#jailbreakInstructions .instruction-panel{width:min(540px,100%);max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px;box-shadow:0 20px 80px #0009}
-
-#jailbreakInstructions p,#jailbreakInstructions li{line-height:1.5;margin-bottom:10px}
-#jailbreakInstructions .instruction-actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--panel);padding-top:12px}
-#jailbreakInstructions .instruction-close{float:right}
+#jailbreakInstructions .instruction-panel{position:relative;width:min(560px,100%);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:24px;background:linear-gradient(155deg,color-mix(in srgb,var(--panel) 92%,var(--accent) 8%),var(--panel) 62%);padding:clamp(20px,5vw,30px);box-shadow:0 28px 100px #000b,0 0 45px color-mix(in srgb,var(--accent) 12%,transparent);animation:f3gzInstructionIn .22s ease-out}
+@keyframes f3gzInstructionIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+#jailbreakInstructions .instruction-close{position:absolute;top:16px;right:16px;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);font-size:23px;line-height:1}
+#jailbreakInstructions .instruction-kicker{display:inline-flex;align-items:center;gap:7px;margin:0 48px 12px 0;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#jailbreakInstructions .instruction-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+#jailbreakInstructions h2{margin:0 45px 8px 0;font-size:clamp(23px,5vw,30px);font-weight:800;letter-spacing:-.045em;line-height:1.12}
+#jailbreakInstructions .instruction-lead{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.65}
+#jailbreakInstructions .instruction-section{margin:0 0 16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel2) 58%,transparent)}
+#jailbreakInstructions .instruction-section strong{display:block;margin-bottom:9px;font-size:14px;font-weight:800}
+#jailbreakInstructions p,#jailbreakInstructions li{font-size:13.5px;line-height:1.65}
+#jailbreakInstructions ul,#jailbreakInstructions ol{margin:0;padding-left:21px}
+#jailbreakInstructions li{padding-left:3px;margin:7px 0;color:var(--muted)}
+#jailbreakInstructions li::marker{color:var(--accent);font-weight:800}
+#jailbreakInstructions .instruction-note{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--muted);font-size:13px;line-height:1.6}
+#jailbreakInstructions .instruction-actions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:-1px;margin:18px -2px -2px;padding:14px 2px 2px;background:linear-gradient(transparent,var(--panel) 24%)}
+#jailbreakInstructions .instruction-actions button{flex:1 1 180px;min-height:46px;border-radius:13px;font-weight:800}
+#jailbreakInstructions #jailbreakReport{background:transparent;border:1px solid var(--line);color:var(--text)}
+@media(max-width:420px){#jailbreakInstructions{padding:10px}#jailbreakInstructions .instruction-panel{border-radius:19px}#jailbreakInstructions .instruction-section{padding:13px}}
+@media(prefers-reduced-motion:reduce){#jailbreakInstructions .instruction-panel{animation:none}}
 </style>
 <div id="jailbreakInstructions" role="dialog" aria-modal="true" aria-labelledby="jailbreakInstructionsTitle" hidden><div class="instruction-panel">
 <button type="button" class="instruction-close" aria-label="Close instructions">×</button>
+<div class="instruction-kicker">F3GZ Finder · PS4 Guide</div>
 <h2 id="jailbreakInstructionsTitle">Jailbreak instructions</h2>
-<p><strong>Proceed to jailbreak</strong></p>
-<ul><li>Once loaded, wait for the kernel exploit to load.</li><li>A frozen text screen may be part of the process. The 14.05 host is experimental; F3GZ has not independently verified compatibility or reliability.</li></ul>
-<p><strong>If frozen for 20 minutes or more, suggested troubleshooting:</strong></p>
-<ol><li>Press the Options button on your controller.</li><li>Go to Settings and clear cookies and site data.</li><li>Bookmark the host website to save it, then close all browser windows.</li><li>Clear your browser history and close all windows again.</li><li>Restart your PS4, open the browser, and access your saved bookmark.</li><li>Wait for the host to load.</li><li>The reported loading time is around 4–5 minutes, but this is not guaranteed.</li></ol>
-<p>If the link doesn't work or has been taken down, feel free to report it.</p>
-<div class="instruction-actions"><button type="button" id="jailbreakProceed" class="primary">Proceed to jailbreak</button><button type="button" id="jailbreakReport">Report broken link</button></div>
+<p class="instruction-lead">A few things to know before opening the jailbreak host. Read through these steps so you know what to expect.</p>
+<section class="instruction-section"><strong>Before you proceed</strong><ul><li>Once the host loads, wait patiently for the kernel exploit to load.</li><li>A frozen-looking text screen may be part of the process. The 14.05 host is experimental; F3GZ has not independently verified compatibility or reliability.</li></ul></section>
+<section class="instruction-section"><strong>If it stays frozen for 20+ minutes</strong><ol><li>Press the Options button on your controller.</li><li>Open Settings and clear cookies and site data.</li><li>Bookmark the host website, then close all browser windows.</li><li>Clear your browser history and close all windows again.</li><li>Restart your PS4, open the browser, and use your saved bookmark.</li><li>Wait for the host to load. A reported 4–5 minute wait is not guaranteed.</li></ol></section>
+<p class="instruction-note">If the link is broken or has been taken down, use “Report broken link” and let us know.</p>
+<div class="instruction-actions"><button type="button" id="jailbreakProceed" class="primary">Proceed to jailbreak&nbsp; →</button><button type="button" id="jailbreakReport">Report broken link</button></div>
 </div></div>
 <script>
 window.f3gzOpenJailbreak=function(event,card){
