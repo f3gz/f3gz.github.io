@@ -1520,7 +1520,7 @@ root.innerHTML='<div class="admin-stats-grid">'+card("Recorded visits",visitDocs
 }catch(e){console.error("Statistics dashboard failed:",e);root.innerHTML='<div class="panel"><strong>Could not load statistics.</strong><p class="small">'+esc(e.message||"Check admin Firestore permissions and try again.")+'</p><button type="button" onclick="loadAdminStats()">Try again</button></div>';}
 }
 async function loadAdmin(){if(!isAdmin)return;try{await loadAnnouncementProfile();
-let ss=await db.collection("websites").get();const adminListings=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>Number(a.sortOrder??999999)-Number(b.sortOrder??999999));const discordListings=adminListings.filter(x=>String(x.type||"discord")==="discord"),websiteListings=adminListings.filter(x=>String(x.type)==="website");const renderAdminListing=(x,i,kind)=>'<div class="item admin-sort-item"><strong>'+esc(x.name)+'</strong><div class="small">'+esc(x.url)+'</div><button type="button" onclick="moveAdminListing(\''+x.id+'\',\''+kind+'\',-1)" '+(i===0?'disabled':'')+'>↑ Move up</button> <button type="button" onclick="moveAdminListing(\''+x.id+'\',\''+kind+'\',1)" '+(i===(kind==='discord'?discordListings.length:websiteListings.length)-1?'disabled':'')+'>↓ Move down</button> <button onclick="editSite(\''+x.id+'\')">Edit</button> <button class="danger" onclick="deleteSite(\''+x.id+'\')">Delete</button></div>';$("adminSites").innerHTML=discordListings.length?discordListings.map((x,i)=>renderAdminListing(x,i,'discord')).join(''):"No Discord servers yet.";$("adminWebsites").innerHTML=websiteListings.length?websiteListings.map((x,i)=>renderAdminListing(x,i,'website')).join(''):"No website listings yet.";renderVerifiedListings(adminListings);
+let ss=await db.collection("websites").get();const adminListings=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>Number(a.sortOrder??999999)-Number(b.sortOrder??999999));const discordListings=adminListings.filter(x=>String(x.type||"discord")==="discord"),websiteListings=adminListings.filter(x=>String(x.type)==="website");const renderAdminListing=(x,i,kind)=>'<div class="item admin-sort-item" '+(kind==='discord'?'data-server-id="'+esc(x.id)+'"':'')+'>'+(kind==='discord'?'<span class="server-drag-handle" aria-hidden="true">⠿ Hold to drag</span>':'')+'<strong>'+esc(x.name)+'</strong><div class="small">'+esc(x.url)+'</div><button type="button" onclick="moveAdminListing(\''+x.id+'\',\''+kind+'\',-1)" '+(i===0?'disabled':'')+'>↑ Move up</button> <button type="button" onclick="moveAdminListing(\''+x.id+'\',\''+kind+'\',1)" '+(i===(kind==='discord'?discordListings.length:websiteListings.length)-1?'disabled':'')+'>↓ Move down</button> <button onclick="editSite(\''+x.id+'\')">Edit</button> <button class="danger" onclick="deleteSite(\''+x.id+'\')">Delete</button></div>';$("adminSites").innerHTML=discordListings.length?discordListings.map((x,i)=>renderAdminListing(x,i,'discord')).join(''):"No Discord servers yet.";$("adminWebsites").innerHTML=websiteListings.length?websiteListings.map((x,i)=>renderAdminListing(x,i,'website')).join(''):"No website listings yet.";renderVerifiedListings(adminListings);
 let ns=await db.collection("announcements").orderBy("createdAt","desc").limit(100).get();$("adminNews").innerHTML=ns.docs.filter(d=>d.data().type!=="updateLog").map(d=>`<div class="item">${esc(d.data().title)} <button onclick="editNews('${d.id}')">Edit</button> <button class="danger" onclick="deleteNews('${d.id}')">Delete</button></div>`).join("");
 let su=await db.collection("suggestions").orderBy("createdAt","desc").limit(50).get();$("adminSuggestions").innerHTML=su.empty?"No suggestions.":su.docs.map(d=>{let x=d.data();return `<div class="item"><strong>${esc(x.name)}</strong> <span class="badge">${x.type==="website"?"Website":"Discord"}</span> <span class="badge">${esc(x.status)}</span><div>${esc(x.url)}</div>${x.image?`<img src="${esc(x.image)}" alt="Submission cover" style="width:100px;height:65px;object-fit:cover;border-radius:8px;margin:7px 0">`:""}<div class="small">${esc(x.description||"")}</div>${x.status==="pending"?`<button class="primary" onclick="approveSuggestion('${d.id}')">Approve</button> <button class="danger" onclick="rejectSuggestion('${d.id}')">Reject</button>`:""}<button class="danger" onclick="deleteSuggestion('${d.id}')">Delete permanently</button></div>`}).join("");
 let rr=await db.collection("reports").orderBy("createdAt","desc").limit(50).get();$("adminReports").innerHTML=rr.empty?"No reports.":rr.docs.map(d=>{let x=d.data();return `<div class="item"><strong>${esc(x.type||"Report")}</strong> <span class="badge">${esc(x.status)}</span><p>${esc(x.details)}</p><div class="small">${esc(x.site||"")}</div><button onclick="closeReport('${d.id}')">Mark reviewed</button> <button class="danger" onclick="deleteReport('${d.id}')">Delete</button></div>`}).join("");
@@ -2414,5 +2414,33 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 
 
 
+<style>
+#adminSites .server-drag-handle{display:block;touch-action:none;user-select:none;cursor:grab;color:var(--accent);font-size:12px;font-weight:700;padding:10px 0}
+#adminSites .admin-sort-item.dragging{opacity:.5;outline:2px solid var(--accent)}
+</style>
+<script>
+(()=>{
+ const list=document.getElementById('adminSites');if(!list)return;
+ let drag=null,timer=null,busy=false;
+ const rows=()=>Array.from(list.querySelectorAll('[data-server-id]'));
+ function clear(){clearTimeout(timer);timer=null;if(drag)drag.card.classList.remove('dragging');drag=null;}
+ list.addEventListener('pointerdown',e=>{
+  const card=e.target.closest('[data-server-id]');
+  if(busy||!card||e.button!==0||e.target.closest('button'))return;
+  if(e.pointerType!=='mouse'&&!e.target.closest('.server-drag-handle'))return;
+  clear();const id=e.pointerId,startX=e.clientX,startY=e.clientY;
+  timer=setTimeout(()=>{drag={card,id,from:rows().indexOf(card)};card.classList.add('dragging');list.setPointerCapture(id);},350);
+  const move=ev=>{if(ev.pointerId!==id)return;if(!drag){if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>8)clear();return;}
+   ev.preventDefault();const other=rows().find(x=>x!==card&&(()=>{const b=x.getBoundingClientRect();return ev.clientY>=b.top&&ev.clientY<=b.bottom;})());
+   if(other){const b=other.getBoundingClientRect();list.insertBefore(card,ev.clientY<b.top+b.height/2?other:other.nextSibling);}
+  };
+  const end=async ev=>{if(ev.pointerId!==id)return;list.removeEventListener('pointermove',move);list.removeEventListener('pointerup',end);list.removeEventListener('pointercancel',end);
+   if(!drag){clear();return;}const from=drag.from,to=rows().indexOf(card);clear();if(ev.type==='pointercancel'||from===to){loadAdmin();return;}
+   busy=true;try{if(!isAdmin)throw Error('Admin access required');const snap=await db.collection('websites').get();const order=rows().map(x=>x.dataset.serverId);const batch=db.batch();order.forEach((key,n)=>{const doc=snap.docs.find(d=>d.id===key);if(doc)batch.update(doc.ref,{sortOrder:n});});await batch.commit();websites=websites.map(x=>order.includes(x.id)?{...x,sortOrder:order.indexOf(x.id)}:x);await loadAdmin();renderSites();toast('Server order saved.','success',1800);}catch(err){console.error(err);toast('Could not save server order.');loadAdmin();}finally{busy=false;}
+  };
+  list.addEventListener('pointermove',move,{passive:false});list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end);
+ });
+})();
+</script>
 </body>
 </html>
