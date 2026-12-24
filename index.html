@@ -2473,22 +2473,28 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 <script>
 window.f3gzOpenJailbreak=function(event,card){
  if(event){event.preventDefault();event.stopPropagation();}
- const modal=document.getElementById('jailbreakInstructions');if(!modal||!card)return false;
- window.f3gzJailbreakUrl=card.href;
- window.f3gzJailbreakTitle=card.dataset.jailbreakTitle||card.querySelector('h2')?.textContent||'PS4';
- modal.querySelector('h2').textContent=window.f3gzJailbreakTitle+' instructions';
- modal.hidden=false;modal.style.display='grid';
+ var modal=document.getElementById('jailbreakInstructions');
+ if(!modal||!card)return false;
+ window.f3gzJailbreakUrl=card.getAttribute('href');
+ window.f3gzJailbreakTitle=card.getAttribute('data-jailbreak-title')||'PS4';
+ var heading=document.getElementById('jailbreakInstructionsTitle');
+ if(heading)heading.textContent=window.f3gzJailbreakTitle+' instructions';
+ modal.removeAttribute('hidden');
+ modal.style.setProperty('display','grid','important');
+ modal.style.setProperty('position','fixed','important');
+ modal.style.setProperty('z-index','2147483647','important');
+ document.body.appendChild(modal);
  return false;
 };
-(()=>{
- const modal=document.getElementById('jailbreakInstructions');if(!modal)return;
- const close=()=>{modal.hidden=true;modal.style.display='none';};
- modal.hidden=true;modal.style.display='none';
+(function(){
+ var modal=document.getElementById('jailbreakInstructions');if(!modal)return;
+ function close(){modal.setAttribute('hidden','');modal.style.setProperty('display','none','important');}
+ close();
  modal.querySelector('.instruction-close').onclick=close;
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
- modal.addEventListener('click',e=>{if(e.target===modal)close();});
- document.getElementById('jailbreakProceed').onclick=()=>{if(window.f3gzJailbreakUrl)location.href=window.f3gzJailbreakUrl;};
- document.getElementById('jailbreakReport').onclick=()=>{close();const submit=document.querySelector('[data-tab="submit"]');if(submit)submit.click();const type=document.getElementById('reportType'),details=document.getElementById('reportDetails');if(type)type.value='Broken link';if(details){details.value=(window.f3gzJailbreakTitle||'PS4')+' jailbreak link is broken or unavailable: ';details.scrollIntoView({behavior:'smooth',block:'center'});details.focus({preventScroll:true});}};
+ modal.addEventListener('click',function(e){if(e.target===modal)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hasAttribute('hidden'))close();});
+ document.getElementById('jailbreakProceed').onclick=function(){if(window.f3gzJailbreakUrl)location.href=window.f3gzJailbreakUrl;};
+ document.getElementById('jailbreakReport').onclick=function(){close();var submit=document.querySelector('[data-tab="submit"]');if(submit)submit.click();var type=document.getElementById('reportType'),details=document.getElementById('reportDetails');if(type)type.value='Broken link';if(details){details.value=(window.f3gzJailbreakTitle||'PS4')+' jailbreak link is broken or unavailable: ';details.scrollIntoView({behavior:'smooth',block:'center'});details.focus({preventScroll:true});}};
 })();
 </script></body>
 </html>
