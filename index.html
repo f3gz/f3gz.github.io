@@ -134,8 +134,7 @@ body{background:#050505!important}
   <div class="status-card" id="status-card">
     <div class="status-icon" aria-hidden="true"></div>
     <h2 id="status-title">Preparing jailbreak…</h2>
-    <p id="status-detail">Getting the jailbreak ready. Please wait…</p>
-    <div id="host-progress" aria-label="Live host progress"><h3>Host progress</h3><ol id="host-progress-list"><li><span>Preparing jailbreak…</span><span>Current</span></li></ol><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="host-progress-fill"></div></div></div>
+    <div id="host-progress" aria-label="Live host progress"><h3>Host progress</h3><p id="status-detail">Getting the jailbreak ready. Please wait…</p><ol id="host-progress-list"><li><span>Preparing jailbreak…</span><span>Current</span></li></ol><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="host-progress-fill"></div></div></div>
     <div id="attempt"></div>
   </div>
   <div id="bar" aria-hidden="true"><i id="fill"></i></div>
@@ -1856,7 +1855,7 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
   var origPlog = window.plog;
 
   function setSt(text, cls) {
-    if (titleEl) titleEl.textContent = text === "READY" ? "Preparing jailbreak…" : text === "DONE" ? "Jailbreak complete" : text === "FAIL" ? "Jailbreak failed" : text === "RETRY" ? "Retrying…" : "Loading…";
+    if (titleEl) titleEl.textContent = text === "READY" ? "Preparing jailbreak…" : text === "DONE" ? "Jailbreak complete" : text === "FAIL" ? "Jailbreak failed" : text === "RETRY" ? "Retrying…" : text === "KERNEL" ? "Loading kernel…" : text === "GOLDHEN" ? "Loading GoldHEN…" : "Loading…";
     if (detailEl && text === "READY") detailEl.textContent = "Waiting for first status event…";
     if (!stEl) return;
     stEl.textContent = text;
