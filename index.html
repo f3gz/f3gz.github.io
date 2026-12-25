@@ -124,7 +124,7 @@ body{background:#050505!important}
 #host-progress{width:min(100%,340px);margin:22px auto 0;padding:14px 16px;border:1px solid #292929;border-radius:14px;background:#101010;text-align:left;box-sizing:border-box}#host-progress h3{margin:0 0 10px;color:#aaa;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}#host-progress ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}#host-progress li{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#888;font:500 13px/1.4 system-ui,sans-serif}#host-progress li:last-child{color:#fff}#host-progress li span:first-child{min-width:0;overflow-wrap:anywhere}#host-progress li span:last-child{flex-shrink:0;font-size:11px;white-space:nowrap}#host-progress .progress-track{height:3px;margin-top:12px;border-radius:4px;background:#292929;overflow:hidden}#host-progress .progress-fill{height:100%;width:0;background:#fff;transition:width .25s ease}
 #error-toast{position:fixed;top:18px;left:18px;z-index:50;max-width:calc(100% - 36px);padding:12px 16px;border:1px solid #343434;border-radius:10px;background:#161616;color:#fff;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px #0008;opacity:1;transition:opacity .2s ease;pointer-events:none}
 #error-toast[hidden]{display:none!important}
-.cf2-tip{position:fixed;top:18px;z-index:20;max-width:calc(50% - 32px);color:#aaa;font:600 12px/1.4 system-ui,sans-serif;pointer-events:none}.cf2-tip-left{left:18px}.cf2-tip-right{right:18px;text-align:right}#host-progress .progress-track{display:none}#error-toast{top:62px}@media(max-width:420px){.cf2-tip{top:10px;font-size:10px;max-width:calc(50% - 18px)}.cf2-tip-left{left:9px}.cf2-tip-right{right:9px}}
+.cf2-tip{position:fixed;top:18px;z-index:20;max-width:calc(50% - 32px);color:#aaa;font:600 12px/1.4 system-ui,sans-serif;pointer-events:none}.cf2-tip-left{left:18px}.cf2-tip-right{right:18px;text-align:right}#host-progress .progress-track{display:block}#host-progress ol{max-height:180px;overflow-y:auto}#status-title:empty{display:none}#error-toast{top:62px}@media(max-width:420px){.cf2-tip{top:10px;font-size:10px;max-width:calc(50% - 18px)}.cf2-tip-left{left:9px}.cf2-tip-right{right:9px}}
 #error-toast.leaving{opacity:0}
 </style>
 </head>
@@ -133,8 +133,8 @@ body{background:#050505!important}
   <div id="hdr"><b>OUTPUT</b><span id="hdr-fw">PS4 14.05</span><div id="hdr-st" class="st">READY</div></div>
   <div class="status-card" id="status-card">
     <div class="status-icon" aria-hidden="true"></div>
-    <h2 id="status-title">Preparing jailbreak…</h2>
-    <div id="host-progress" aria-label="Live host progress"><h3>Host progress</h3><p id="status-detail">Getting the jailbreak ready. Please wait…</p><ol id="host-progress-list"><li><span>Preparing jailbreak…</span><span>Current</span></li></ol><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="host-progress-fill"></div></div></div>
+    <h2 id="status-title"></h2>
+    <div id="host-progress" aria-label="Live host progress"><h3>Host progress</h3><ol id="host-progress-list" aria-label="Live event history"></ol><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="host-progress-fill"></div></div></div>
     <div id="attempt"></div>
   </div>
   <div id="bar" aria-hidden="true"><i id="fill"></i></div>
@@ -1855,8 +1855,8 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
   var origPlog = window.plog;
 
   function setSt(text, cls) {
-    if (titleEl) titleEl.textContent = text === "READY" ? "Preparing jailbreak…" : text === "DONE" ? "Jailbreak complete" : text === "FAIL" ? "Jailbreak failed" : text === "RETRY" ? "Retrying…" : text === "KERNEL" ? "Loading kernel…" : text === "GOLDHEN" ? "Loading GoldHEN…" : "Loading…";
-    if (detailEl && text === "READY") detailEl.textContent = "Waiting for first status event…";
+    if (titleEl) titleEl.textContent = text === "READY" ? "" : text === "DONE" ? "Jailbreak complete" : text === "FAIL" ? "Jailbreak failed" : text === "RETRY" ? "Retrying…" : text === "KERNEL" ? "Loading kernel…" : text === "GOLDHEN" ? "Loading GoldHEN…" : "";
+
     if (!stEl) return;
     stEl.textContent = text;
     stEl.className = "st" + (cls ? " " + cls : "");
@@ -1922,7 +1922,15 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
     addLine(text);
     try {
       statusFor(String(tag || ""), detail);
-      if (detailEl && tag) detailEl.textContent = String(tag) + (detail != null && String(detail) ? " — " + String(detail) : "");
+      var history = document.getElementById("host-progress-list");
+      if (history && tag) {
+        var item = document.createElement("li");
+        item.textContent = String(tag) + (detail != null && String(detail) ? " — " + String(detail) : "");
+        history.appendChild(item);
+        history.scrollTop = history.scrollHeight;
+      }
+      var hostFill = document.getElementById("host-progress-fill");
+      if (hostFill && fillEl) hostFill.style.width = fillEl.style.width;
     } catch (e) {}
     if (!sentDone && String(tag || "") === "X1408S-DONE") {
       sentDone = true;
