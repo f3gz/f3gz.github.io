@@ -524,7 +524,8 @@ function run(){
                 if(d.type==="err") s.reject(new Error(String(d.value)));
                 else s.resolve(d.value);
               };
-              w.onerror=function(e){ plog("X1408S-WORKER-ONERROR",(e&&e.message)?e.message:String(e)); };
+              w.onerror=function(e){ plog("X1408S-WORKER-ONERROR",(e&&e.message?e.message:"Worker error")+(e&&e.filename?" at "+e.filename+":"+e.lineno+":"+e.colno:"")); };
+              w.onmessageerror=function(){plog("X1408S-WORKER-ONERROR","Worker message deserialization failed");};
               return function(name){
                 var args=Array.prototype.slice.call(arguments,1);
                 return new Promise(function(resolve,reject){
@@ -1855,13 +1856,21 @@ if(__f3gzSupportedConsole){
   var attempt=document.getElementById("attempt"), landing=document.getElementById("landing");
   var logEl=document.getElementById("log"), stEl=document.getElementById("hdr-st"), barEl=document.getElementById("bar"), fillEl=document.getElementById("fill"), btn=document.getElementById("b"), goldBtn=document.getElementById("btn-hen");
   var lines=[], LOGMAX=400, origPlog=window.plog, sentDone=false;
+  var progressEls=[], uiTimer=0, pendingTag="", pendingInfo="", lastTag="", lastStageAt=0, startedAt=0, lastBeat=0, stalled=false, diagnosticTimer=0;
+  var diag=document.createElement("div");diag.setAttribute("role","status");diag.style.cssText="margin:10px 0;color:#aaa;font:12px/1.5 system-ui,sans-serif";if(card)card.appendChild(diag);
+  function clock(){return Date.now();}
+  function memory(){try{var m=performance.memory;return m&&m.usedJSHeapSize?Math.round(m.usedJSHeapSize/1048576)+" MB JS heap":"Memory unavailable";}catch(e){return "Memory unavailable";}}
+  function diagnostic(t){if(diag.textContent!==t)diag.textContent=t;}
+  function flushUI(){uiTimer=0;if(!pendingTag)return;var t=pendingTag,i=pendingInfo;pendingTag="";pendingInfo="";statusFor(t,i);recordProgress(t.replace(/^X1408S-/,"")+(i?" — "+i:""),t==="X1408S-DONE"?"Complete":"Current");}
+  function startDiagnostics(){if(startedAt)return;startedAt=lastBeat=lastStageAt=clock();diagnostic("Elapsed: 0s · "+memory());diagnosticTimer=setInterval(function(){var now=clock(),gap=now-lastBeat;lastBeat=now;if(gap>5000){addLine("DIAG event-loop delay "+gap+"ms; last stage "+(lastTag||"unknown"));sendTail("EVENT_LOOP_DELAY");}if(lastTag&&now-lastStageAt>15000&&!stalled){stalled=true;diagnostic("No new stage for 15s. Last: "+lastTag+" · "+memory());addLine("DIAG stage inactive: "+lastTag+"; "+memory());sendTail("STALLED");}else if(!stalled){diagnostic("Elapsed: "+Math.round((now-startedAt)/1000)+"s · "+memory());}},1000);}
+  function stopDiagnostics(){if(diagnosticTimer){clearInterval(diagnosticTimer);diagnosticTimer=0;}if(startedAt)diagnostic("Elapsed: "+Math.round((clock()-startedAt)/1000)+"s · "+memory());}
   var progressList=document.getElementById("host-progress-list"), progressFill=document.getElementById("host-progress-fill"), progressRows=[], progressValue=0;
   function recordProgress(label,state){
     if(!progressList)return;
     var last=progressRows[progressRows.length-1];
     if(last&&last.label===label){last.state=state;last.value=progressValue;}else{progressRows.push({label:label,state:state,value:progressValue});}
-    progressRows=progressRows.slice(-4);progressList.textContent="";
-    progressRows.forEach(function(item,index){var row=document.createElement("li"),name=document.createElement("span"),value=document.createElement("span");name.textContent=item.label;value.textContent=index===progressRows.length-1?item.state:"Previous";row.appendChild(name);row.appendChild(value);progressList.appendChild(row);});
+    if(progressRows.length>4)progressRows.shift();
+    progressRows.forEach(function(item,index){var els=progressEls[index];if(!els){var row=document.createElement("li"),name=document.createElement("span"),value=document.createElement("span");row.appendChild(name);row.appendChild(value);progressList.appendChild(row);els=progressEls[index]=[name,value];}if(els[0].textContent!==item.label)els[0].textContent=item.label;var stateText=index===progressRows.length-1?item.state:"Previous";if(els[1].textContent!==stateText)els[1].textContent=stateText;});
     
   }
   function trackHostProgress(tag){var p=__PMAP[tag];if(typeof p==="number"){progressValue=p;}}
@@ -1875,8 +1884,7 @@ if(__f3gzSupportedConsole){
   function showRuntime(){if(landing)landing.style.display="none";if(runtime)runtime.className="active";}
   function addLine(text,forceCls){
     lines.push(text);if(lines.length>LOGMAX)lines.shift();
-    if(!logEl)return;var row=document.createElement("div");row.textContent=text;if(forceCls)row.className=forceCls;logEl.appendChild(row);
-    while(logEl.childNodes.length>LOGMAX)logEl.removeChild(logEl.firstChild);
+    // Hidden console: keep bounded text only, no DOM allocation.
   }
   function sendTail(reason){try{var txt="KEX14 "+reason+" attempt="+(window.__kexAttempt||1)+"\n"+lines.join("\n")+"\n";if(navigator.sendBeacon)navigator.sendBeacon("/result",txt);}catch(e){}}
   function showError(){
@@ -1901,27 +1909,29 @@ if(__f3gzSupportedConsole){
       var label=/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER|WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)?"Loading kernel…":"Loading jailbreak…";
 
       clearTimeout(stageTimer);
-      stageTimer=setTimeout(function(){setSt("LOADING","run");showStatus(label,"Loading in progress. Please wait…");},0);
+      setSt("LOADING","run");showStatus(label,"Loading in progress. Please wait…");
     }
   }
   window.plog=function(tag,info){
-    try{if(origPlog)origPlog(tag,info);}catch(e){}
-    var text=String(tag||"")+(info===undefined||info===null||info===""?"":"  "+String(info));addLine(text);
+    var key=String(tag||""), now=clock();
+    var text=key+(info===undefined||info===null||info===""?"":"  "+String(info));
+    if(key!==lastTag){if(lastTag&&lastStageAt)addLine("DIAG "+lastTag+" duration="+(now-lastStageAt)+"ms");lastTag=key;lastStageAt=now;stalled=false;}
+    addLine(text);
     try{
-      trackHostProgress(String(tag||""));statusFor(String(tag||""),info);
-      var stage=String(tag||"").replace(/^X1408S-/,"");
-      if(stage)recordProgress(stage+(info===undefined||info===null||info===""?"":" — "+String(info)),tag==="X1408S-DONE"?"Complete":"Current");
-    }catch(e){}
-    if(!sentDone&&String(tag||"")==="X1408S-DONE"){sentDone=true;sendTail("DONE");}
-    if(String(tag||"")==="X1408S-RETRY")sendTail("RETRY");
+      trackHostProgress(key);pendingTag=key;pendingInfo=info;
+      if(key==="X1408S-DONE"||key==="X1408S-RETRY"||/^X1408S-(?:FAIL|ABORT|ERR|WORKER-INIT-FAIL|NOWIN)$/.test(key)){if(uiTimer){clearTimeout(uiTimer);uiTimer=0;}flushUI();}else if(!uiTimer){uiTimer=setTimeout(flushUI,100);}
+    }catch(e){addLine("DIAG UI error "+String(e));}
+    if(!sentDone&&key==="X1408S-DONE"){sentDone=true;stopDiagnostics();sendTail("DONE");}
+    if(key==="X1408S-RETRY"){stopDiagnostics();sendTail("RETRY");}
   };
   try{window.__kexAttempt=(parseInt(sessionStorage.getItem("x1408s_try")||"0",10)||0)+1;}catch(e){window.__kexAttempt=1;}
   if(attempt)attempt.textContent="Attempt "+window.__kexAttempt+" of up to 5";
   setSt("READY","");
   addLine("KEX  host ready  //  attempt "+window.__kexAttempt,"dim");
-  if(btn)btn.addEventListener("click",function(){showRuntime();setSt("PROCESSING","run");showStatus("Preparing jailbreak…","Getting the jailbreak ready. Please wait…");addLine("KEX  start pressed","warn");});
-  window.addEventListener("error",function(e){addLine("JS-ERR  "+(e&&e.message?e.message:"error"),"bad");sendTail("JS-ERR");});
-  window.addEventListener("pagehide",function(){sendTail("PAGEHIDE");});
+  if(btn)btn.addEventListener("click",function(){showRuntime();startDiagnostics();setSt("PROCESSING","run");showStatus("Preparing jailbreak…","Getting the jailbreak ready. Please wait…");addLine("KEX  start pressed","warn");});
+  window.addEventListener("error",function(e){addLine("JS-ERR  "+(e&&e.message?e.message:"error")+" "+(e&&e.filename?e.filename+":"+e.lineno+":"+e.colno:""));sendTail("JS-ERR");});
+  window.addEventListener("unhandledrejection",function(e){addLine("JS-REJECTION "+String(e&&e.reason));sendTail("JS-REJECTION");});
+  window.addEventListener("pagehide",function(){stopDiagnostics();sendTail("PAGEHIDE");});
   // Resume only an existing automatic retry, never a fresh visit.
   if(window.__kexAttempt>1&&window.__kexAttempt<=5&&window.__f3gzSupportedConsole){
     setTimeout(function(){if(btn&&!btn.disabled)btn.click();},250);
