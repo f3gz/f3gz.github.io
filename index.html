@@ -1857,7 +1857,7 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
 
   function setSt(text, cls) {
     if (titleEl) titleEl.textContent = text === "READY" ? "Preparing jailbreak…" : text === "DONE" ? "Jailbreak complete" : text === "FAIL" ? "Jailbreak failed" : text === "RETRY" ? "Retrying…" : "Loading…";
-    if (detailEl) detailEl.textContent = text === "DONE" ? "Completed." : text === "FAIL" ? "Please reload and try again." : text === "RETRY" ? "Retrying…" : text === "READY" ? "Preparing…" : text === "KERNEL" ? "Loading kernel…" : text === "GOLDHEN" ? "Loading GoldHEN…" : "Processing…";
+    if (detailEl && text === "READY") detailEl.textContent = "Waiting for first status event…";
     if (!stEl) return;
     stEl.textContent = text;
     stEl.className = "st" + (cls ? " " + cls : "");
@@ -1921,7 +1921,10 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
     } catch (e) {}
     var text = String(tag || "") + (detail === undefined || detail === null || detail === "" ? "" : "  " + String(detail));
     addLine(text);
-    try { statusFor(String(tag || ""), detail); } catch (e) {}
+    try {
+      statusFor(String(tag || ""), detail);
+      if (detailEl && tag) detailEl.textContent = String(tag);
+    } catch (e) {}
     if (!sentDone && String(tag || "") === "X1408S-DONE") {
       sentDone = true;
       sendTail("DONE");
