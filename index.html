@@ -1892,7 +1892,7 @@ if(__f3gzSupportedConsole){
       clearTimeout(stageTimer);setSt("DONE","ok");showStatus("Jailbreak loaded","The host reported that the process finished.","success");
       if(barEl)barEl.className="ok";if(fillEl)fillEl.style.width="100%";if(goldBtn)goldBtn.textContent="GOLDHEN // LOADED";return;
     }
-    if(tag==="X1408S-RETRY"){clearTimeout(stageTimer);setSt("RETRYING","run");showStatus("Retrying…","Another attempt is starting. Please wait…");return;}
+    if(tag==="X1408S-RETRY"){clearTimeout(stageTimer);var completed=parseInt((info||"").match(/attempt=(\\d+)/)?.[1]||"0",10);setSt(completed>=5?"STOPPED":"RETRYING","run");showStatus(completed>=5?"Retry limit reached":"Retrying…",completed>=5?"All 5 attempts have been used. Reload the page to try again.":"Attempt "+(completed+1)+" of 5 will start automatically.","");return;}
     if(/^X1408S-(?:FAIL|ABORT|ERR|WORKER-INIT-FAIL|NOWIN)$/.test(tag)){showError();return;}
     if(/^X1408S-/.test(tag)){
       var label=/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER|WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)?"Loading kernel…":"Loading jailbreak…";
@@ -1915,6 +1915,10 @@ if(__f3gzSupportedConsole){
   if(btn)btn.addEventListener("click",function(){showRuntime();setSt("PROCESSING","run");showStatus("Preparing jailbreak…","Getting the jailbreak ready. Please wait…");addLine("KEX  start pressed","warn");});
   window.addEventListener("error",function(e){addLine("JS-ERR  "+(e&&e.message?e.message:"error"),"bad");sendTail("JS-ERR");});
   window.addEventListener("pagehide",function(){sendTail("PAGEHIDE");});
+  // Resume only an existing automatic retry, never a fresh visit.
+  if(window.__kexAttempt>1&&window.__kexAttempt<=5&&window.__f3gzSupportedConsole){
+    setTimeout(function(){if(btn&&!btn.disabled)btn.click();},250);
+  }
 })();
 </script>
 </body>
