@@ -11,139 +11,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kex by scamsploited made by BelgiumModz</title>
 <style>
-:root{color-scheme:dark;--bg:#07142d;--panel:rgba(12,34,72,.78);--line:rgba(124,180,255,.2);--text:#edf7ff;--muted:#a9c7ea;--blue:#76c3ff;--cyan:#80d7ff;--red:#ff8194;--green:#72e4b7}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 15% 0%,#153d79 0,transparent 48%),radial-gradient(ellipse at 85% 100%,#102f60 0,transparent 45%),var(--bg);color:var(--text)}
-body{font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:clamp(14px,4vw,42px)}
-button,select{font:inherit}
-#guide{max-width:850px;margin:auto;position:relative}
-.guide-kicker{display:flex;align-items:center;gap:10px;color:#8ec8ff;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
-.guide-kicker:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--blue);box-shadow:0 0 20px #69baff}
-.guide-close{position:absolute;right:0;top:0;width:54px;height:54px;border:1px solid var(--line);border-radius:18px;background:rgba(17,51,95,.65);color:#c9e4ff;font-size:30px;cursor:pointer}
-.guide-close:hover,.guide-close:focus-visible{background:#1b4a82;outline:2px solid var(--blue);outline-offset:3px}
-.guide-title{margin:20px 65px 8px 0;font-size:clamp(30px,6vw,50px);line-height:1.12;letter-spacing:-.045em}
-.guide-intro{margin:0 0 30px;color:var(--muted);font-size:clamp(15px,2.6vw,20px)}
-.guide-card{margin:18px 0;padding:22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(140deg,rgba(19,50,98,.75),rgba(8,29,65,.75));box-shadow:0 18px 45px rgba(0,0,0,.2)}
-.guide-card h2{margin:0 0 10px;font-size:20px;line-height:1.3}
-.guide-card ul,.guide-card ol{margin:0;padding-left:25px;color:var(--muted)}
-.guide-card li{margin:9px 0;padding-left:4px}
-.guide-card li::marker{color:var(--blue);font-weight:800}
-.guide-note{margin:22px 0;padding:15px 18px;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;background:rgba(31,91,157,.35);color:#c4dfff}
-.guide-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-#b,.guide-secondary,.btn{min-height:60px;padding:14px 20px;border-radius:18px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .18s,filter .18s,background .18s;display:flex;align-items:center;justify-content:center;gap:10px}
-#b{border:1px solid #83ceff;background:linear-gradient(135deg,#78c7ff,#54a9ec);color:#061b38;box-shadow:0 12px 32px rgba(63,164,255,.28)}
-#b:hover,#b:focus-visible{filter:brightness(1.12);transform:translateY(-2px);outline:2px solid #bce7ff;outline-offset:3px}
-#b:disabled,#b.off{opacity:.55;cursor:wait;transform:none}
-.guide-secondary,.btn{border:1px solid var(--line);background:rgba(5,23,55,.65);color:var(--text)}
-.guide-secondary:hover,.guide-secondary:focus-visible,.btn:hover,.btn:focus-visible{background:rgba(43,100,169,.55);outline:2px solid var(--blue);outline-offset:3px}
-#runtime{max-width:850px;min-height:70vh;margin:auto;display:none;flex-direction:column;justify-content:center;gap:18px}
-#runtime.active{display:flex}
-#hdr{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
-#hdr b{font-size:15px}
-#hdr-fw{color:var(--muted);font-size:12px}
-#hdr-st{margin-left:auto;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.12em}
-#hdr-st.run{color:#a7d9ff}#hdr-st.ok{color:var(--green)}#hdr-st.bad{color:var(--red)}
-.status-card{text-align:center;padding:44px 24px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(20,55,108,.8),rgba(7,26,61,.88));box-shadow:0 22px 65px rgba(0,0,0,.25)}
-.status-icon{width:40px;aspect-ratio:1;margin:0 auto 30px;--c:no-repeat linear-gradient(#046D8B 0 0);background:var(--c),var(--c),var(--c),var(--c),var(--c),var(--c);animation:l6-1 2s infinite,l6-2 2s infinite}
-@keyframes l6-1{
-0%{background-size:0 4px,4px 0,0 4px,4px 0,0 4px,4px 0}
-8.33%{background-size:100% 4px,4px 0,0 4px,4px 0,0 4px,4px 0}
-16.67%{background-size:100% 4px,4px 50%,0 4px,4px 0,0 4px,4px 0}
-25%{background-size:100% 4px,4px 50%,50% 4px,4px 0,0 4px,4px 0}
-33.33%{background-size:100% 4px,4px 50%,50% 4px,4px 100%,0 4px,4px 0}
-41.67%{background-size:100% 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 0}
-48%,52%{background-size:100% 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 50%}
-58.33%{background-size:0 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 50%}
-66.67%{background-size:0 4px,4px 0,50% 4px,4px 100%,50% 4px,4px 50%}
-75%{background-size:0 4px,4px 0,0 4px,4px 100%,50% 4px,4px 50%}
-83.33%{background-size:0 4px,4px 0,0 4px,4px 0,50% 4px,4px 50%}
-91.67%{background-size:0 4px,4px 0,0 4px,4px 0,0 4px,4px 50%}
-100%{background-size:0 4px,4px 0,0 4px,4px 0,0 4px,4px 0}}
-@keyframes l6-2{
-0%,49.9%{background-position:0 50%,right 0 bottom 20px,100% 0,50% 0,right 20px bottom 0,0 100%}
-50%,100%{background-position:100% 50%,100% 0,left 20px top 0,50% 100%,0 100%,0 20px}}
-.status-card.failed .status-icon,.status-card.success .status-icon{width:70px;height:70px;aspect-ratio:auto;background:none;border-radius:50%}
-@media(prefers-reduced-motion:reduce){.status-icon{animation:none;background-size:100% 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 50%;background-position:0 50%,right 0 bottom 20px,100% 0,50% 0,right 20px bottom 0,0 100%}}
-.status-card.failed .status-icon{animation:none;border-color:var(--red);position:relative}
-.status-card.failed .status-icon:before,.status-card.failed .status-icon:after{content:"";position:absolute;left:30px;top:13px;width:4px;height:36px;background:var(--red);border-radius:4px;transform:rotate(45deg)}
-.status-card.failed .status-icon:after{transform:rotate(-45deg)}
-.status-card.success .status-icon{animation:none;border-color:var(--green);position:relative}
-.status-card.success .status-icon:after{content:"";position:absolute;left:20px;top:15px;width:22px;height:36px;border:solid var(--green);border-width:0 5px 5px 0;transform:rotate(45deg)}
-@keyframes spin{to{transform:rotate(360deg)}}
-#status-title{margin:0 0 8px;font-size:clamp(28px,5vw,42px);letter-spacing:-.04em}
-#status-detail{margin:0;color:var(--muted);font-size:17px}
-#attempt{margin-top:16px;color:#8ec8ff;font-size:13px;font-weight:700}
-#bar{height:7px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
-#fill{display:block;width:0;height:100%;background:linear-gradient(90deg,#58a9ff,#83d8ff);border-radius:99px;transition:width .25s}
-#bar.bad #fill{background:var(--red)}#bar.ok #fill{background:var(--green)}
-#foot{display:flex;gap:10px;flex-wrap:wrap}
-#payload-select{flex:1;min-width:180px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#10274b;color:var(--text);padding:10px}
-#log,#msg,#out{display:none!important}
-@media(max-width:560px){body{padding:20px}.guide-close{width:48px;height:48px}.guide-card{padding:18px;border-radius:20px}.guide-actions{grid-template-columns:1fr}.status-card{padding:35px 18px}#hdr{flex-wrap:wrap}#hdr-st{margin-left:0}}
-
-html,body{min-height:100%;margin:0}
-body{padding:0;min-height:100vh;min-height:100dvh}
-#landing{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
-.landing-inner{width:min(100%,520px);text-align:center}
-.landing-logo{display:block;width:64px;aspect-ratio:1;margin:0 auto 26px;--c:no-repeat linear-gradient(#fff 0 0);background:var(--c),var(--c),var(--c),var(--c),var(--c),var(--c);animation:l6-1 2s infinite,landing-logo-position 2s infinite}
-@keyframes landing-logo-position{
-0%,49.9%{background-position:0 50%,right 0 bottom 20px,100% 0,50% 0,right 20px bottom 0,0 100%}
-50%,100%{background-position:100% 50%,100% 0,left 20px top 0,50% 100%,0 100%,0 20px}}
-@media(prefers-reduced-motion:reduce){.landing-logo{animation:none;background-size:100% 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 50%;background-position:0 50%,right 0 bottom 20px,100% 0,50% 0,right 20px bottom 0,0 100%}}
-.landing-inner h1{font-size:clamp(32px,6vw,52px);margin:0 0 12px;letter-spacing:-.04em}
-.landing-inner p{color:var(--muted);margin:0 0 28px}
-#b{width:100%;max-width:360px;margin:auto}
-#prompt,#guide{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,10,27,.65);backdrop-filter:blur(8px)}
-#prompt[hidden],#guide[hidden]{display:none!important}
-.prompt-box,.guide-box{width:min(100%,620px);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto;padding:clamp(22px,4vw,34px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#153b70,#091c3c);box-shadow:0 28px 90px rgba(0,0,0,.5)}
-.prompt-box h2{margin:0 0 10px;font-size:clamp(24px,5vw,34px);line-height:1.2}
-.prompt-box p{margin:0 0 24px;color:var(--muted)}
-.prompt-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.prompt-actions button,.guide-continue{min-height:54px;border-radius:15px;font-weight:800;cursor:pointer}
-#prompt-yes,.guide-continue{border:1px solid #83ceff;background:linear-gradient(135deg,#78c7ff,#54a9ec);color:#061b38}
-#prompt-no{border:1px solid var(--line);background:rgba(5,23,55,.65);color:var(--text)}
-#runtime.active{display:flex;min-height:100vh;min-height:100dvh;width:100%;max-width:none;margin:0;padding:24px;align-items:center;justify-content:center}
-#runtime .status-card{width:min(100%,700px);padding:clamp(24px,6vw,56px);border:0;background:transparent;box-shadow:none}
-#bar,#foot,#hdr{display:none!important}
-.guide-continue{width:100%;margin-top:20px}
-@media(max-width:560px){#landing,#runtime.active{padding:18px}.prompt-box,.guide-box{padding:22px;border-radius:22px}.prompt-actions{grid-template-columns:1fr 1fr}}
-</style><style>
-html,body{background:#050505!important;color:#f4f4f4}
-body{background:#050505!important}
-#landing{background:#050505}
-#landing p,#status-detail,#attempt{color:#a0a0a0}
-#b{background:#f4f4f4;color:#080808;border:0;box-shadow:none}
-#runtime.active{background:#050505}
-#runtime .status-card{background:transparent;border:0;box-shadow:none}
-.status-icon{--c:no-repeat linear-gradient(#fff 0 0)}
-#attempt{font-size:12px;letter-spacing:.06em}
-#host-progress{width:min(100%,340px);margin:22px auto 0;padding:14px 16px;border:1px solid #292929;border-radius:14px;background:#101010;text-align:left;box-sizing:border-box}#host-progress h3{margin:0 0 10px;color:#aaa;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}#host-progress ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}#host-progress li{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#888;font:500 13px/1.4 system-ui,sans-serif}#host-progress li:last-child{color:#fff}#host-progress li span:first-child{min-width:0;overflow-wrap:anywhere}#host-progress li span:last-child{flex-shrink:0;font-size:11px;white-space:nowrap}#host-progress .progress-track{height:3px;margin-top:12px;border-radius:4px;background:#292929;overflow:hidden}#host-progress .progress-fill{height:100%;width:0;background:#fff;transition:width .25s ease}
-#error-toast{position:fixed;top:18px;left:18px;z-index:50;max-width:calc(100% - 36px);padding:12px 16px;border:1px solid #343434;border-radius:10px;background:#161616;color:#fff;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px #0008;opacity:1;transition:opacity .2s ease;pointer-events:none}
-#error-toast[hidden]{display:none!important}
-#error-toast.leaving{opacity:0}
+html,body{margin:0;height:100%;background:#0a0e0c;color:#b0c4b8;overflow:hidden}
+body{font:13px/1.5 "Cascadia Mono","Consolas","Courier New",monospace;display:flex;flex-direction:column}
+#hdr{padding:10px 14px;border-bottom:1px solid #1a2e22;background:#070b09;display:flex;align-items:center;gap:14px;flex:0 0 auto}
+#hdr b{font-size:16px;letter-spacing:4px;color:#eafff1}
+#hdr span{font-size:11px;letter-spacing:2px;color:#5f9276}
+#hdr .st{margin-left:auto;padding:4px 10px;border:1px solid #2a4a37;font-size:11px;letter-spacing:2px;color:#8b9690}
+#hdr .st.ok{color:#54ef92;border-color:#2f8f56}
+#hdr .st.bad{color:#ff6666;border-color:#7a2c2c}
+#hdr .st.run{color:#e9c46a;border-color:#5a4724}
+#log{flex:1 1 auto;overflow-y:auto;padding:8px 12px;white-space:pre-wrap;word-break:break-all;font-size:12px;line-height:1.6}
+#log .ok{color:#54ef92}
+#log .bad{color:#ff6060}
+#log .warn{color:#e9c46a}
+#log .dim{color:#4a5a50}
+#bar{height:3px;background:#0d1b13;flex:0 0 3px}
+#bar i{display:block;height:100%;width:0;background:#42e07a;transition:width .3s}
+#bar.bad i{background:#ff5b5b}
+#bar.ok i{background:#54ef92}
+#foot{padding:8px 14px;border-top:1px solid #1a2e22;background:#070b09;flex:0 0 auto;display:flex;gap:10px;align-items:center}
+#b,.btn{padding:10px 20px;border:1px solid #3ee07f;background:#0b2417;color:#eafff1;
+  font:700 14px/1.25 "Cascadia Mono","Consolas","Courier New",monospace;letter-spacing:1px;cursor:pointer}
+#b:hover,#b:focus,.btn:hover,.btn:focus{background:#123d24;border-color:#9cffc8}
+#b:disabled,#b.off,.btn:disabled{opacity:.35;cursor:default;border-color:#274231;background:#07110b;color:#7e8f84}
+#payload-select{min-width:170px;background:#0b2417;color:#eafff1;border:1px solid #274231;
+  font:700 12px/1.25 "Cascadia Mono","Consolas","Courier New",monospace;padding:10px 8px;letter-spacing:1px;opacity:.85}
+#btn-log{text-decoration:none;text-align:center}
+#msg{display:none!important}
+#out{display:none!important}
 </style>
 </head>
 <body>
-<main id="landing">
-  <div class="landing-inner">
-    <span class="landing-logo" aria-hidden="true"></span>
-    <h1>14.05 Jailbreak Exploit</h1>
-    <p>F3GZ Finder</p>
-    <button id="b" type="button">Start <span aria-hidden="true">→</span></button>
-  </div>
-</main>
-<section id="runtime" aria-live="polite">
-  <div class="status-card" id="status-card">
-    <div class="status-icon" aria-hidden="true"></div>
-    <h2 id="status-title">Preparing jailbreak…</h2>
-    <p id="status-detail">Getting the jailbreak ready. Please wait…</p>
-    <div id="host-progress" aria-label="Live host progress"><h3>Host progress</h3><ol id="host-progress-list"><li><span>Preparing jailbreak…</span><span>Current</span></li></ol><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="host-progress-fill"></div></div></div>
-    <div id="attempt"></div>
-  </div>
-  <div id="bar" aria-hidden="true"><i id="fill"></i></div>
-  <div id="log" aria-hidden="true"></div>
-</section>
-<div id="error-toast" role="alert" hidden>Exploit failed clear cache and site data</div>
+<div id="hdr">
+  <b>Kex by scamsploited made by BelgiumModz</b>
+  <span id="hdr-fw">PS4 14.05</span>
+  <div id="hdr-st" class="st">READY</div>
+</div>
+<div id="bar"><i id="fill"></i></div>
+<div id="log"></div>
+<div id="foot">
+  <button id="b" type="button">ROOT</button>
+  <select id="payload-select" disabled>
+    <option value="goldhen" selected>GoldHEN 14.05 (b19.2)</option>
+  </select>
+  <button id="btn-hen" class="btn" type="button" disabled>GOLDHEN // AUTO</button>
+  <a id="btn-log" class="btn" href="/results.log" target="_blank">LOG</a>
+</div>
 <div id="msg" style="display:none"></div>
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
@@ -1831,98 +1745,113 @@ function run(){
 
 var __started=false;
 function __go(){ if(__started) return; __started=true; try{ var b=document.getElementById("b"); b.className="off"; b.disabled=true; }catch(e){} setTimeout(run,0); }
-var __f3gzStartButton=document.getElementById("b");
-var __f3gzSupportedConsole=/PlayStation 4/i.test(navigator.userAgent);
-if(__f3gzSupportedConsole){
-  __f3gzStartButton.onclick=__go;
-}else{
-  __f3gzStartButton.disabled=true;
-  __f3gzStartButton.textContent="Unsupported device";
-  __f3gzStartButton.style.opacity="0.6";
-  var __f3gzNotice=document.createElement("p");
-  __f3gzNotice.textContent="This device is not supported. This host is only available on supported consoles.";
-  __f3gzNotice.style.cssText="color:#fff;max-width:420px;margin:18px auto;text-align:center;";
-  __f3gzStartButton.parentNode.appendChild(__f3gzNotice);
-}
+document.getElementById("b").onclick=__go;
 
-</script><script>
+</script>
+<script>
 (function () {
-  var runtime=document.getElementById("runtime"), toast=document.getElementById("error-toast"), toastTimer, toastHideTimer, stageTimer;
-  var card=document.getElementById("status-card"), title=document.getElementById("status-title"), detail=document.getElementById("status-detail");
-  var attempt=document.getElementById("attempt"), landing=document.getElementById("landing");
-  var logEl=document.getElementById("log"), stEl=document.getElementById("hdr-st"), barEl=document.getElementById("bar"), fillEl=document.getElementById("fill"), btn=document.getElementById("b"), goldBtn=document.getElementById("btn-hen");
-  var lines=[], LOGMAX=400, origPlog=window.plog, sentDone=false;
-  var progressList=document.getElementById("host-progress-list"), progressFill=document.getElementById("host-progress-fill"), progressRows=[], progressValue=0;
-  function recordProgress(label,state){
-    if(!progressList)return;
-    var last=progressRows[progressRows.length-1];
-    if(last&&last.label===label){last.state=state;last.value=progressValue;}else{progressRows.push({label:label,state:state,value:progressValue});}
-    progressRows=progressRows.slice(-4);progressList.textContent="";
-    progressRows.forEach(function(item,index){var row=document.createElement("li"),name=document.createElement("span"),value=document.createElement("span");name.textContent=item.label;value.textContent=index===progressRows.length-1?item.state:(item.value>0?item.value+"%":"Previous");row.appendChild(name);row.appendChild(value);progressList.appendChild(row);});
-    if(progressFill)progressFill.style.width=progressValue+"%";
-  }
-  function trackHostProgress(tag){var p=__PMAP[tag];if(typeof p==="number"&&p>progressValue){progressValue=p;if(progressFill)progressFill.style.width=p+"%";}}
-  function setSt(text,cls){if(stEl){stEl.textContent=text;stEl.className="st"+(cls?" "+cls:"");}}
-  function showStatus(text,description,state){
-    if(title)title.textContent=text;
-    if(detail)detail.textContent=description;
-    if(card)card.className="status-card"+(state?" "+state:"");
+  var logEl = document.getElementById("log");
+  var stEl = document.getElementById("hdr-st");
+  var barEl = document.getElementById("bar");
+  var fillEl = document.getElementById("fill");
+  var btn = document.getElementById("b");
+  var goldBtn = document.getElementById("btn-hen");
+  var lines = [];
+  var LOGMAX = 400;
+  var origPlog = window.plog;
 
+  function setSt(text, cls) {
+    if (!stEl) return;
+    stEl.textContent = text;
+    stEl.className = "st" + (cls ? " " + cls : "");
   }
-  function showRuntime(){if(landing)landing.style.display="none";if(runtime)runtime.className="active";}
-  function addLine(text,forceCls){
-    lines.push(text);if(lines.length>LOGMAX)lines.shift();
-    if(!logEl)return;var row=document.createElement("div");row.textContent=text;if(forceCls)row.className=forceCls;logEl.appendChild(row);
-    while(logEl.childNodes.length>LOGMAX)logEl.removeChild(logEl.firstChild);
+  function classFor(text) {
+    if (/FAIL|ERROR|THREW|MISMATCH|WRONG|MISSING|TIMEOUT|ABORT|NOMATCH|MISS\b|SKIP|NOWIN/i.test(text)) return "bad";
+    if (/RETRY|WARN|NO WIN/i.test(text)) return "warn";
+    if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
+    return "";
   }
-  function sendTail(reason){try{var txt="KEX14 "+reason+" attempt="+(window.__kexAttempt||1)+"\n"+lines.join("\n")+"\n";if(navigator.sendBeacon)navigator.sendBeacon("/result",txt);}catch(e){}}
-  function showError(){
-    clearTimeout(stageTimer);
-    setSt("FAILED","bad");
-    showStatus("Loading interrupted","The host reported a problem while loading.","failed");
-    if(barEl)barEl.className="bad";
-    if(toast){
-      clearTimeout(toastTimer);clearTimeout(toastHideTimer);
-      toast.hidden=false;toast.classList.remove("leaving");
-      toastTimer=setTimeout(function(){toast.classList.add("leaving");toastHideTimer=setTimeout(function(){toast.hidden=true;},220);},5000);
+  function addLine(text, forceCls) {
+    lines.push(text);
+    if (lines.length > LOGMAX) lines.shift();
+    if (!logEl) return;
+    var row = document.createElement("div");
+    row.textContent = text;
+    var cls = forceCls || classFor(text);
+    if (cls) row.className = cls;
+    logEl.appendChild(row);
+    while (logEl.childNodes.length > LOGMAX) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  var sentDone = false;
+  function sendTail(reason) {
+    try {
+      var txt = "KEX14 " + reason + " attempt=" + (window.__kexAttempt || 1) + "\n" + lines.join("\n") + "\n";
+      if (navigator.sendBeacon) navigator.sendBeacon("/result", txt);
+    } catch (e) {}
+  }
+  function statusFor(tag, detail) {
+    var s = tag + " " + (detail || "");
+    if (tag === "X1408S-DONE") {
+      setSt("DONE", "ok");
+      if (barEl) barEl.className = "ok";
+      if (fillEl) fillEl.style.width = "100%";
+      if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
+      addLine("KEX  GoldHEN launched", "ok");
+      return;
+    }
+    if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
+      setSt(/RETRY|NOWIN/.test(tag) ? "RETRY" : "FAIL", "bad");
+      if (barEl) barEl.className = "bad";
+      return;
+    }
+    if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
+      setSt("KERNEL", "run");
+    } else if (/^X1408S-(WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)) {
+      setSt("KERNEL", "run");
+    } else if (/^X1408S-/.test(tag)) {
+      setSt("RUN", "run");
     }
   }
-  function statusFor(tag,info){
-    if(tag==="X1408S-DONE"){
-      clearTimeout(stageTimer);setSt("DONE","ok");showStatus("Jailbreak loaded","The host reported that the process finished.","success");
-      if(barEl)barEl.className="ok";if(fillEl)fillEl.style.width="100%";if(goldBtn)goldBtn.textContent="GOLDHEN // LOADED";return;
-    }
-    if(tag==="X1408S-RETRY"){clearTimeout(stageTimer);var completed=parseInt((info||"").match(/attempt=(\\d+)/)?.[1]||"0",10);setSt(completed>=5?"STOPPED":"RETRYING","run");showStatus(completed>=5?"Retry limit reached":"Retrying…",completed>=5?"All 5 attempts have been used. Reload the page to try again.":"Attempt "+(completed+1)+" of 5 will start automatically.","");return;}
-    if(/^X1408S-(?:FAIL|ABORT|ERR|WORKER-INIT-FAIL|NOWIN)$/.test(tag)){showError();return;}
-    if(/^X1408S-/.test(tag)){
-      var label=/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER|WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)?"Loading kernel…":"Loading jailbreak…";
 
-      clearTimeout(stageTimer);
-      stageTimer=setTimeout(function(){setSt("LOADING","run");showStatus(label,"Loading in progress. Please wait…");},0);
+  window.plog = function (tag, detail) {
+    try {
+      if (origPlog) origPlog(tag, detail);
+    } catch (e) {}
+    var text = String(tag || "") + (detail === undefined || detail === null || detail === "" ? "" : "  " + String(detail));
+    addLine(text);
+    try { statusFor(String(tag || ""), detail); } catch (e) {}
+    if (!sentDone && String(tag || "") === "X1408S-DONE") {
+      sentDone = true;
+      sendTail("DONE");
     }
-  }
-  window.plog=function(tag,info){
-    try{if(origPlog)origPlog(tag,info);}catch(e){}
-    var text=String(tag||"")+(info===undefined||info===null||info===""?"":"  "+String(info));addLine(text);
-    try{
-      trackHostProgress(String(tag||""));statusFor(String(tag||""),info);
-      var stage=String(tag||"").replace(/^X1408S-/,"");
-      if(stage)recordProgress(stage+(info===undefined||info===null||info===""?"":" — "+String(info)),tag==="X1408S-DONE"?"Complete":progressValue>0?progressValue+"%":"Current");
-    }catch(e){}
-    if(!sentDone&&String(tag||"")==="X1408S-DONE"){sentDone=true;sendTail("DONE");}
-    if(String(tag||"")==="X1408S-RETRY")sendTail("RETRY");
+    if (String(tag || "") === "X1408S-RETRY") sendTail("RETRY");
   };
-  try{window.__kexAttempt=(parseInt(sessionStorage.getItem("x1408s_try")||"0",10)||0)+1;}catch(e){window.__kexAttempt=1;}
-  if(attempt)attempt.textContent="Attempt "+window.__kexAttempt+" of up to 5";
-  setSt("READY","");
-  addLine("KEX  host ready  //  attempt "+window.__kexAttempt,"dim");
-  if(btn)btn.addEventListener("click",function(){showRuntime();setSt("PROCESSING","run");showStatus("Preparing jailbreak…","Getting the jailbreak ready. Please wait…");addLine("KEX  start pressed","warn");});
-  window.addEventListener("error",function(e){addLine("JS-ERR  "+(e&&e.message?e.message:"error"),"bad");sendTail("JS-ERR");});
-  window.addEventListener("pagehide",function(){sendTail("PAGEHIDE");});
-  // Resume only an existing automatic retry, never a fresh visit.
-  if(window.__kexAttempt>1&&window.__kexAttempt<=5&&window.__f3gzSupportedConsole){
-    setTimeout(function(){if(btn&&!btn.disabled)btn.click();},250);
+
+  // Preserve the retry counter across the page's own reload.
+  try {
+    window.__kexAttempt = (parseInt(sessionStorage.getItem("x1408s_try") || "0", 10) || 0) + 1;
+  } catch (e) { window.__kexAttempt = 1; }
+
+  var m = /PlayStation/.test(navigator.userAgent || "");
+  setSt("READY", "");
+  addLine("KEX  Kex by scamsploited made by BelgiumModz  //  PS4 14.05  //  GoldHEN v2.4b19.2", "dim");
+  addLine("KEX  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
+  addLine("KEX  press ROOT to run userland + kernel + GoldHEN", "dim");
+
+  if (btn) {
+    btn.addEventListener("click", function () {
+      setSt("RUN", "run");
+      addLine("KEX  ROOT pressed - wait, do not close or reload", "warn");
+    });
   }
+  window.addEventListener("error", function (e) {
+    addLine("JS-ERR  " + (e && e.message ? e.message : "error"), "bad");
+    sendTail("JS-ERR");
+  });
+  window.addEventListener("pagehide", function () {
+    sendTail("PAGEHIDE");
+  });
 })();
 </script>
 </body>
