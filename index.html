@@ -107,35 +107,42 @@ body{padding:0;min-height:100vh;min-height:100dvh}
 #bar,#foot,#hdr{display:none!important}
 .guide-continue{width:100%;margin-top:20px}
 @media(max-width:560px){#landing,#runtime.active{padding:18px}.prompt-box,.guide-box{padding:22px;border-radius:22px}.prompt-actions{grid-template-columns:1fr 1fr}}
-
-/* F3GZ loading interface */
-html,body{background:#050505;color:#f4f4f4}
-#hdr{background:#050505;padding:20px 24px;gap:14px}
-#hdr b{font-size:16px;font-weight:700}
-#hdr .st{display:flex;align-items:center;gap:9px}
-#hdr .st.run::before{content:"";width:16px;height:16px;border:2px solid #444;border-top-color:#fff;border-radius:50%;animation:f3spin .8s linear infinite}
-@keyframes f3spin{to{transform:rotate(360deg)}}
-#bar{height:2px;flex-basis:2px}
-#log{padding:22px 24px}
-#foot{background:#050505;padding:12px 24px}
-@media(prefers-reduced-motion:reduce){#hdr .st.run::before{animation:none}}
-
+</style>
+<style>
+html,body{background:#050505!important;color:#f4f4f4}
+body{background:#050505!important}
+#landing{background:#050505}
+#landing p,#status-detail,#attempt{color:#a0a0a0}
+#b{background:#f4f4f4;color:#080808;border:0;box-shadow:none}
+#runtime.active{background:#050505}
+#runtime .status-card{background:transparent;border:0;box-shadow:none}
+.status-icon{--c:no-repeat linear-gradient(#fff 0 0)}
+#attempt{font-size:12px;letter-spacing:.06em}
+#host-progress{width:min(100%,340px);margin:22px auto 0;padding:14px 16px;border:1px solid #292929;border-radius:14px;background:#101010;text-align:left;box-sizing:border-box}#host-progress h3{margin:0 0 10px;color:#aaa;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}#host-progress ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}#host-progress li{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#888;font:500 13px/1.4 system-ui,sans-serif}#host-progress li:last-child{color:#fff}#host-progress li span:first-child{min-width:0;overflow-wrap:anywhere}#host-progress li span:last-child{flex-shrink:0;font-size:11px;white-space:nowrap}#host-progress .progress-track{height:3px;margin-top:12px;border-radius:4px;background:#292929;overflow:hidden}#host-progress .progress-fill{height:100%;width:0;background:#fff;transition:width .25s ease}
+#error-toast{position:fixed;top:18px;left:18px;z-index:50;max-width:calc(100% - 36px);padding:12px 16px;border:1px solid #343434;border-radius:10px;background:#161616;color:#fff;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px #0008;opacity:1;transition:opacity .2s ease;pointer-events:none}
+#error-toast[hidden]{display:none!important}
+.cf2-tip{position:fixed;top:18px;z-index:20;max-width:calc(50% - 32px);color:#aaa;font:600 12px/1.4 system-ui,sans-serif;pointer-events:none}.cf2-tip-left{left:18px}.cf2-tip-right{right:18px;text-align:right}#host-progress .progress-track{display:none}#error-toast{top:62px}@media(max-width:420px){.cf2-tip{top:10px;font-size:10px;max-width:calc(50% - 18px)}.cf2-tip-left{left:9px}.cf2-tip-right{right:9px}}
+#error-toast.leaving{opacity:0}
 </style>
 </head>
 <body>
-<div id="hdr">
-  <b>OUTPUT</b>
-  <span id="hdr-fw">PS4 14.05</span>
-  <div id="hdr-st" class="st">READY</div>
-</div>
-<div id="bar"><i id="fill"></i></div>
-<div id="log"></div>
+<section id="runtime" class="active" aria-live="polite">
+  <div id="hdr"><b>OUTPUT</b><span id="hdr-fw">PS4 14.05</span><div id="hdr-st" class="st">READY</div></div>
+  <div class="status-card" id="status-card">
+    <div class="status-icon" aria-hidden="true"></div>
+    <h2 id="status-title">Preparing jailbreak…</h2>
+    <p id="status-detail">Getting the jailbreak ready. Please wait…</p>
+    <div id="host-progress" aria-label="Live host progress"><h3>Host progress</h3><ol id="host-progress-list"><li><span>Preparing jailbreak…</span><span>Current</span></li></ol><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="host-progress-fill"></div></div></div>
+    <div id="attempt"></div>
+  </div>
+  <div id="bar" aria-hidden="true"><i id="fill"></i></div>
+  <div id="log" aria-hidden="true"></div>
+</section>
 <div id="foot">© mansoor0x · fix by xiBryan</div>
-<!-- Hidden compatibility controls: retained for the original script. -->
-<button id="b" type="button" aria-hidden="true" tabindex="-1">ROOT</button>
-<select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
-<button id="btn-hen" type="button" disabled>GOLDHEN</button>
-<a id="btn-log" href="results.log">LOG</a>
+<button id="b" type="button" hidden aria-hidden="true" tabindex="-1">ROOT</button>
+<select id="payload-select" hidden disabled><option value="goldhen" selected>GoldHEN</option></select>
+<button id="btn-hen" type="button" hidden disabled>GOLDHEN</button>
+<a id="btn-log" href="results.log" hidden>LOG</a>
 <div id="msg" style="display:none"></div>
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
