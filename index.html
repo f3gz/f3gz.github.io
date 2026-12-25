@@ -120,10 +120,13 @@ body{background:#050505!important}
 #host-progress{width:min(100%,340px);margin:22px auto 0;padding:14px 16px;border:1px solid #292929;border-radius:14px;background:#101010;text-align:left;box-sizing:border-box}#host-progress h3{margin:0 0 10px;color:#aaa;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}#host-progress ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}#host-progress li{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#888;font:500 13px/1.4 system-ui,sans-serif}#host-progress li:last-child{color:#fff}#host-progress li span:first-child{min-width:0;overflow-wrap:anywhere}#host-progress li span:last-child{flex-shrink:0;font-size:11px;white-space:nowrap}#host-progress .progress-track{height:3px;margin-top:12px;border-radius:4px;background:#292929;overflow:hidden}#host-progress .progress-fill{height:100%;width:0;background:#fff;transition:width .25s ease}
 #error-toast{position:fixed;top:18px;left:18px;z-index:50;max-width:calc(100% - 36px);padding:12px 16px;border:1px solid #343434;border-radius:10px;background:#161616;color:#fff;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px #0008;opacity:1;transition:opacity .2s ease;pointer-events:none}
 #error-toast[hidden]{display:none!important}
+.cf2-tip{position:fixed;top:18px;z-index:20;max-width:calc(50% - 32px);color:#aaa;font:600 12px/1.4 system-ui,sans-serif;pointer-events:none}.cf2-tip-left{left:18px}.cf2-tip-right{right:18px;text-align:right}#host-progress .progress-track{display:none}#error-toast{top:62px}@media(max-width:420px){.cf2-tip{top:10px;font-size:10px;max-width:calc(50% - 18px)}.cf2-tip-left{left:9px}.cf2-tip-right{right:9px}}
 #error-toast.leaving{opacity:0}
 </style>
 </head>
 <body>
+<div class="cf2-tip cf2-tip-left">CF2 stuck on a frozen screen?</div>
+<div class="cf2-tip cf2-tip-right">Clear your browser cache and cookies, then reload.</div>
 <main id="landing">
   <div class="landing-inner">
     <span class="landing-logo" aria-hidden="true"></span>
@@ -1858,10 +1861,10 @@ if(__f3gzSupportedConsole){
     var last=progressRows[progressRows.length-1];
     if(last&&last.label===label){last.state=state;last.value=progressValue;}else{progressRows.push({label:label,state:state,value:progressValue});}
     progressRows=progressRows.slice(-4);progressList.textContent="";
-    progressRows.forEach(function(item,index){var row=document.createElement("li"),name=document.createElement("span"),value=document.createElement("span");name.textContent=item.label;value.textContent=index===progressRows.length-1?item.state:(item.value>0?item.value+"%":"Previous");row.appendChild(name);row.appendChild(value);progressList.appendChild(row);});
-    if(progressFill)progressFill.style.width=progressValue+"%";
+    progressRows.forEach(function(item,index){var row=document.createElement("li"),name=document.createElement("span"),value=document.createElement("span");name.textContent=item.label;value.textContent=index===progressRows.length-1?item.state:"Previous";row.appendChild(name);row.appendChild(value);progressList.appendChild(row);});
+    
   }
-  function trackHostProgress(tag){var p=__PMAP[tag];if(typeof p==="number"&&p>progressValue){progressValue=p;if(progressFill)progressFill.style.width=p+"%";}}
+  function trackHostProgress(tag){var p=__PMAP[tag];if(typeof p==="number"){progressValue=p;}}
   function setSt(text,cls){if(stEl){stEl.textContent=text;stEl.className="st"+(cls?" "+cls:"");}}
   function showStatus(text,description,state){
     if(title)title.textContent=text;
@@ -1907,7 +1910,7 @@ if(__f3gzSupportedConsole){
     try{
       trackHostProgress(String(tag||""));statusFor(String(tag||""),info);
       var stage=String(tag||"").replace(/^X1408S-/,"");
-      if(stage)recordProgress(stage+(info===undefined||info===null||info===""?"":" — "+String(info)),tag==="X1408S-DONE"?"Complete":progressValue>0?progressValue+"%":"Current");
+      if(stage)recordProgress(stage+(info===undefined||info===null||info===""?"":" — "+String(info)),tag==="X1408S-DONE"?"Complete":"Current");
     }catch(e){}
     if(!sentDone&&String(tag||"")==="X1408S-DONE"){sentDone=true;sendTail("DONE");}
     if(String(tag||"")==="X1408S-RETRY")sendTail("RETRY");
