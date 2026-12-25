@@ -61,14 +61,53 @@ button,select{font:inherit}
 #payload-select{flex:1;min-width:180px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#10274b;color:var(--text);padding:10px}
 #log,#msg,#out{display:none!important}
 @media(max-width:560px){body{padding:20px}.guide-close{width:48px;height:48px}.guide-card{padding:18px;border-radius:20px}.guide-actions{grid-template-columns:1fr}.status-card{padding:35px 18px}#hdr{flex-wrap:wrap}#hdr-st{margin-left:0}}
+
+html,body{min-height:100%;margin:0}
+body{padding:0;min-height:100vh;min-height:100dvh}
+#landing{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.landing-inner{width:min(100%,520px);text-align:center}
+.landing-inner h1{font-size:clamp(32px,6vw,52px);margin:0 0 12px;letter-spacing:-.04em}
+.landing-inner p{color:var(--muted);margin:0 0 28px}
+#b{width:100%;max-width:360px;margin:auto}
+#prompt,#guide{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,10,27,.65);backdrop-filter:blur(8px)}
+#prompt[hidden],#guide[hidden]{display:none!important}
+.prompt-box,.guide-box{width:min(100%,620px);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto;padding:clamp(22px,4vw,34px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#153b70,#091c3c);box-shadow:0 28px 90px rgba(0,0,0,.5)}
+.prompt-box h2{margin:0 0 10px;font-size:clamp(24px,5vw,34px);line-height:1.2}
+.prompt-box p{margin:0 0 24px;color:var(--muted)}
+.prompt-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prompt-actions button,.guide-continue{min-height:54px;border-radius:15px;font-weight:800;cursor:pointer}
+#prompt-yes,.guide-continue{border:1px solid #83ceff;background:linear-gradient(135deg,#78c7ff,#54a9ec);color:#061b38}
+#prompt-no{border:1px solid var(--line);background:rgba(5,23,55,.65);color:var(--text)}
+#runtime.active{display:flex;min-height:100vh;min-height:100dvh;width:100%;max-width:none;margin:0;padding:24px;align-items:center;justify-content:center}
+#runtime .status-card{width:min(100%,700px);padding:clamp(24px,6vw,56px);border:0;background:transparent;box-shadow:none}
+#bar,#foot,#hdr{display:none!important}
+.guide-continue{width:100%;margin-top:20px}
+@media(max-width:560px){#landing,#runtime.active{padding:18px}.prompt-box,.guide-box{padding:22px;border-radius:22px}.prompt-actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<section id="guide" aria-labelledby="guide-title">
-  <button class="guide-close" id="guide-close" type="button" aria-label="Close instructions">×</button>
-  <div class="guide-kicker">F3GZ Finder · PS4 Guide</div>
-  <h1 class="guide-title" id="guide-title">PS4 14.05 instructions</h1>
-  <p class="guide-intro">A few things to know before opening the jailbreak host. Read through these steps so you know what to expect.</p>
+<main id="landing">
+  <div class="landing-inner">
+    <h1>PS4 14.05</h1>
+    <p>F3GZ Finder</p>
+    <button id="b" type="button">Start <span aria-hidden="true">→</span></button>
+  </div>
+</main>
+<section id="prompt" role="dialog" aria-modal="true" aria-labelledby="prompt-title">
+  <div class="prompt-box">
+    <h2 id="prompt-title">Read the instructions first?</h2>
+    <p>Would you like to read the instructions before starting?</p>
+    <div class="prompt-actions">
+      <button id="prompt-yes" type="button">Yes</button>
+      <button id="prompt-no" type="button">No</button>
+    </div>
+  </div>
+</section>
+<section id="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+  <div class="guide-box">
+    <div class="guide-kicker">F3GZ Finder · PS4 Guide</div>
+    <h1 class="guide-title" id="guide-title">PS4 14.05 instructions</h1>
+    <p class="guide-intro">Read through these steps so you know what to expect.</p>
   <div class="guide-card">
     <h2>Before you proceed</h2>
     <ul>
@@ -87,27 +126,19 @@ button,select{font:inherit}
       <li>Wait for the host to load. A reported 4–5 minute wait is not guaranteed.</li>
     </ol>
   </div>
-  <div class="guide-note">If the page reports an error, follow the troubleshooting steps above before trying again.</div>
-  <div class="guide-actions">
-    <button id="b" type="button">Proceed to jailbreak <span aria-hidden="true">→</span></button>
-    <button class="guide-secondary" id="report-link" type="button">Report broken link</button>
+
+    <button class="guide-continue" id="guide-continue" type="button">Continue</button>
   </div>
 </section>
 <section id="runtime" aria-live="polite">
-  <div id="hdr"><b>F3GZ Finder</b><span id="hdr-fw">PS4 14.05</span><div id="hdr-st" class="st">READY</div></div>
   <div class="status-card" id="status-card">
     <div class="status-icon" aria-hidden="true"></div>
     <h2 id="status-title">Processing…</h2>
     <p id="status-detail">Please wait while the host prepares.</p>
     <div id="attempt"></div>
   </div>
-  <div id="bar"><i id="fill"></i></div>
+  <div id="bar" aria-hidden="true"><i id="fill"></i></div>
   <div id="log" aria-hidden="true"></div>
-  <div id="foot">
-    <select id="payload-select" disabled><option value="goldhen" selected>GoldHEN 14.05 (b19.2)</option></select>
-    <button id="btn-hen" class="btn" type="button" disabled>GOLDHEN // AUTO</button>
-    <a id="btn-log" class="btn" href="/results.log" target="_blank">LOG</a>
-  </div>
 </section>
 <div id="msg" style="display:none"></div>
 <script>
@@ -1802,7 +1833,7 @@ document.getElementById("b").onclick=__go;
 (function () {
   var guide=document.getElementById("guide"), runtime=document.getElementById("runtime");
   var card=document.getElementById("status-card"), title=document.getElementById("status-title"), detail=document.getElementById("status-detail");
-  var attempt=document.getElementById("attempt"), close=document.getElementById("guide-close"), report=document.getElementById("report-link");
+  var attempt=document.getElementById("attempt"), prompt=document.getElementById("prompt"), landing=document.getElementById("landing");
   var logEl=document.getElementById("log"), stEl=document.getElementById("hdr-st"), barEl=document.getElementById("bar"), fillEl=document.getElementById("fill"), btn=document.getElementById("b"), goldBtn=document.getElementById("btn-hen");
   var lines=[], LOGMAX=400, origPlog=window.plog, sentDone=false;
   function setSt(text,cls){if(stEl){stEl.textContent=text;stEl.className="st"+(cls?" "+cls:"");}}
@@ -1811,7 +1842,7 @@ document.getElementById("b").onclick=__go;
     if(detail)detail.textContent=description;
     if(card)card.className="status-card"+(state?" "+state:"");
   }
-  function showRuntime(){if(guide)guide.style.display="none";if(runtime)runtime.className="active";}
+  function showRuntime(){if(prompt)prompt.hidden=true;if(guide)guide.hidden=true;if(landing)landing.hidden=true;if(landing)landing.style.display="none";if(runtime)runtime.className="active";}
   function addLine(text,forceCls){
     lines.push(text);if(lines.length>LOGMAX)lines.shift();
     if(!logEl)return;var row=document.createElement("div");row.textContent=text;if(forceCls)row.className=forceCls;logEl.appendChild(row);
@@ -1845,12 +1876,10 @@ document.getElementById("b").onclick=__go;
   setSt("READY","");
   addLine("KEX  host ready  //  attempt "+window.__kexAttempt,"dim");
   if(btn)btn.addEventListener("click",function(){showRuntime();setSt("PROCESSING","run");showStatus("Processing…","Please wait while the host prepares.");addLine("KEX  start pressed","warn");});
-  if(close)close.addEventListener("click",function(){showRuntime();setSt("READY","");showStatus("Ready to begin","Use the proceed button below when you are ready.");});
-  if(report)report.addEventListener("click",function(){
-    var url=location.href;
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){report.textContent="Page link copied";},function(){report.textContent="Unable to copy link";});}
-    else{report.textContent="Copy this page URL to report it";}
-  });
+  document.getElementById("prompt-yes").addEventListener("click",function(){prompt.hidden=true;guide.hidden=false;document.getElementById("guide-continue").focus();});
+  document.getElementById("prompt-no").addEventListener("click",function(){prompt.hidden=true;btn.focus();});
+  document.getElementById("guide-continue").addEventListener("click",function(){guide.hidden=true;btn.focus();});
+  document.getElementById("prompt-yes").focus();
   window.addEventListener("error",function(e){addLine("JS-ERR  "+(e&&e.message?e.message:"error"),"bad");setSt("FAILED","bad");showStatus("Failed to load","An error occurred while loading the host.","failed");sendTail("JS-ERR");});
   window.addEventListener("pagehide",function(){sendTail("PAGEHIDE");});
 })();
