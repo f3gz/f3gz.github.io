@@ -85,6 +85,11 @@ html,body{min-height:100%;margin:0}
 body{padding:0;min-height:100vh;min-height:100dvh}
 #landing{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
 .landing-inner{width:min(100%,520px);text-align:center}
+.landing-logo{display:block;width:64px;aspect-ratio:1;margin:0 auto 26px;--c:no-repeat linear-gradient(#fff 0 0);background:var(--c),var(--c),var(--c),var(--c),var(--c),var(--c);animation:l6-1 2s infinite,landing-logo-position 2s infinite}
+@keyframes landing-logo-position{
+0%,49.9%{background-position:0 50%,right 0 bottom 20px,100% 0,50% 0,right 20px bottom 0,0 100%}
+50%,100%{background-position:100% 50%,100% 0,left 20px top 0,50% 100%,0 100%,0 20px}}
+@media(prefers-reduced-motion:reduce){.landing-logo{animation:none;background-size:100% 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 50%;background-position:0 50%,right 0 bottom 20px,100% 0,50% 0,right 20px bottom 0,0 100%}}
 .landing-inner h1{font-size:clamp(32px,6vw,52px);margin:0 0 12px;letter-spacing:-.04em}
 .landing-inner p{color:var(--muted);margin:0 0 28px}
 #b{width:100%;max-width:360px;margin:auto}
@@ -120,7 +125,8 @@ body{background:#050505!important}
 <body>
 <main id="landing">
   <div class="landing-inner">
-    <h1>PS4 14.05</h1>
+    <span class="landing-logo" aria-hidden="true"></span>
+    <h1>14.05 Jailbreak Exploit</h1>
     <p>F3GZ Finder</p>
     <button id="b" type="button">Start <span aria-hidden="true">→</span></button>
   </div>
