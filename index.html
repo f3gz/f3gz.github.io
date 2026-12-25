@@ -1862,7 +1862,7 @@ if(__f3gzSupportedConsole){
   function memory(){try{var m=performance.memory;return m&&m.usedJSHeapSize?Math.round(m.usedJSHeapSize/1048576)+" MB JS heap":"Memory unavailable";}catch(e){return "Memory unavailable";}}
   function diagnostic(t){if(diag.textContent!==t)diag.textContent=t;}
   function flushUI(){uiTimer=0;if(!pendingTag)return;var t=pendingTag,i=pendingInfo;pendingTag="";pendingInfo="";statusFor(t,i);recordProgress(t.replace(/^X1408S-/,"")+(i?" — "+i:""),t==="X1408S-DONE"?"Complete":"Current");}
-  function startDiagnostics(){if(startedAt)return;startedAt=lastBeat=lastStageAt=clock();diagnostic("Elapsed: 0s · "+memory());diagnosticTimer=setInterval(function(){var now=clock(),gap=now-lastBeat;lastBeat=now;if(gap>5000){addLine("DIAG event-loop delay "+gap+"ms; last stage "+(lastTag||"unknown"));sendTail("EVENT_LOOP_DELAY");}if(lastTag&&now-lastStageAt>15000&&!stalled){stalled=true;diagnostic("No new stage for 15s. Last: "+lastTag+" · "+memory());addLine("DIAG stage inactive: "+lastTag+"; "+memory());sendTail("STALLED");}else if(!stalled){diagnostic("Elapsed: "+Math.round((now-startedAt)/1000)+"s · "+memory());}},1000);}
+  function startDiagnostics(){if(startedAt)return;startedAt=lastBeat=lastStageAt=clock();var previous="";try{previous=sessionStorage.getItem("f3gz_cf_checkpoint")||"";sessionStorage.removeItem("f3gz_cf_checkpoint");}catch(e){}diagnostic(previous?"Previous run: "+previous:"Elapsed: 0s · "+memory());diagnosticTimer=setInterval(function(){var now=clock(),gap=now-lastBeat;lastBeat=now;if(gap>5000){addLine("DIAG event-loop delay "+gap+"ms; last stage "+(lastTag||"unknown"));sendTail("EVENT_LOOP_DELAY");}if(lastTag&&now-lastStageAt>15000&&!stalled){stalled=true;diagnostic("No new stage for 15s. Last: "+lastTag+" · "+memory());addLine("DIAG stage inactive: "+lastTag+"; "+memory());sendTail("STALLED");}else if(!stalled){diagnostic("Elapsed: "+Math.round((now-startedAt)/1000)+"s · "+memory());}},1000);}
   function stopDiagnostics(){if(diagnosticTimer){clearInterval(diagnosticTimer);diagnosticTimer=0;}if(startedAt)diagnostic("Elapsed: "+Math.round((clock()-startedAt)/1000)+"s · "+memory());}
   var progressList=document.getElementById("host-progress-list"), progressFill=document.getElementById("host-progress-fill"), progressRows=[], progressValue=0;
   function recordProgress(label,state){
@@ -1914,6 +1914,8 @@ if(__f3gzSupportedConsole){
   }
   window.plog=function(tag,info){
     var key=String(tag||""), now=clock();
+    // Persist only stage names and timestamps, never exploit data.
+    try{var cpKey="f3gz_cf_checkpoint", prior=sessionStorage.getItem(cpKey);if(key==="X1408S-CF"){sessionStorage.setItem(cpKey,"CF entered at "+now);sendTail("CF_ENTER");}else if(prior&&prior.indexOf("CF entered")===0&&key!==lastTag){sessionStorage.setItem(cpKey,"CF returned; next stage "+key+" at "+now);sendTail("CF_RETURN");}}catch(e){}
     var text=key+(info===undefined||info===null||info===""?"":"  "+String(info));
     if(key!==lastTag){if(lastTag&&lastStageAt)addLine("DIAG "+lastTag+" duration="+(now-lastStageAt)+"ms");lastTag=key;lastStageAt=now;stalled=false;}
     addLine(text);
@@ -1921,7 +1923,7 @@ if(__f3gzSupportedConsole){
       trackHostProgress(key);pendingTag=key;pendingInfo=info;
       if(key==="X1408S-DONE"||key==="X1408S-RETRY"||/^X1408S-(?:FAIL|ABORT|ERR|WORKER-INIT-FAIL|NOWIN)$/.test(key)){if(uiTimer){clearTimeout(uiTimer);uiTimer=0;}flushUI();}else if(!uiTimer){uiTimer=setTimeout(flushUI,100);}
     }catch(e){addLine("DIAG UI error "+String(e));}
-    if(!sentDone&&key==="X1408S-DONE"){sentDone=true;stopDiagnostics();sendTail("DONE");}
+    if(!sentDone&&key==="X1408S-DONE"){try{sessionStorage.removeItem("f3gz_cf_checkpoint");}catch(e){}sentDone=true;stopDiagnostics();sendTail("DONE");}
     if(key==="X1408S-RETRY"){stopDiagnostics();sendTail("RETRY");}
   };
   try{window.__kexAttempt=(parseInt(sessionStorage.getItem("x1408s_try")||"0",10)||0)+1;}catch(e){window.__kexAttempt=1;}
