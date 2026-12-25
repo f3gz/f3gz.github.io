@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Age: 0
+Cache-Control: public,max-age=0,must-revalidate
+Cache-Status: "Netlify Edge"; fwd=miss; fwd-status=200; stored
+Content-Type: text/html; charset=UTF-8
+Date: Thu, 24 Dec 2026 01:51:33 GMT
+Etag: "164a73fd35555dec9180fee2b3bf46e6-ssl"
+Server: Netlify
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+Vary: Accept-Encoding
+X-Nf-Request-Id: 01MAJVY5PHZKNS56ZME1VEPR9R
+Transfer-Encoding: chunked
+
