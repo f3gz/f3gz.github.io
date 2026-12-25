@@ -1,9 +1,0 @@
-/.netlify/scripts/hud?variant=public
-//results.log
-/c
-/dev/dce
-/e
-/goldhen.bin?v=
-/result
-/results.log
-/rpc_worker.js?v=
