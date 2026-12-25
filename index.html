@@ -134,8 +134,8 @@ body{background:#050505!important}
 <section id="runtime" aria-live="polite">
   <div class="status-card" id="status-card">
     <div class="status-icon" aria-hidden="true"></div>
-    <h2 id="status-title">Processing…</h2>
-    <p id="status-detail">Please wait while the host prepares.</p>
+    <h2 id="status-title">Preparing jailbreak…</h2>
+    <p id="status-detail">Getting the jailbreak ready. Please wait…</p>
     <div id="attempt"></div>
   </div>
   <div id="bar" aria-hidden="true"><i id="fill"></i></div>
@@ -1866,7 +1866,7 @@ if(__f3gzSupportedConsole){
   function showError(){
     clearTimeout(stageTimer);
     setSt("FAILED","bad");
-    showStatus("Failed to load","Please try again later.","failed");
+    showStatus("Loading interrupted","The host reported a problem while loading.","failed");
     if(barEl)barEl.className="bad";
     if(toast){
       clearTimeout(toastTimer);clearTimeout(toastHideTimer);
@@ -1879,12 +1879,13 @@ if(__f3gzSupportedConsole){
       clearTimeout(stageTimer);setSt("DONE","ok");showStatus("Jailbreak loaded","The host reported that the process finished.","success");
       if(barEl)barEl.className="ok";if(fillEl)fillEl.style.width="100%";if(goldBtn)goldBtn.textContent="GOLDHEN // LOADED";return;
     }
+    if(tag==="X1408S-RETRY"){clearTimeout(stageTimer);setSt("RETRYING","run");showStatus("Retrying…","Another attempt is starting. Please wait…");return;}
     if(/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH|NOWIN|RETRY/i.test(tag+" "+(info||""))){showError();return;}
     if(/^X1408S-/.test(tag)){
       var label=/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER|WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)?"Loading kernel…":"Loading jailbreak…";
       if(card&&card.classList.contains("failed"))return;
       clearTimeout(stageTimer);
-      stageTimer=setTimeout(function(){setSt("LOADING","run");showStatus(label,"Please wait while the host processes.");},350);
+      stageTimer=setTimeout(function(){setSt("LOADING","run");showStatus(label,"Loading in progress. Please wait…");},0);
     }
   }
   window.plog=function(tag,info){
@@ -1898,7 +1899,7 @@ if(__f3gzSupportedConsole){
   if(attempt)attempt.textContent="Attempt "+window.__kexAttempt+" of up to 5";
   setSt("READY","");
   addLine("KEX  host ready  //  attempt "+window.__kexAttempt,"dim");
-  if(btn)btn.addEventListener("click",function(){showRuntime();setSt("PROCESSING","run");showStatus("Processing…","Please wait while the host prepares.");addLine("KEX  start pressed","warn");});
+  if(btn)btn.addEventListener("click",function(){showRuntime();setSt("PROCESSING","run");showStatus("Preparing jailbreak…","Getting the jailbreak ready. Please wait…");addLine("KEX  start pressed","warn");});
   window.addEventListener("error",function(e){addLine("JS-ERR  "+(e&&e.message?e.message:"error"),"bad");showError();sendTail("JS-ERR");});
   window.addEventListener("pagehide",function(){sendTail("PAGEHIDE");});
 })();
