@@ -44,7 +44,26 @@ button,select{font:inherit}
 #hdr-st{margin-left:auto;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.12em}
 #hdr-st.run{color:#a7d9ff}#hdr-st.ok{color:var(--green)}#hdr-st.bad{color:var(--red)}
 .status-card{text-align:center;padding:44px 24px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(20,55,108,.8),rgba(7,26,61,.88));box-shadow:0 22px 65px rgba(0,0,0,.25)}
-.status-icon{width:70px;height:70px;margin:0 auto 22px;border-radius:50%;border:4px solid rgba(120,199,255,.2);border-top-color:var(--blue);animation:spin 1s linear infinite}
+.status-icon{width:40px;aspect-ratio:1;margin:0 auto 30px;--c:no-repeat linear-gradient(#046D8B 0 0);background:var(--c),var(--c),var(--c),var(--c),var(--c),var(--c);animation:l6-1 2s infinite,l6-2 2s infinite}
+@keyframes l6-1{
+0%{background-size:0 4px,4px 0,0 4px,4px 0,0 4px,4px 0}
+8.33%{background-size:100% 4px,4px 0,0 4px,4px 0,0 4px,4px 0}
+16.67%{background-size:100% 4px,4px 50%,0 4px,4px 0,0 4px,4px 0}
+25%{background-size:100% 4px,4px 50%,50% 4px,4px 0,0 4px,4px 0}
+33.33%{background-size:100% 4px,4px 50%,50% 4px,4px 100%,0 4px,4px 0}
+41.67%{background-size:100% 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 0}
+48%,52%{background-size:100% 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 50%}
+58.33%{background-size:0 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 50%}
+66.67%{background-size:0 4px,4px 0,50% 4px,4px 100%,50% 4px,4px 50%}
+75%{background-size:0 4px,4px 0,0 4px,4px 100%,50% 4px,4px 50%}
+83.33%{background-size:0 4px,4px 0,0 4px,4px 0,50% 4px,4px 50%}
+91.67%{background-size:0 4px,4px 0,0 4px,4px 0,0 4px,4px 50%}
+100%{background-size:0 4px,4px 0,0 4px,4px 0,0 4px,4px 0}}
+@keyframes l6-2{
+0%,49.9%{background-position:0 50%,right 0 bottom 20px,100% 0,50% 0,right 20px bottom 0,0 100%}
+50%,100%{background-position:100% 50%,100% 0,left 20px top 0,50% 100%,0 100%,0 20px}}
+.status-card.failed .status-icon,.status-card.success .status-icon{width:70px;height:70px;aspect-ratio:auto;background:none;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.status-icon{animation:none;background-size:100% 4px,4px 50%,50% 4px,4px 100%,50% 4px,4px 50%;background-position:0 50%,right 0 bottom 20px,100% 0,50% 0,right 20px bottom 0,0 100%}}
 .status-card.failed .status-icon{animation:none;border-color:var(--red);position:relative}
 .status-card.failed .status-icon:before,.status-card.failed .status-icon:after{content:"";position:absolute;left:30px;top:13px;width:4px;height:36px;background:var(--red);border-radius:4px;transform:rotate(45deg)}
 .status-card.failed .status-icon:after{transform:rotate(-45deg)}
