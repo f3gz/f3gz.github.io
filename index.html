@@ -1823,7 +1823,19 @@ function run(){
 
 var __started=false;
 function __go(){ if(__started) return; __started=true; try{ var b=document.getElementById("b"); b.className="off"; b.disabled=true; }catch(e){} setTimeout(run,0); }
-document.getElementById("b").onclick=__go;
+var __f3gzStartButton=document.getElementById("b");
+var __f3gzSupportedConsole=/PlayStation 4/i.test(navigator.userAgent);
+if(__f3gzSupportedConsole){
+  __f3gzStartButton.onclick=__go;
+}else{
+  __f3gzStartButton.disabled=true;
+  __f3gzStartButton.textContent="Unsupported device";
+  __f3gzStartButton.style.opacity="0.6";
+  var __f3gzNotice=document.createElement("p");
+  __f3gzNotice.textContent="This device is not supported. This host is only available on supported consoles.";
+  __f3gzNotice.style.cssText="color:#fff;max-width:420px;margin:18px auto;text-align:center;";
+  __f3gzStartButton.parentNode.appendChild(__f3gzNotice);
+}
 
 </script><script>
 (function () {
