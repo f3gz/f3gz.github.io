@@ -1857,7 +1857,7 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
 
   function setSt(text, cls) {
     if (titleEl) titleEl.textContent = text === "READY" ? "Preparing jailbreak…" : text === "DONE" ? "Jailbreak complete" : text === "FAIL" ? "Jailbreak failed" : text === "RETRY" ? "Retrying…" : "Loading…";
-    if (detailEl) detailEl.textContent = text === "DONE" ? "Completed." : text === "FAIL" ? "Please reload and try again." : text === "RETRY" ? "Please wait…" : text === "READY" ? "Getting the jailbreak ready. Please wait…" : "Please wait while the process continues.";
+    if (detailEl) detailEl.textContent = text === "DONE" ? "Completed." : text === "FAIL" ? "Please reload and try again." : text === "RETRY" ? "Retrying…" : text === "READY" ? "Preparing…" : text === "KERNEL" ? "Loading kernel…" : text === "GOLDHEN" ? "Loading GoldHEN…" : "Processing…";
     if (!stEl) return;
     stEl.textContent = text;
     stEl.className = "st" + (cls ? " " + cls : "");
@@ -1900,6 +1900,10 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
     if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
       setSt(/RETRY|NOWIN/.test(tag) ? "RETRY" : "FAIL", "bad");
       if (barEl) barEl.className = "bad";
+      return;
+    }
+    if (tag === "X1408S-GOLDFETCH") {
+      setSt("GOLDHEN", "run");
       return;
     }
     if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
