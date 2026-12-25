@@ -107,6 +107,9 @@ body{padding:0;min-height:100vh;min-height:100dvh}
 #bar,#foot,#hdr{display:none!important}
 .guide-continue{width:100%;margin-top:20px}
 @media(max-width:560px){#landing,#runtime.active{padding:18px}.prompt-box,.guide-box{padding:22px;border-radius:22px}.prompt-actions{grid-template-columns:1fr 1fr}}
+
+/* Keep compatibility controls out of the visual layout. */
+#b[hidden],#btn-hen[hidden],#payload-select[hidden],#btn-log[hidden]{display:none!important}
 </style>
 <style>
 html,body{background:#050505!important;color:#f4f4f4}
@@ -1844,6 +1847,8 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
   var stEl = document.getElementById("hdr-st");
   var barEl = document.getElementById("bar");
   var fillEl = document.getElementById("fill");
+  var titleEl = document.getElementById("status-title");
+  var detailEl = document.getElementById("status-detail");
   var btn = document.getElementById("b");
   var goldBtn = document.getElementById("btn-hen");
   var lines = [];
@@ -1851,6 +1856,8 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
   var origPlog = window.plog;
 
   function setSt(text, cls) {
+    if (titleEl) titleEl.textContent = text === "READY" ? "Preparing jailbreak…" : text === "DONE" ? "Jailbreak complete" : text === "FAIL" ? "Jailbreak failed" : text === "RETRY" ? "Retrying…" : "Loading…";
+    if (detailEl) detailEl.textContent = text === "DONE" ? "Completed." : text === "FAIL" ? "Please reload and try again." : text === "RETRY" ? "Please wait…" : text === "READY" ? "Getting the jailbreak ready. Please wait…" : "Please wait while the process continues.";
     if (!stEl) return;
     stEl.textContent = text;
     stEl.className = "st" + (cls ? " " + cls : "");
