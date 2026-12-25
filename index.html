@@ -102,6 +102,19 @@ body{padding:0;min-height:100vh;min-height:100dvh}
 #bar,#foot,#hdr{display:none!important}
 .guide-continue{width:100%;margin-top:20px}
 @media(max-width:560px){#landing,#runtime.active{padding:18px}.prompt-box,.guide-box{padding:22px;border-radius:22px}.prompt-actions{grid-template-columns:1fr 1fr}}
+</style><style>
+html,body{background:#050505!important;color:#f4f4f4}
+body{background:#050505!important}
+#landing{background:#050505}
+#landing p,#status-detail,#attempt{color:#a0a0a0}
+#b{background:#f4f4f4;color:#080808;border:0;box-shadow:none}
+#runtime.active{background:#050505}
+#runtime .status-card{background:transparent;border:0;box-shadow:none}
+.status-icon{--c:no-repeat linear-gradient(#fff 0 0)}
+#attempt{font-size:12px;letter-spacing:.06em}
+#error-toast{position:fixed;top:18px;left:18px;z-index:50;max-width:calc(100% - 36px);padding:12px 16px;border:1px solid #343434;border-radius:10px;background:#161616;color:#fff;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px #0008;opacity:1;transition:opacity .2s ease;pointer-events:none}
+#error-toast[hidden]{display:none!important}
+#error-toast.leaving{opacity:0}
 </style>
 </head>
 <body>
@@ -112,43 +125,6 @@ body{padding:0;min-height:100vh;min-height:100dvh}
     <button id="b" type="button">Start <span aria-hidden="true">→</span></button>
   </div>
 </main>
-<section id="prompt" role="dialog" aria-modal="true" aria-labelledby="prompt-title">
-  <div class="prompt-box">
-    <h2 id="prompt-title">Read the instructions first?</h2>
-    <p>Would you like to read the instructions before starting?</p>
-    <div class="prompt-actions">
-      <button id="prompt-yes" type="button">Yes</button>
-      <button id="prompt-no" type="button">No</button>
-    </div>
-  </div>
-</section>
-<section id="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
-  <div class="guide-box">
-    <div class="guide-kicker">F3GZ Finder · PS4 Guide</div>
-    <h1 class="guide-title" id="guide-title">PS4 14.05 instructions</h1>
-    <p class="guide-intro">Read through these steps so you know what to expect.</p>
-  <div class="guide-card">
-    <h2>Before you proceed</h2>
-    <ul>
-      <li>Wait patiently while the host loads.</li>
-      <li>The screen may briefly appear frozen. The 14.05 host is experimental; F3GZ has not independently verified compatibility or reliability.</li>
-    </ul>
-  </div>
-  <div class="guide-card">
-    <h2>If it stays frozen for 20+ minutes</h2>
-    <ol>
-      <li>Press the Options button on your controller.</li>
-      <li>Open Settings and clear cookies and site data.</li>
-      <li>Bookmark the host website, then close all browser windows.</li>
-      <li>Clear your browser history and close all windows again.</li>
-      <li>Restart your PS4, open the browser, and use your saved bookmark.</li>
-      <li>Wait for the host to load. A reported 4–5 minute wait is not guaranteed.</li>
-    </ol>
-  </div>
-
-    <button class="guide-continue" id="guide-continue" type="button">Continue</button>
-  </div>
-</section>
 <section id="runtime" aria-live="polite">
   <div class="status-card" id="status-card">
     <div class="status-icon" aria-hidden="true"></div>
@@ -159,6 +135,7 @@ body{padding:0;min-height:100vh;min-height:100dvh}
   <div id="bar" aria-hidden="true"><i id="fill"></i></div>
   <div id="log" aria-hidden="true"></div>
 </section>
+<div id="error-toast" role="alert" hidden>Exploit failed clear cache and site data</div>
 <div id="msg" style="display:none"></div>
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
@@ -1850,9 +1827,9 @@ document.getElementById("b").onclick=__go;
 
 </script><script>
 (function () {
-  var guide=document.getElementById("guide"), runtime=document.getElementById("runtime");
+  var runtime=document.getElementById("runtime"), toast=document.getElementById("error-toast"), toastTimer, toastHideTimer, stageTimer;
   var card=document.getElementById("status-card"), title=document.getElementById("status-title"), detail=document.getElementById("status-detail");
-  var attempt=document.getElementById("attempt"), prompt=document.getElementById("prompt"), landing=document.getElementById("landing");
+  var attempt=document.getElementById("attempt"), landing=document.getElementById("landing");
   var logEl=document.getElementById("log"), stEl=document.getElementById("hdr-st"), barEl=document.getElementById("bar"), fillEl=document.getElementById("fill"), btn=document.getElementById("b"), goldBtn=document.getElementById("btn-hen");
   var lines=[], LOGMAX=400, origPlog=window.plog, sentDone=false;
   function setSt(text,cls){if(stEl){stEl.textContent=text;stEl.className="st"+(cls?" "+cls:"");}}
@@ -1861,26 +1838,35 @@ document.getElementById("b").onclick=__go;
     if(detail)detail.textContent=description;
     if(card)card.className="status-card"+(state?" "+state:"");
   }
-  function showRuntime(){if(prompt)prompt.hidden=true;if(guide)guide.hidden=true;if(landing)landing.hidden=true;if(landing)landing.style.display="none";if(runtime)runtime.className="active";}
+  function showRuntime(){if(landing)landing.style.display="none";if(runtime)runtime.className="active";}
   function addLine(text,forceCls){
     lines.push(text);if(lines.length>LOGMAX)lines.shift();
     if(!logEl)return;var row=document.createElement("div");row.textContent=text;if(forceCls)row.className=forceCls;logEl.appendChild(row);
     while(logEl.childNodes.length>LOGMAX)logEl.removeChild(logEl.firstChild);
   }
   function sendTail(reason){try{var txt="KEX14 "+reason+" attempt="+(window.__kexAttempt||1)+"\n"+lines.join("\n")+"\n";if(navigator.sendBeacon)navigator.sendBeacon("/result",txt);}catch(e){}}
+  function showError(){
+    clearTimeout(stageTimer);
+    setSt("FAILED","bad");
+    showStatus("Failed to load","Please try again later.","failed");
+    if(barEl)barEl.className="bad";
+    if(toast){
+      clearTimeout(toastTimer);clearTimeout(toastHideTimer);
+      toast.hidden=false;toast.classList.remove("leaving");
+      toastTimer=setTimeout(function(){toast.classList.add("leaving");toastHideTimer=setTimeout(function(){toast.hidden=true;},220);},5000);
+    }
+  }
   function statusFor(tag,info){
     if(tag==="X1408S-DONE"){
-      setSt("DONE","ok");showStatus("Jailbreak loaded","The host reported that the process finished.","success");
+      clearTimeout(stageTimer);setSt("DONE","ok");showStatus("Jailbreak loaded","The host reported that the process finished.","success");
       if(barEl)barEl.className="ok";if(fillEl)fillEl.style.width="100%";if(goldBtn)goldBtn.textContent="GOLDHEN // LOADED";return;
     }
-    if(/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH|NOWIN|RETRY/i.test(tag+" "+(info||""))){
-      setSt("FAILED","bad");showStatus("Failed to load","The host encountered an error. Existing supported attempts may continue.","failed");
-      if(barEl)barEl.className="bad";return;
-    }
-    if(/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER|WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)){
-      setSt("KERNEL","run");showStatus("Loading kernel…","Please keep this page open while the host processes.");
-    }else if(/^X1408S-/.test(tag)){
-      setSt("LOADING","run");showStatus("Loading jailbreak…","Please wait. Do not close or reload the page.");
+    if(/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH|NOWIN|RETRY/i.test(tag+" "+(info||""))){showError();return;}
+    if(/^X1408S-/.test(tag)){
+      var label=/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER|WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)?"Loading kernel…":"Loading jailbreak…";
+      if(card&&card.classList.contains("failed"))return;
+      clearTimeout(stageTimer);
+      stageTimer=setTimeout(function(){setSt("LOADING","run");showStatus(label,"Please wait while the host processes.");},350);
     }
   }
   window.plog=function(tag,info){
@@ -1895,11 +1881,7 @@ document.getElementById("b").onclick=__go;
   setSt("READY","");
   addLine("KEX  host ready  //  attempt "+window.__kexAttempt,"dim");
   if(btn)btn.addEventListener("click",function(){showRuntime();setSt("PROCESSING","run");showStatus("Processing…","Please wait while the host prepares.");addLine("KEX  start pressed","warn");});
-  document.getElementById("prompt-yes").addEventListener("click",function(){prompt.hidden=true;guide.hidden=false;document.getElementById("guide-continue").focus();});
-  document.getElementById("prompt-no").addEventListener("click",function(){prompt.hidden=true;btn.focus();});
-  document.getElementById("guide-continue").addEventListener("click",function(){guide.hidden=true;btn.focus();});
-  document.getElementById("prompt-yes").focus();
-  window.addEventListener("error",function(e){addLine("JS-ERR  "+(e&&e.message?e.message:"error"),"bad");setSt("FAILED","bad");showStatus("Failed to load","An error occurred while loading the host.","failed");sendTail("JS-ERR");});
+  window.addEventListener("error",function(e){addLine("JS-ERR  "+(e&&e.message?e.message:"error"),"bad");showError();sendTail("JS-ERR");});
   window.addEventListener("pagehide",function(){sendTail("PAGEHIDE");});
 })();
 </script>
