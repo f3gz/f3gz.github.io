@@ -1923,7 +1923,7 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
     addLine(text);
     try {
       statusFor(String(tag || ""), detail);
-      if (detailEl && tag) detailEl.textContent = String(tag);
+      if (detailEl && tag) detailEl.textContent = String(tag) + (detail != null && String(detail) ? " — " + String(detail) : "");
     } catch (e) {}
     if (!sentDone && String(tag || "") === "X1408S-DONE") {
       sentDone = true;
