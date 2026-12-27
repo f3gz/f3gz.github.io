@@ -1487,7 +1487,7 @@ $("themeToggle").onclick=()=>{
 
 
 
-const adminNav=document.createElement("button");adminNav.className="admin-nav hidden";adminNav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6zM9 12l2 2 4-4"/></svg><span>Admin</span>';adminNav.setAttribute("aria-label","Admin");adminNav.title="Admin";adminNav.onclick=()=>{if(isAdmin)location.assign("/admin.html")};document.querySelector("#navMenu").appendChild(adminNav);
+const adminNav=document.createElement("button");adminNav.className="admin-nav hidden";adminNav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6zM9 12l2 2 4-4"/></svg><span>Admin</span>';adminNav.setAttribute("aria-label","Admin");adminNav.title="Admin";adminNav.onclick=()=>{if(isAdmin){const tab=window.open("/admin.html","_blank","noopener");if(!tab)alert("Allow pop-ups to open the admin panel.");}};document.querySelector("#navMenu").appendChild(adminNav);
 </script>
 <script>
 /* F3GZ music player — adapted from the open-source Bato Web Agency CodePen player.
