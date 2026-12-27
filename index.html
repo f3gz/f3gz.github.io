@@ -1023,7 +1023,7 @@ body:not(.auth-locked){background:#000;background-attachment:fixed}
 
 
 <header>
-<a class="logo" href="https://f3gz.github.io/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io</text></svg></a><nav id="topNav">
+<a id="f3gzHomeLogo" class="logo" href="https://f3gz.github.io/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io</text></svg></a><nav id="topNav">
 
 <button id="f3gzInstallApp" type="button" aria-label="Install F3GZ Finder" title="Install F3GZ Finder" onclick="window.location.href='/install/'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></button><button id="f3gzSettingsButton" type="button" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.6-1.5L13.6 2h-3.2L10 5.1a8 8 0 0 0-2.6 1.5L5 5.6 3 9l2 1.5a7 7 0 0 0 0 3L3 15l2 3.4 2.4-1a8 8 0 0 0 2.6 1.5l.4 3.1h3.2l.4-3.1a8 8 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="Open menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><svg class="menu-lines-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
@@ -1175,6 +1175,19 @@ prompt, not secure authentication.
 */
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
+const f3gzLogoLink=document.getElementById("f3gzHomeLogo");
+const f3gzLogoSvg=f3gzLogoLink?.querySelector("svg");
+const f3gzLogoText=f3gzLogoSvg?.querySelector(".f3gz-logo-text");
+const f3gzLogoShadow=f3gzLogoSvg?.querySelector(".f3gz-logo-shadow");
+function f3gzRenderLogo(value){
+ if(!f3gzLogoText||!f3gzLogoShadow)return;
+ const label=typeof value==="string"&&value.trim()?value.trim().slice(0,40):"f3gz.github.io";
+ f3gzLogoText.textContent=label;f3gzLogoShadow.textContent=label;
+ const fit=()=>{try{f3gzLogoSvg.setAttribute("viewBox","0 0 "+Math.max(540,Math.ceil(f3gzLogoText.getComputedTextLength()+24))+" 82")}catch(_){}};
+ fit();document.fonts?.ready.then(fit).catch(()=>{});
+}
+db.collection("siteSettings").doc("branding").onSnapshot(s=>f3gzRenderLogo(s.exists?s.data().logoText:null),e=>console.warn("F3GZ logo settings unavailable",e));
+
 /* F3GZ SITE CACHE RESET — broadcast a refresh version without touching guest or Firebase data. */
 let f3gzCacheResetVersion=null;
 db.collection("siteSettings").doc("cacheReset").onSnapshot(snap=>{
