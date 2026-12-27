@@ -1,1 +1,3 @@
-I'm a corrupted petㅤ
+<!-- F3GZ PROJECT -->
+![f3gz](./assets/f3gz-logo.webp)
+-- project f3gz --
