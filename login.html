@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<title>F3GZ Finder · Guest access</title>
+<link rel="stylesheet" href="/login.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<main class="login-shell">
+  <section class="login-intro" aria-label="F3GZ Finder">
+    <a class="wordmark" href="/" aria-label="F3GZ Finder home">f3gz<span>.</span></a>
+    <div class="intro-content">
+      <span class="eyebrow"><span class="live-dot"></span> COMMUNITY DISCOVERY</span>
+      <h1>Find your<br>next <em>community.</em></h1>
+      <p>Discover Discord servers, explore websites, and connect with communities in one place.</p>
+      <div class="intro-tags"><span>Discord servers</span><span>Websites</span><span>Community</span></div>
+    </div>
+    <div class="intro-footer"><span>F3GZ FINDER</span><span>DISCOVER · CONNECT · EXPLORE</span></div>
+  </section>
+  <section class="login-main">
+    <div class="login-card">
+      <div class="card-brand" aria-hidden="true">F<span>.</span></div>
+      <div id="memberAuth">
+        <span class="eyebrow">GUEST ACCESS</span>
+        <h2>Choose your username<span>.</span></h2>
+        <p class="description">No email. No password. Just pick a username and you're in.</p>
+        <form id="guestForm">
+          <label for="authUsername">Username</label>
+          <div class="input-wrap"><span aria-hidden="true">@</span><input id="authUsername" maxlength="24" minlength="6" autocomplete="username" placeholder="Your username" required></div>
+          <p class="hint">6–24 characters · letters, numbers and underscores · start with a letter.</p>
+          <button id="authContinueGuest" class="primary" type="submit">Continue as guest <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="authStatus" class="status" role="status" aria-live="polite"></p>
+        <div class="notice"><span aria-hidden="true">ⓘ</span><p>Your guest account stays on this device. Use the same browser to keep your username.</p></div>
+      </div>
+      <div id="adminGate" hidden>
+        <span class="eyebrow">STAFF ACCESS</span>
+        <h2>Administrator<span>.</span></h2>
+        <p class="description">Sign in with your authorized administrator account.</p>
+        <form id="adminForm">
+          <label for="gateAdminEmail">Email</label>
+          <input id="gateAdminEmail" type="email" autocomplete="username" required>
+          <label for="gateAdminPassword">Password</label>
+          <input id="gateAdminPassword" type="password" autocomplete="current-password" required>
+          <button class="primary" id="gateAdminLogin" type="submit">Sign in as admin <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="gateAdminStatus" class="status" role="status" aria-live="polite"></p>
+        <button id="backToGuest" class="text-button" type="button">← Back to guest access</button>
+      </div>
+      <button id="showAdminLogin" class="text-button staff-link" type="button">Administrator login</button>
+    </div>
+    <footer>© <span id="year"></span> F3GZ Finder · Guest access</footer>
+  </section>
+</main>
+<script>
+const firebaseConfig={apiKey:"AIzaSyAVpDXQ1yzSWznfcderJr0etKV8y6Jyofw",authDomain:"orbit-e6740.firebaseapp.com",projectId:"orbit-e6740",storageBucket:"orbit-e6740.firebasestorage.app",messagingSenderId:"91306561959",appId:"1:91306561959:web:f1a667fdb6cfe163a3a682",measurementId:"G-2GJX1V0459"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+function safeNext(){try{const u=new URL(params.get("next")||"/",location.origin);if(u.origin===location.origin&&u.pathname!=="/login.html"&&u.pathname!=="/login")return u.pathname+u.search+u.hash}catch{}return "/";}
+const next=safeNext();
+const usernamePattern=/^[A-Za-z][A-Za-z0-9_]{5,23}$/;
+const isAdminEmail=email=>String(email||"").toLowerCase()==="free.zyfaro@gmail.com";
+let registrationInProgress=false,redirecting=false;
+const persistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>auth.setPersistence(firebase.auth.Auth.Persistence.SESSION));
+function go(){if(!redirecting){redirecting=true;location.replace(next);}}
+function msg(id,text){$(id).textContent=text;}
+function setBusy(button,busy){button.disabled=busy;}
+function showAdmin(show){$("memberAuth").hidden=show;$("adminGate").hidden=!show;$("showAdminLogin").hidden=show;if(show)requestAnimationFrame(()=>$("gateAdminEmail").focus());}
+$("showAdminLogin").onclick=()=>showAdmin(true);
+$("backToGuest").onclick=()=>showAdmin(false);
+if(params.get("admin")==="1")showAdmin(true);
+$("year").textContent=new Date().getFullYear();
+try{const t=localStorage.getItem("f3gz_theme");const colors={red:"#e34b55",blue:"#4b83ed",purple:"#a78bfa",green:"#42b883",orange:"#f59e42",gold:"#e8bd5b",rose:"#ec7b9f",black:"#a0a7b5"};if(colors[t])document.documentElement.style.setProperty("--accent",colors[t]);}catch{}
+auth.onAuthStateChanged(async user=>{
+ if(!user||registrationInProgress||redirecting)return;
+ if(!user.isAnonymous){if(isAdminEmail(user.email))go();return;}
+ try{const p=await db.collection("profiles").doc(user.uid).get();if(p.exists)go();}catch(e){msg("authStatus","Could not check your saved account. You can try continuing again.");}
+});
+$("guestForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const username=$("authUsername").value.trim();
+ if(!usernamePattern.test(username))return msg("authStatus","Choose 6–24 letters, numbers, or underscores, starting with a letter.");
+ registrationInProgress=true;setBusy($("authContinueGuest"),true);msg("authStatus","Connecting your guest account…");
+ try{
+  await persistenceReady;
+  let user=auth.currentUser;
+  if(user&&!user.isAnonymous){msg("authStatus","Sign out of your current account before creating a guest account.");return;}
+  if(!user)user=(await auth.signInAnonymously()).user;
+  const profileRef=db.collection("profiles").doc(user.uid),keyRef=db.collection("usernameKeys").doc(username.toLowerCase());
+  const existing=await profileRef.get();if(existing.exists){go();return;}
+  await db.runTransaction(async tx=>{
+   const [profile,key]=await Promise.all([tx.get(profileRef),tx.get(keyRef)]);
+   if(profile.exists)return;
+   if(key.exists)throw Error("That username is already taken. Try another.");
+   tx.set(keyRef,{uid:user.uid,username,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   tx.set(profileRef,{uid:user.uid,username,usernameLower:username.toLowerCase(),accountType:"guest",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  });
+  go();
+ }catch(err){msg("authStatus",err.message||"Something went wrong. Please try again.");}
+ finally{registrationInProgress=false;setBusy($("authContinueGuest"),false);}
+});
+function friendlyAuthError(e){const map={"auth/email-already-in-use":"That email already has an account. Log in instead.","auth/invalid-email":"Enter a valid email address.","auth/weak-password":"Choose a stronger password.","auth/user-not-found":"No account was found with that email.","auth/wrong-password":"That email and password do not match.","auth/invalid-credential":"That email and password do not match.","auth/too-many-requests":"Too many attempts. Please wait and try again.","auth/operation-not-allowed":"Email/password signup is disabled. Ask the site admin to enable it in Firebase.","auth/quota-exceeded":"Registration is temporarily busy. Please try again later."};return map[e.code]||e.message||"Something went wrong. Please try again."}
+
+$("adminForm").addEventListener("submit",async e=>{
+ e.preventDefault();const email=$("gateAdminEmail").value.trim(),password=$("gateAdminPassword").value;
+ setBusy($("gateAdminLogin"),true);registrationInProgress=true;
+ try{await persistenceReady;const r=await auth.signInWithEmailAndPassword(email,password);if(!isAdminEmail(r.user.email)){await auth.signOut();return msg("gateAdminStatus","This is not the configured admin account.");}$("gateAdminPassword").value="";go();}
+ catch(e){msg("gateAdminStatus","Admin login failed: "+friendlyAuthError(e));}
+ finally{registrationInProgress=false;setBusy($("gateAdminLogin"),false);}
+});
+</script>
+</body>
+</html>
