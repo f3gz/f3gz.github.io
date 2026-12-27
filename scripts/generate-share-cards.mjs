@@ -44,7 +44,7 @@ for(const [base,items] of groups){
   const description=String(site.description||"Discover this community on F3GZ Finder.").replace(/\s+/g," ").trim().slice(0,240);
   const verified=site.verified===true?" · Verified on F3GZ":"";
   const directory=String(site.type||"discord").toLowerCase()==="website"?"website":"discord";
-  const destination=""+destination+"&tab=home&directory="+directory;
+  const destination="/?f3gz_card="+encodeURIComponent(site.id)+"&tab=home&directory="+directory;
   const lines=[
    "<!doctype html>","<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
    "<title>"+esc(title)+" | F3GZ Finder</title>","<meta name=\"description\" content=\""+esc(description)+"\">",
