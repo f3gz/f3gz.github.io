@@ -43,6 +43,8 @@ for(const [base,items] of groups){
   const title=String(site.name||"F3GZ Community").slice(0,120);
   const description=String(site.description||"Discover this community on F3GZ Finder.").replace(/\s+/g," ").trim().slice(0,240);
   const verified=site.verified===true?" · Verified on F3GZ":"";
+  const directory=String(site.type||"discord").toLowerCase()==="website"?"website":"discord";
+  const destination=""+destination+"&tab=home&directory="+directory;
   const lines=[
    "<!doctype html>","<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
    "<title>"+esc(title)+" | F3GZ Finder</title>","<meta name=\"description\" content=\""+esc(description)+"\">",
@@ -54,9 +56,9 @@ for(const [base,items] of groups){
    "<meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:title\" content=\""+esc(title)+" | F3GZ Finder\">",
    "<meta name=\"twitter:description\" content=\""+esc(description+verified)+"\"><meta name=\"twitter:image\" content=\""+esc(image)+"\">",
    "<link rel=\"canonical\" href=\""+url+"\">",
-   "<meta http-equiv=\"refresh\" content=\"0;url=/?f3gz_card="+encodeURIComponent(site.id)+"\">",
-   "<script>location.replace(\"/?f3gz_card=\"+encodeURIComponent("+JSON.stringify(site.id)+"));</script>",
-   "</head><body><main><h1>"+esc(title)+"</h1><p>"+esc(description)+"</p><p><a href=\"/?f3gz_card="+encodeURIComponent(site.id)+"\">View this listing on F3GZ Finder</a></p></main></body></html>"
+   "<meta http-equiv=\"refresh\" content=\"0;url="+destination+"\">",
+   "<script>location.replace("+JSON.stringify(destination)+");</script>",
+   "</head><body><main><h1>"+esc(title)+"</h1><p>"+esc(description)+"</p><p><a href=\""+destination+"\">View this listing on F3GZ Finder</a></p></main></body></html>"
   ];
   fs.writeFileSync(path.join(folder,"index.html"),lines.join("\n"),"utf8");
   generatedSlugs.push(slug);
