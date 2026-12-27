@@ -1452,21 +1452,25 @@ async function removeUserFirestoreData(uid){
   const profileSnap=await profileRef.get();
   const profile=profileSnap.exists?profileSnap.data():{};
   const username=String(profile.username||profile.usernameLower||"").trim().toLowerCase();
-  const tasks=[
-    deleteDocsInQuery(db.collection("chat").where("uid","==",uid)),
-    deleteDocsInQuery(db.collection("suggestions").where("uid","==",uid)),
-    deleteDocsInQuery(db.collection("reports").where("uid","==",uid)),
-    deleteDocsInQuery(db.collection("presence").where("uid","==",uid))
+  // Run cleanup in order so a denied collection is visible and no parallel
+  // operation keeps deleting records after an error has been reported.
+  const cleanup=[
+    ["chat",()=>deleteDocsInQuery(db.collection("chat").where("uid","==",uid))],
+    ["suggestions",()=>deleteDocsInQuery(db.collection("suggestions").where("uid","==",uid))],
+    ["reports",()=>deleteDocsInQuery(db.collection("reports").where("uid","==",uid))],
+    ["presence",()=>deleteDocsInQuery(db.collection("presence").where("uid","==",uid))],
+    ["usernameKeys",()=>deleteDocsInQuery(db.collection("usernameKeys").where("uid","==",uid))],
+    ["comments",()=>deleteDocsInQuery(db.collectionGroup("comments").where("uid","==",uid))],
+    ["reactions",()=>deleteDocsInQuery(db.collectionGroup("reactions").where("uid","==",uid))],
+    ["presence/"+uid,()=>db.collection("presence").doc(uid).delete()],
+    ["profiles/"+uid,()=>profileRef.delete()]
   ];
-  // Remove username reservations by UID. Do not construct doc("") when a
-  // legacy or incomplete profile has no username stored.
-  tasks.push(deleteDocsInQuery(db.collection("usernameKeys").where("uid","==",uid)));
-  await Promise.all(tasks);
-  // Remove user-authored nested comments and reactions without deleting announcement posts.
-  try{await deleteDocsInQuery(db.collectionGroup("comments").where("uid","==",uid))}catch(e){console.warn("Could not clean comment records:",e.message);throw e}
-  try{await deleteDocsInQuery(db.collectionGroup("reactions").where("uid","==",uid))}catch(e){console.warn("Could not clean reaction records:",e.message);throw e}
-  await db.collection("presence").doc(uid).delete().catch(()=>{});
-  await profileRef.delete().catch(()=>{});
+  for(const [label,run] of cleanup){
+    try{await run()}catch(e){
+      console.error("User cleanup failed at "+label,e);
+      throw new Error(label+": "+e.message);
+    }
+  }
 }
 window.deleteAdminUser=async uid=>{
   if(!isAdmin)return;
