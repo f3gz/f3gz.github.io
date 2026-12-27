@@ -5,6 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
+// A browser Back restore can revive an obsolete page snapshot after visiting /report/.
+window.addEventListener("pageshow",function(event){if(event.persisted)window.location.reload();});
+</script>
+<script>
 (()=>{const standalone=window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;if(standalone){document.documentElement.classList.add("f3gz-installed-app");}})();
 </script>
 <style>
