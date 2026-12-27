@@ -455,38 +455,18 @@ button,input,textarea,select{font-family:"Plus Jakarta Sans","DM Sans",sans-seri
 /* F3GZ RADIO — compact menu control */
 #f3gzRadioAudio{display:none}
 
-/* F3GZ CHRISTMAS MODE — lightweight seasonal layer */
 header{position:sticky}
 header:before{content:none}
-#f3gzChristmasLights{position:fixed;left:0;right:0;top:0;height:28px;z-index:26;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;padding:0 10px;overflow:hidden}
-#f3gzChristmasLights:before{content:"";position:absolute;left:-2%;right:-2%;top:-17px;height:32px;border:2px solid #18251d;border-color:#26352b transparent transparent;border-radius:50%;filter:drop-shadow(0 1px 1px #0008)}
-#f3gzChristmasLights i{position:relative;display:block;flex:0 0 9px;width:9px;height:13px;margin-top:7px;border-radius:45% 45% 50% 50%;background:#e33b45;box-shadow:0 0 8px currentColor,0 0 15px currentColor;animation:f3gzBulbGlow 1.8s ease-in-out infinite alternate}
-#f3gzChristmasLights i:before{content:"";position:absolute;width:5px;height:4px;left:2px;top:-3px;border-radius:2px 2px 0 0;background:#26352b}
-#f3gzChristmasLights i:nth-child(4n+1){background:#f3d46a;color:#f3d46a;animation-delay:-.4s}
-#f3gzChristmasLights i:nth-child(4n+2){background:#e8414e;color:#e8414e;animation-delay:-1s}
-#f3gzChristmasLights i:nth-child(4n+3){background:#50d58a;color:#50d58a;animation-delay:-.7s}
-#f3gzChristmasLights i:nth-child(4n){background:#6bbcff;color:#6bbcff;animation-delay:-1.4s}
-@keyframes f3gzBulbGlow{from{opacity:.58;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
-.card:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:.52;background-image:radial-gradient(circle,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle,#dff4ff 0 1px,transparent 1.7px);background-size:53px 67px,89px 103px;background-position:0 0,31px 22px;animation:f3gzCardSnow 9s linear infinite}
-@keyframes f3gzCardSnow{to{background-position:22px 120px,-24px 150px}}
-@media(prefers-reduced-motion:reduce){#f3gzChristmasLights i,.card:after{animation:none}}
 .logo{position:relative}
-.logo:after{content:"🎅";position:absolute;right:-9px;top:-13px;font-size:22px;line-height:1;filter:drop-shadow(0 2px 5px #0008);transform:rotate(12deg);pointer-events:none}
-.nav-menu-toggle:after{content:"🎄";font-size:15px;margin-left:1px}
 .hero-modern{border-color:color-mix(in srgb,var(--accent) 32%,#2b9a68 30%);background:radial-gradient(ellipse at 85% 8%,rgba(43,154,104,.14),transparent 40%),radial-gradient(ellipse at 5% 95%,rgba(217,54,69,.13),transparent 42%),linear-gradient(135deg,#171d2a 0%,#101620 55%,#17131b 100%)}
 .card,.panel,.notice{box-shadow:0 8px 24px rgba(0,0,0,.12)}
-#f3gzChristmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:18;pointer-events:none}
 #f3gzNewYearFireworks{position:fixed;inset:0;width:100%;height:100%;z-index:17;pointer-events:none}
-@media(prefers-reduced-motion:reduce){#f3gzChristmasSnow{display:none}}
 
 
-/* F3GZ CHRISTMAS BUTTON + GLITCH LOGO */
 .logo:after{content:none!important}
-.logo svg{transform-origin:left center;animation:f3gzLogoGlitch 7s infinite;filter:drop-shadow(2px 0 rgba(255,45,75,.45)) drop-shadow(-2px 0 rgba(0,220,255,.35))}
+.logo svg{transform-origin:left center;filter:drop-shadow(2px 0 rgba(255,45,75,.45)) drop-shadow(-2px 0 rgba(0,220,255,.35))}
 .logo .f3gz-logo-shadow{fill:#54a9ff}
 .logo .f3gz-logo-text{fill:#54a9ff;stroke:#08111f;stroke-width:2.2px}
-@keyframes f3gzLogoGlitch{
-  0%,91%,93%,95%,100%{transform:translate(0,0) skewX(0);filter:drop-shadow(2px 0 rgba(255,45,75,.35)) drop-shadow(-2px 0 rgba(0,220,255,.3))}
   91.5%{transform:translate(2px,-1px) skewX(-2deg);filter:drop-shadow(4px 0 #ff3158) drop-shadow(-4px 0 #00eaff)}
   92%{transform:translate(-2px,1px) skewX(2deg)}
   92.5%{transform:translate(1px,0) skewX(-1deg)}
@@ -500,14 +480,6 @@ header:before{content:none}
  box-shadow:inset 1px 1px 0 #ffffff45,inset 0 0 7px #d94b3b,inset 0 25px 32px -20px #f16b54,0 5px 14px #0008;
  transition:background .25s,box-shadow .25s,transform .15s;
 }
-.nav-menu-toggle:before{
- content:"";position:absolute;left:-3px;right:-2px;top:-8px;height:19px;z-index:-1;
- border-radius:15px 15px 8px 8px;
- background:linear-gradient(180deg,#fff 0%,#e8f5ff 48%,#a9d8ed 100%);
- clip-path:polygon(0 45%,8% 25%,16% 42%,25% 12%,35% 35%,45% 5%,56% 34%,67% 9%,77% 37%,88% 14%,100% 42%,100% 100%,0 100%);
- filter:drop-shadow(0 2px 2px #0008);
-}
-.nav-menu-toggle:after{content:"";position:absolute;right:12px;top:-12px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:-9px 4px 0 -2px #dcefff,7px 8px 0 -3px #dcefff;opacity:.95;pointer-events:none}
 .nav-menu-toggle:hover{background:linear-gradient(180deg,#d34a3e,#941e1a 60%,#650e0d);border-color:#ff9c87;box-shadow:inset 1px 1px 0 #ffffff55,inset 0 0 9px #ff6b55,0 7px 19px #0009;transform:translateY(-1px)}
 .nav-menu-toggle:active{transform:translateY(1px);box-shadow:inset 0 3px 9px #390706,0 2px 5px #0008}
 .nav-menu-toggle .menu-chevron{font-size:12px}
@@ -515,11 +487,8 @@ header:before{content:none}
 @media(max-width:620px){.nav-menu-toggle{min-height:48px;padding:11px 14px}.logo svg{width:min(100%,290px)}}
 
 
-/* F3GZ CHRISTMAS LAYER FIXES */
 header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:30}
 body{padding-top:var(--f3gz-header-height,96px)}
-#f3gzChristmasLights{z-index:19!important}
-#f3gzChristmasSnow{z-index:18!important}
 .card:after{
  content:""!important;position:absolute;left:0;right:0;top:0;height:13px;z-index:4;
  border-radius:inherit;pointer-events:none;opacity:1;
@@ -530,9 +499,7 @@ body{padding-top:var(--f3gz-header-height,96px)}
 @media(prefers-reduced-motion:reduce){.card:after{animation:none!important}}
 
 
-/* F3GZ CHRISTMAS VISIBILITY FIX */
 header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:30;overflow:visible}
-#f3gzChristmasLights{position:absolute!important;left:0;right:0;top:0;height:28px;z-index:1!important;pointer-events:none}
 header .logo,header nav{position:relative;z-index:2}
 .card:after{content:none!important;display:none!important}
 
@@ -554,13 +521,6 @@ body>header{
   z-index:10000!important;
   transform:translate3d(0,0,0)!important;
   margin:0!important;
-}
-body>header #f3gzChristmasLights{
-  position:absolute!important;
-  top:0!important;
-  left:0!important;
-  right:0!important;
-  z-index:1!important;
 }
 body>header>.logo,body>header>nav{position:relative;z-index:2}
 
@@ -613,7 +573,6 @@ header{
     font-size:12px!important;
     white-space:nowrap!important;
   }
-  header #f3gzChristmasLights{height:19px!important}
 }
 @media(max-width:360px){
   header .logo{max-width:155px!important}
@@ -1029,7 +988,6 @@ html.f3gz-installed-app #jailbreaks{display:none!important}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
 body:not(.auth-locked){background:radial-gradient(ellipse at 50% -15%,color-mix(in srgb,var(--accent) 15%,var(--bg)) 0%,var(--bg) 57%);background-attachment:fixed}
 header{backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.hero.f3gz-about{border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,48px);background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 15%,var(--panel)),var(--panel));box-shadow:0 18px 50px #0003}
 .hero h1{font-family:inherit;font-weight:700;letter-spacing:-.045em;line-height:1.15}
 .hero p{line-height:1.65}
 .directory-tools{gap:10px}
@@ -1048,7 +1006,7 @@ header{backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .card-actions .fav-btn svg,.favorites-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .card-actions .fav-btn[aria-label="Remove favorite"] svg{fill:currentColor}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:600px){.hero.f3gz-about{border-radius:18px;padding:22px}.card{border-radius:18px}.card .thumb{height:140px;border-radius:17px 17px 0 0}.cardbody{padding:15px}}
+@media(max-width:600px){.card{border-radius:18px}.card .thumb{height:140px;border-radius:17px 17px 0 0}.cardbody{padding:15px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -1057,7 +1015,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <div id="f3gzToastHost" aria-live="polite" aria-atomic="false"></div>
 <div id="f3gzDialogHost"></div>
 <audio id="f3gzRadioAudio" preload="none" loop></audio>
-<canvas id="f3gzChristmasSnow" aria-hidden="true"></canvas>
 <canvas id="f3gzNewYearFireworks" aria-hidden="true"></canvas>
 
 
@@ -1067,7 +1024,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 <button id="f3gzInstallApp" type="button" aria-label="Install F3GZ Finder" title="Install F3GZ Finder" onclick="window.location.href='/install/'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></button><button id="f3gzSettingsButton" type="button" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.6-1.5L13.6 2h-3.2L10 5.1a8 8 0 0 0-2.6 1.5L5 5.6 3 9l2 1.5a7 7 0 0 0 0 3L3 15l2 3.4 2.4-1a8 8 0 0 0 2.6 1.5l.4 3.1h3.2l.4-3.1a8 8 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="Open menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><svg class="menu-lines-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
 <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button id="themeToggle" type="button" class="icon-btn theme-btn" aria-label="Change color theme" title="Change color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeToggleLabel">Theme: Blue</span></button><button id="profileButton" type="button" class="profile-chip hidden"></button><button id="memberSignOut" type="button" class="hidden">Sign out</button>
-</div></nav></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Customize how the discovery hub looks and feels.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button class="active" data-stab="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.3-3.5 1.8 1.8 0 0 1 1.2-3.1H18a3 3 0 0 0 3-3c0-4.6-4-8.4-9-8.4Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.2" r="1"/></svg>Themes</button><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabThemes" class="f3gz-theme-page"><div id="f3gzThemeGrid" class="f3gz-theme-grid"></div><div class="f3gz-theme-pagination"><button id="f3gzThemePrev" type="button" aria-label="Previous themes"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="f3gzThemePageLabel">1 / 4</span><button id="f3gzThemeNext" type="button" aria-label="Next themes"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></section><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3><label class="f3gz-settings-option"><span>Christmas decorations<small>Toggle snow and festive effects</small></span><input id="f3gzChristmasToggle" type="checkbox"></label>
+</div></nav></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Customize how the discovery hub looks and feels.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button class="active" data-stab="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.3-3.5 1.8 1.8 0 0 1 1.2-3.1H18a3 3 0 0 0 3-3c0-4.6-4-8.4-9-8.4Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.2" r="1"/></svg>Themes</button><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabThemes" class="f3gz-theme-page"><div id="f3gzThemeGrid" class="f3gz-theme-grid"></div><div class="f3gz-theme-pagination"><button id="f3gzThemePrev" type="button" aria-label="Previous themes"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="f3gzThemePageLabel">1 / 4</span><button id="f3gzThemeNext" type="button" aria-label="Next themes"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></section><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3>
 <label class="f3gz-settings-option"><span>New Year fireworks<small>Colourful fireworks across the screen</small></span><input id="f3gzFireworksToggle" type="checkbox"></label></section><section id="f3gzTabMusic" class="f3gz-settings-section" hidden><h3>Background music</h3>
 <div id="f3gzCodepenMusic" class="f3gz-codepen-music">
   <div class="player-block">
@@ -1140,7 +1097,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 </section></div></div>
 <main>
 <section id="home" class="section active">
-<div class="hero f3gz-about"><h1>Discover Discord Servers, Websites &amp; More</h1><p>F3GZ Finder is a discovery platform where you can explore Discord servers, websites, and console jailbreak resources. Browse communities, discover new projects, and find resources all in one place.</p></div>
 <div class="directory-tools"><input id="search" aria-label="Search servers" placeholder="Search communities..."><select id="category" aria-label="Filter by category"><option value="">All categories</option></select><button id="favoriteSites" class="favorites-icon" type="button" aria-label="Show favorites" title="Favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></button><button id="allSites" type="button" class="all-channels-btn">All channels</button><button id="featuredSites" class="hidden" type="button">Featured</button><button id="recentSites" class="hidden" type="button">Recently visited</button></div>
 <div class="directory-switch" role="group" aria-label="Directory type">
 <button type="button" id="showDiscordDirectory" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 13 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-5.3-12.6Z"/><circle cx="8.8" cy="12.8" r="1"/><circle cx="15.2" cy="12.8" r="1"/></svg>Discord Servers</button>
@@ -1778,14 +1734,6 @@ const adminNav=document.createElement("button");adminNav.className="admin-nav hi
 })();
 </script>
 
-<script>
-/* F3GZ CHRISTMAS SNOW — small canvas, no images or dependencies */
-(()=>{const canvas=document.getElementById("f3gzChristmasSnow");if(localStorage.getItem("f3gz_christmas")==="off")document.body.classList.add("f3gz-no-christmas");if(!canvas||document.body.classList.contains("f3gz-no-christmas")||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;let w=0,h=0,flakes=[],raf=0,last=0;
-const resize=()=>{const d=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);const count=Math.min(64,Math.max(22,Math.round(w/20)));flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.1,v:.35+Math.random()*.85,drift:(Math.random()-.5)*.45,a:.35+Math.random()*.5,phase:Math.random()*6.28}))};
-const draw=t=>{raf=0;if(document.hidden)return;const dt=Math.min(2,(t-last)/16.67||1);last=t;ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.v*dt;f.x+= (f.drift+Math.sin(t*.00045+f.phase)*.22)*dt;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5;ctx.globalAlpha=f.a;ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;raf=requestAnimationFrame(draw)};
-const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}};const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0};resize();start();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>document.hidden?stop():start());})();
-</script>
 
 
 
@@ -1794,7 +1742,7 @@ const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAn
 <script>
 
 </script>
-<script>(()=>{const $=id=>document.getElementById(id),m=$("f3gzSettingsModal"),g=$("f3gzThemeGrid");if(!m||!g)return;const ns=["red","blue","purple","green","orange","black","gold","diamond","ocean","emerald","venetian","forest","midnight","rose","arctic","sunset","halloween","whatsapp","lavender","crimson","cody","vicecity"],pal={"red":["#e34b55","#100b0d","#211417","#fff4f4"],"blue":["#4b83ed","#071321","#102a43","#eff7ff"],"purple":["#b58aff","#100b18","#21172d","#fbf4ff"],"green":["#52d18a","#07140e","#14251b","#effff5"],"orange":["#ff9b45","#170e0a","#2b1c13","#fff4e9"],"black":["#f0f0f0","#050505","#171717","#f5f5f5"],"gold":["#e7b84f","#090806","#17130d","#fff7e6"],"diamond":["#c78cff","#090712","#171326","#f8efff"],"ocean":["#35c7ed","#06131d","#0c2433","#e8faff"],"emerald":["#54d995","#06140f","#10251b","#edfff4"],"venetian":["#e65b66","#17090b","#2a1216","#fff0f0"],"forest":["#b9c879","#10140e","#1c261a","#f2f5e9"],"midnight":["#829cff","#080a13","#111625","#f0f4ff"],"rose":["#e99abc","#160d13","#281923","#fff1f7"],"arctic":["#9ceaff","#0b151b","#172832","#f0fcff"],"sunset":["#ff9869","#1a0d17","#2b1727","#fff1e9"],"halloween":["#ff8a24","#130b08","#24160e","#fff3df"],"whatsapp":["#20c985","#07130f","#10231b","#effff5"],"lavender":["#c4a1ff","#130f1d","#211b31","#f8f1ff"],"crimson":["#ff456b","#16080c","#2a1018","#fff0f3"],"cody":["#13b9d8","#090e12","#151f25","#effcff"],"vicecity":["#ff5da2","#100d1c","#21172b","#fff4f8"]},pretty=n=>({blue:"Ocean Blue",venetian:"Venetian Red",rose:"Rose Gold"}[n]||n[0].toUpperCase()+n.slice(1));const tiles=ns.map(n=>{const [a,b,p,f]=pal[n];const x=document.createElement("button");x.type="button";x.className="f3gz-theme-tile";x.dataset.theme=n;x.style.cssText="--pacc:"+a+";--pbg:"+b+";--ppanel:"+p+";--pfg:"+f;x.innerHTML='<div class="f3gz-theme-preview"><div class="f3gz-preview-top"><span>F3GZ</span><i></i></div><div class="f3gz-preview-body"><div class="f3gz-preview-card"><div class="f3gz-preview-cover"></div><div class="f3gz-preview-lines"><i></i><i></i></div></div><div class="f3gz-preview-card"><div class="f3gz-preview-cover"></div><div class="f3gz-preview-lines"><i></i><i></i></div></div></div></div><div class="f3gz-theme-meta"><span>'+pretty(n)+'</span><small>Preview</small></div>';x.onclick=()=>{applyTheme(n);sync()};return x});let page=0;const pageSize=6,pages=Math.ceil(tiles.length/pageSize),label=$("f3gzThemePageLabel"),prev=$("f3gzThemePrev"),next=$("f3gzThemeNext");function renderPage(){g.replaceChildren(...tiles.slice(page*pageSize,(page+1)*pageSize));label.textContent=(page+1)+" / "+pages;prev.disabled=page===0;next.disabled=page===pages-1}prev.onclick=()=>{if(page>0){page--;renderPage()}};next.onclick=()=>{if(page<pages-1){page++;renderPage()}};renderPage();function sync(){g.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x.dataset.theme===(document.body.dataset.theme||"blue")));$("f3gzChristmasToggle").checked=localStorage.getItem("f3gz_christmas")!=="off";$("f3gzFireworksToggle").checked=localStorage.getItem("f3gz_fireworks")==="on";const a=$("f3gzRadioAudio"),musicToggle=$("f3gzMusicToggleSetting");if(musicToggle)musicToggle.checked=!!a&&!a.paused&&!a.muted}function close(){m.classList.remove("open");document.body.style.overflow=""}$("f3gzSettingsButton").onclick=()=>{sync();m.classList.add("open");document.body.style.overflow="hidden"};$("f3gzSettingsClose").onclick=close;m.onclick=e=>{if(e.target===m)close()};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll("[data-stab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-stab]").forEach(z=>z.classList.toggle("active",z===b));["Themes","Effects","Music"].forEach(n=>$("f3gzTab"+n).hidden=b.dataset.stab!==n.toLowerCase())});$("f3gzChristmasToggle").onchange=e=>{localStorage.setItem("f3gz_christmas",e.target.checked?"on":"off");location.reload()};$("f3gzFireworksToggle").onchange=e=>{localStorage.setItem("f3gz_fireworks",e.target.checked?"on":"off");location.reload()};})();</script><script>if(localStorage.getItem("f3gz_christmas")!=="off"){const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@fluritheme/santa-sleigh@1/dist/santa-sleigh.global.js";s.dataset.auto="";s.dataset.options=JSON.stringify({interval:55,firstDelay:4,presents:0,size:.9,direction:"both",zIndex:19});document.body.appendChild(s)}</script>
+<script>(()=>{const $=id=>document.getElementById(id),m=$("f3gzSettingsModal"),g=$("f3gzThemeGrid");if(!m||!g)return;const ns=["red","blue","purple","green","orange","black","gold","diamond","ocean","emerald","venetian","forest","midnight","rose","arctic","sunset","halloween","whatsapp","lavender","crimson","cody","vicecity"],pal={"red":["#e34b55","#100b0d","#211417","#fff4f4"],"blue":["#4b83ed","#071321","#102a43","#eff7ff"],"purple":["#b58aff","#100b18","#21172d","#fbf4ff"],"green":["#52d18a","#07140e","#14251b","#effff5"],"orange":["#ff9b45","#170e0a","#2b1c13","#fff4e9"],"black":["#f0f0f0","#050505","#171717","#f5f5f5"],"gold":["#e7b84f","#090806","#17130d","#fff7e6"],"diamond":["#c78cff","#090712","#171326","#f8efff"],"ocean":["#35c7ed","#06131d","#0c2433","#e8faff"],"emerald":["#54d995","#06140f","#10251b","#edfff4"],"venetian":["#e65b66","#17090b","#2a1216","#fff0f0"],"forest":["#b9c879","#10140e","#1c261a","#f2f5e9"],"midnight":["#829cff","#080a13","#111625","#f0f4ff"],"rose":["#e99abc","#160d13","#281923","#fff1f7"],"arctic":["#9ceaff","#0b151b","#172832","#f0fcff"],"sunset":["#ff9869","#1a0d17","#2b1727","#fff1e9"],"halloween":["#ff8a24","#130b08","#24160e","#fff3df"],"whatsapp":["#20c985","#07130f","#10231b","#effff5"],"lavender":["#c4a1ff","#130f1d","#211b31","#f8f1ff"],"crimson":["#ff456b","#16080c","#2a1018","#fff0f3"],"cody":["#13b9d8","#090e12","#151f25","#effcff"],"vicecity":["#ff5da2","#100d1c","#21172b","#fff4f8"]},pretty=n=>({blue:"Ocean Blue",venetian:"Venetian Red",rose:"Rose Gold"}[n]||n[0].toUpperCase()+n.slice(1));const tiles=ns.map(n=>{const [a,b,p,f]=pal[n];const x=document.createElement("button");x.type="button";x.className="f3gz-theme-tile";x.dataset.theme=n;x.style.cssText="--pacc:"+a+";--pbg:"+b+";--ppanel:"+p+";--pfg:"+f;x.innerHTML='<div class="f3gz-theme-preview"><div class="f3gz-preview-top"><span>F3GZ</span><i></i></div><div class="f3gz-preview-body"><div class="f3gz-preview-card"><div class="f3gz-preview-cover"></div><div class="f3gz-preview-lines"><i></i><i></i></div></div><div class="f3gz-preview-card"><div class="f3gz-preview-cover"></div><div class="f3gz-preview-lines"><i></i><i></i></div></div></div></div><div class="f3gz-theme-meta"><span>'+pretty(n)+'</span><small>Preview</small></div>';x.onclick=()=>{applyTheme(n);sync()};return x});let page=0;const pageSize=6,pages=Math.ceil(tiles.length/pageSize),label=$("f3gzThemePageLabel"),prev=$("f3gzThemePrev"),next=$("f3gzThemeNext");function renderPage(){g.replaceChildren(...tiles.slice(page*pageSize,(page+1)*pageSize));label.textContent=(page+1)+" / "+pages;prev.disabled=page===0;next.disabled=page===pages-1}prev.onclick=()=>{if(page>0){page--;renderPage()}};next.onclick=()=>{if(page<pages-1){page++;renderPage()}};renderPage();function sync(){g.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x.dataset.theme===(document.body.dataset.theme||"blue")));$("f3gzFireworksToggle").checked=localStorage.getItem("f3gz_fireworks")==="on";const a=$("f3gzRadioAudio"),musicToggle=$("f3gzMusicToggleSetting");if(musicToggle)musicToggle.checked=!!a&&!a.paused&&!a.muted}function close(){m.classList.remove("open");document.body.style.overflow=""}$("f3gzSettingsButton").onclick=()=>{sync();m.classList.add("open");document.body.style.overflow="hidden"};$("f3gzSettingsClose").onclick=close;m.onclick=e=>{if(e.target===m)close()};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll("[data-stab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-stab]").forEach(z=>z.classList.toggle("active",z===b));["Themes","Effects","Music"].forEach(n=>$("f3gzTab"+n).hidden=b.dataset.stab!==n.toLowerCase())});location.reload()};$("f3gzFireworksToggle").onchange=e=>{localStorage.setItem("f3gz_fireworks",e.target.checked?"on":"off");location.reload()};})();</script>
 
 <script>
 /* F3GZ FIREWORKS ENGINE — lightweight canvas effect */
