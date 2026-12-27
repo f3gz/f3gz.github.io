@@ -1101,8 +1101,8 @@ body.site-detail-open{overflow:hidden}
 #siteDetailModal .site-detail-back{font-size:14px;gap:7px}
 #siteDetailModal .site-detail-top .site-detail-close{width:40px;height:40px}
 #siteDetailModal .site-detail-hero{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;padding:14px}
-#siteDetailModal .site-detail-cover{width:88px;height:88px;min-width:0;position:relative;display:grid;place-items:center;border:1px solid #333;border-radius:16px;overflow:visible;background:#191919}
-#siteDetailModal .site-detail-cover>img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;border-radius:15px;display:block}
+#siteDetailModal .site-detail-cover{width:88px!important;height:88px!important;min-width:88px;position:relative;display:grid;place-items:center;border:1px solid #333;border-radius:16px;overflow:hidden!important;isolation:isolate;background:#191919}
+#siteDetailModal .site-detail-cover>img{position:static!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;transform-origin:center!important;border-radius:15px;display:block}
 #siteDetailModal .site-detail-cover>svg{width:42px;height:42px;color:#aaa}
 #siteDetailModal .site-detail-cover .verified-cover-badge{display:none}
 #siteDetailModal .site-detail-hero .site-detail-identity{min-width:0;padding:0}
@@ -1128,7 +1128,7 @@ body.site-detail-open{overflow:hidden}
 #siteDetailModal .site-detail-actions button{min-height:44px;font-size:13px;padding:8px}
 #siteDetailModal .site-detail-actions button svg{width:17px;height:17px}
 }
-@media(max-width:350px){#siteDetailModal .site-detail-hero{grid-template-columns:68px minmax(0,1fr);gap:9px}#siteDetailModal .site-detail-cover{width:68px;height:68px}#siteDetailModal .site-detail-identity h2{font-size:19px}}
+@media(max-width:350px){#siteDetailModal .site-detail-hero{grid-template-columns:68px minmax(0,1fr);gap:9px}#siteDetailModal .site-detail-cover{width:68px!important;height:68px!important;min-width:68px}#siteDetailModal .site-detail-identity h2{font-size:19px}}
 </style>
 </head>
 <body class="auth-locked">
