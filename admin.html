@@ -1123,11 +1123,24 @@ body{background:radial-gradient(circle at 50% 0,#1e264d 0%,#050714 55%) fixed!im
 #adminArea .admin-workspace{width:100%}
 #adminArea .admin-account-menu{right:auto;left:0}
 @media(max-width:600px){#adminArea>.admin-topbar{flex-wrap:nowrap;padding:10px;gap:6px}#adminArea .admin-top-actions{gap:5px}#adminArea .admin-sidebar-dropdown{flex:0 1 145px}#adminArea .admin-sidebar-dropdown>summary{padding:0 6px}#adminArea .admin-dropdown-label{font-size:12px}#adminArea .admin-heading{display:none}#adminArea .admin-sidebar-dropdown .admin-sidebar{width:min(420px,calc(100vw - 20px));left:-48px;max-height:calc(100dvh - 90px)}#adminArea .admin-nav-item{font-size:11px!important}}
+</style><style>
+#adminArea{position:relative;padding-top:58px}
+#adminArea>.admin-topbar{display:none}
+#adminArea>.admin-account{position:absolute;top:0;right:0;z-index:60}
+#adminArea .admin-account-menu{left:auto;right:0}
+#adminArea .admin-layout{display:block}
+#adminArea .admin-top-actions{position:absolute;top:0;left:0;display:flex;gap:9px;align-items:center;z-index:50}
+#adminArea .admin-sidebar-dropdown{order:0;width:auto;min-width:0;position:relative;margin:0}
+#adminArea .admin-back{order:1;margin:0;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #ffffff26;border-radius:50%;background:#ffffff12;color:#fff}
+#adminArea .admin-back:hover{border-color:#0078d4;background:#0078d433}
+#adminArea .admin-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#adminArea .admin-sidebar-dropdown .admin-sidebar{left:0}
+@media(max-width:600px){#adminArea .admin-sidebar-dropdown{width:auto}#adminArea .admin-sidebar-dropdown .admin-sidebar{left:0;width:min(420px,calc(100vw - 24px))}}
 </style></head>
 <body data-theme="blue"><div id="f3gzToastHost" aria-live="polite" aria-atomic="false"></div><div id="f3gzDialogHost"></div><main><section id="admin" class="section active"><div class="hero"><h1>Admin console</h1><p>Manage directory content and community submissions.</p></div>
 <div class="panel hidden" id="adminLogin"><h2>Administrator login</h2><div class="field"><label>Email</label><input id="adminEmail" type="email" value="free.zyfaro@gmail.com" autocomplete="username"></div><div class="field"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password"></div><button class="primary" id="loginAdmin">Sign in</button><div id="loginStatus" class="status"></div></div>
 <div id="adminArea" class="hidden">
-<div class="panel admin-topbar"><div class="admin-heading"><span class="admin-eyebrow">F3GZ CONTROL CENTER</span><h2 style="margin:5px 0 0">Admin dashboard</h2></div><div class="admin-top-actions"><button type="button" id="adminBack" class="admin-back">← Website</button><details class="admin-account"><summary aria-label="Admin account" title="Admin account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg></summary><div class="admin-account-menu"><strong>Administrator</strong><button type="button" onclick="showAdminPage('settings');this.closest('details').open=false">Admin profile</button><button type="button" id="logoutAdmin">Sign out</button></div></details><details class="admin-sidebar-dropdown"><summary><span class="admin-dropdown-mark">☰</span><span class="admin-dropdown-label">Admin menu</span><span class="admin-dropdown-current" id="adminDropdownCurrent">Dashboard</span><span class="admin-dropdown-chevron">⌄</span></summary><nav class="admin-sidebar" aria-label="Admin navigation">
+<details class="admin-account"><summary aria-label="Admin account" title="Admin account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg></summary><div class="admin-account-menu"><strong>Administrator</strong><button type="button" onclick="showAdminPage('settings');this.closest('details').open=false">Admin profile</button><button type="button" id="logoutAdmin">Sign out</button></div></details><div class="panel admin-topbar"><div class="admin-heading"><span class="admin-eyebrow">F3GZ CONTROL CENTER</span><h2 style="margin:5px 0 0">Admin dashboard</h2></div><div class="admin-top-actions"><details class="admin-sidebar-dropdown"><summary><span class="admin-dropdown-mark">☰</span><span class="admin-dropdown-label">Admin menu</span><span class="admin-dropdown-current" id="adminDropdownCurrent">Dashboard</span><span class="admin-dropdown-chevron">⌄</span></summary><nav class="admin-sidebar" aria-label="Admin navigation">
 <div class="admin-side-brand"><span class="admin-brand-mark">F</span><div><strong>F3GZ</strong><small>CONTROL CENTER</small></div></div>
 <div class="admin-side-label">OVERVIEW</div>
 <button type="button" class="admin-nav-item active" data-admin-nav="home" onclick="showAdminPage('home')"><span>⌂</span> Dashboard</button>
@@ -1148,7 +1161,7 @@ body{background:radial-gradient(circle at 50% 0,#1e264d 0%,#050714 55%) fixed!im
 <button type="button" class="admin-nav-item" data-admin-nav="ranks" onclick="showAdminPage('ranks')"><span>♛</span> Ranks & permissions</button>
 <button type="button" class="admin-nav-item" data-admin-nav="system" onclick="showAdminPage('system')"><span>⟳</span> System tools</button>
 <div class="admin-side-footer"><span class="admin-live-dot"></span> Admin workspace</div>
-</nav></details></div></div>
+</nav></details><button type="button" id="adminBack" class="admin-back" aria-label="Back to website" title="Back to website"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg></button></div></div>
 <div class="admin-layout"><main class="admin-workspace"><div id="adminPageHome" class="admin-page">
 <div class="admin-welcome"><div><div class="admin-eyebrow">WORKSPACE OVERVIEW</div><h2>What would you like to manage?</h2><p class="muted">Select a category from the menu to manage your site. Your website stays open in its own tab.</p></div></div>
 <div class="admin-grid">
