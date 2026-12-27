@@ -5,7 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0d12">
 <title>F3GZ Finder · Guest access</title>
-<link rel="stylesheet" href="/login.css">
+<style>
+/* Fallback keeps the login usable if the external stylesheet is unavailable. */
+/* F3GZ Finder login — adapted from the supplied desktop login */
+:root{color-scheme:dark;--login-accent:#0078d4;--login-bg:#050714;--login-glow:#1e264d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{color:#fff;background:var(--login-bg)}
+button,input{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.login-screen{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 20px;background:radial-gradient(circle at 50% 30%,var(--login-glow) 0%,var(--login-bg) 100%)}
+.login-brand{position:absolute;top:28px;left:32px;color:#fff;text-decoration:none;font-size:25px;font-weight:800;letter-spacing:-.07em}
+.login-brand span{color:var(--login-accent)}
+.login-content{width:min(100%,340px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.avatar-placeholder{width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);display:flex;justify-content:center;align-items:center;margin-bottom:24px}
+.avatar-placeholder svg{width:50px;height:50px;fill:rgba(255,255,255,.7)}
+.login-prompt{color:#fff;font-size:24px;font-weight:300;margin:0 0 6px}
+.login-subtitle{color:rgba(255,255,255,.65);font-size:13px;margin:0 0 20px}
+#memberAuth,#adminGate,form{width:100%}
+form{display:flex;flex-direction:column;align-items:center}
+.login-input{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);padding:10px 16px;border-radius:4px;color:white;font-size:14px;outline:none;width:min(260px,100%);min-height:42px;text-align:center;margin-bottom:10px}
+.login-input::placeholder{color:rgba(255,255,255,.6)}
+.login-input:focus{border-color:var(--login-accent);box-shadow:0 0 0 2px #0078d433}
+.login-btn{margin-top:5px;background:var(--login-accent);color:white;border:none;padding:8px 24px;border-radius:4px;min-height:38px;min-width:105px;font-size:14px;transition:filter .2s}
+.login-btn:hover{filter:brightness(1.12)}
+.login-btn:disabled{opacity:.65;cursor:wait}
+.login-hint{max-width:280px;margin:15px auto 0;color:#aeb9d2;font-size:11px;line-height:1.5}
+.status{min-height:1em;margin:12px 0 0;color:#d4e4ff;font-size:13px;overflow-wrap:anywhere}
+.login-note{margin:12px 0 0;color:#aeb9d2;font-size:11px}
+.staff-link{position:absolute;bottom:24px;background:none;border:0;color:#aeb9d2;font-size:11px;padding:8px}
+.staff-link:hover,.text-button:hover{color:#fff}
+.text-button{background:none;border:0;color:#aeb9d2;font-size:12px;margin-top:14px;padding:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:480px){.login-brand{top:20px;left:20px}.login-screen{padding:65px 20px}.avatar-placeholder{width:105px;height:105px;margin-bottom:20px}.avatar-placeholder svg{width:45px;height:45px}}
+@media(max-height:520px){.login-screen{padding:60px 20px}.avatar-placeholder{width:80px;height:80px;margin-bottom:12px}.avatar-placeholder svg{width:38px;height:38px}.login-subtitle{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+<link rel="stylesheet" href="/login.css?v=2">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
