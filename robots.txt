@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://f3gz.github.io/sitemap.xml
