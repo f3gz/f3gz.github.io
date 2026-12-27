@@ -65,7 +65,8 @@ const params=new URLSearchParams(location.search);
 function safeNext(){try{const u=new URL(params.get("next")||"/",location.origin);if(u.origin===location.origin&&u.pathname!=="/login.html"&&u.pathname!=="/login")return u.pathname+u.search+u.hash}catch{}return "/";}
 const next=safeNext();
 const usernamePattern=/^[A-Za-z][A-Za-z0-9_]{5,23}$/;
-const isAdminEmail=email=>String(email||"").toLowerCase()==="free.zyfaro@gmail.com";
+const ADMIN_EMAILS=new Set(["free.zyfaro@gmail.com","mehmetrustem31@gmail.com"]);
+const isAdminEmail=email=>ADMIN_EMAILS.has(String(email||"").trim().toLowerCase());
 let registrationInProgress=false,redirecting=false;
 const persistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>auth.setPersistence(firebase.auth.Auth.Persistence.SESSION));
 function go(){if(!redirecting){redirecting=true;location.replace(next);}}
