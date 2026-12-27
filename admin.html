@@ -1148,7 +1148,7 @@ body>main{padding-top:70px!important}
 #adminArea .admin-sidebar-dropdown>summary svg,#adminArea .admin-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #adminArea .admin-sidebar-dropdown .admin-sidebar{top:50px!important;left:0!important;width:min(420px,calc(100vw - 24px))!important;max-height:calc(100dvh - 72px)!important;overflow:auto!important}
 #adminArea .admin-account-menu{top:50px!important;right:0!important;left:auto!important}
-#f3gzToastHost{top:64px!important}
+
 @media(max-width:600px){body>main{padding-top:70px!important}#adminArea .admin-sidebar-dropdown .admin-sidebar{left:0!important}}
 </style></head>
 <body data-theme="blue"><div id="f3gzToastHost" aria-live="polite" aria-atomic="false"></div><div id="f3gzDialogHost"></div><main><section id="admin" class="section active">
@@ -1333,7 +1333,7 @@ async function moveAdminListing(id,type,direction){
  }catch(e){console.error(e);toast('Could not move listing: '+(e.message||'Unknown error'));}
 }
 let adminSummaryShown=false;
-async function showAdminSiteSummary(){if(!isAdmin||adminSummaryShown)return;adminSummaryShown=true;try{const [su,rr]=await Promise.all([db.collection("suggestions").get(),db.collection("reports").get()]);const pendingSubmissions=su.docs.filter(d=>(d.data().status||"pending")==="pending").length;const pendingReports=rr.docs.filter(d=>!["reviewed","closed","resolved"].includes(String(d.data().status||"pending").toLowerCase())).length;const summary=pendingSubmissions||pendingReports?`You have ${pendingSubmissions} pending submission${pendingSubmissions===1?"":"s"} and ${pendingReports} report${pendingReports===1?"":"s"} to review.`:"You're all good! No pending submissions or reports.";toast(summary,"info",6500);}catch(e){console.warn("Admin site summary unavailable:",e)}}
+
 async function loadAdminStats(){
 if(!isAdmin)return;const root=$("adminStats");if(!root)return;root.innerHTML='<div class="panel">Loading statistics…</div>';
 try{
@@ -1591,7 +1591,7 @@ window.deleteRank=async id=>{
 };
 rankPermissionInputs("newRankPermissions");
 $("adminBack").onclick=()=>{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();}else{location.assign("/");}};document.addEventListener("click",e=>{const menu=document.querySelector(".admin-account");if(menu&&!menu.contains(e.target))menu.open=false;});$("logoutAdmin").onclick=async()=>{await auth.signOut();location.replace("/login.html?admin=1&next=%2Fadmin.html")};$("loginAdmin").onclick=()=>location.replace("/login.html?admin=1&next=%2Fadmin.html");
-auth.onAuthStateChanged(user=>{isAdmin=!!(user&&!user.isAnonymous&&isAdminEmail(user.email));if(!user){location.replace("/login.html?admin=1&next=%2Fadmin.html");return;}if(!isAdmin){$("adminLogin").classList.remove("hidden");$("adminLogin").innerHTML='<h2>Admin access required</h2><p>This account is not authorized to open the dashboard.</p><button class="primary" id="adminDeniedSignOut">Sign out</button><p><a href="/">Back to F3GZ Finder</a></p>';$("adminDeniedSignOut").onclick=()=>auth.signOut().then(()=>location.replace("/login.html?admin=1&next=%2Fadmin.html"));return;}$("adminLogin").classList.add("hidden");$("adminArea").classList.remove("hidden");showAdminPage("home");loadAdmin();setTimeout(showAdminSiteSummary,700);});
+auth.onAuthStateChanged(user=>{isAdmin=!!(user&&!user.isAnonymous&&isAdminEmail(user.email));if(!user){location.replace("/login.html?admin=1&next=%2Fadmin.html");return;}if(!isAdmin){$("adminLogin").classList.remove("hidden");$("adminLogin").innerHTML='<h2>Admin access required</h2><p>This account is not authorized to open the dashboard.</p><button class="primary" id="adminDeniedSignOut">Sign out</button><p><a href="/">Back to F3GZ Finder</a></p>';$("adminDeniedSignOut").onclick=()=>auth.signOut().then(()=>location.replace("/login.html?admin=1&next=%2Fadmin.html"));return;}$("adminLogin").classList.add("hidden");$("adminArea").classList.remove("hidden");showAdminPage("home");loadAdmin();});
 </script><script>
 /* F3GZ CUSTOM SELECT SYSTEM — replaces native grey dropdown UI site-wide */
 (()=> {
