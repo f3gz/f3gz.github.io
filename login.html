@@ -11,51 +11,37 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<main class="login-shell">
-  <section class="login-intro" aria-label="F3GZ Finder">
-    <a class="wordmark" href="/" aria-label="F3GZ Finder home">f3gz<span>.</span></a>
-    <div class="intro-content">
-      <span class="eyebrow"><span class="live-dot"></span> COMMUNITY DISCOVERY</span>
-      <h1>Find your<br>next <em>community.</em></h1>
-      <p>Discover Discord servers, explore websites, and connect with communities in one place.</p>
-      <div class="intro-tags"><span>Discord servers</span><span>Websites</span><span>Community</span></div>
+<main class="login-screen" id="loginScreen">
+  <a class="login-brand" href="/" aria-label="F3GZ Finder home">f3gz<span>.</span></a>
+  <section class="login-content" aria-label="F3GZ guest access">
+    <div class="avatar-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+    <div id="memberAuth">
+      <h1 class="login-prompt">Profile</h1>
+      <p class="login-subtitle">F3GZ Finder</p>
+      <form id="guestForm">
+        <label class="sr-only" for="authUsername">Username</label>
+        <input type="text" class="login-input" id="authUsername" maxlength="24" minlength="6" placeholder="Enter Username..." autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <button class="login-btn" id="authContinueGuest" type="submit">Sign In</button>
+      </form>
+      <p class="login-hint">6–24 characters. Start with a letter; use letters, numbers or underscores.</p>
+      <p id="authStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="login-note">Guest account saved on this device.</p>
     </div>
-    <div class="intro-footer"><span>F3GZ FINDER</span><span>DISCOVER · CONNECT · EXPLORE</span></div>
-  </section>
-  <section class="login-main">
-    <div class="login-card">
-      <div class="card-brand" aria-hidden="true">F<span>.</span></div>
-      <div id="memberAuth">
-        <span class="eyebrow">GUEST ACCESS</span>
-        <h2>Choose your username<span>.</span></h2>
-        <p class="description">No email. No password. Just pick a username and you're in.</p>
-        <form id="guestForm">
-          <label for="authUsername">Username</label>
-          <div class="input-wrap"><span aria-hidden="true">@</span><input id="authUsername" maxlength="24" minlength="6" autocomplete="username" placeholder="Your username" required></div>
-          <p class="hint">6–24 characters · letters, numbers and underscores · start with a letter.</p>
-          <button id="authContinueGuest" class="primary" type="submit">Continue as guest <span aria-hidden="true">→</span></button>
-        </form>
-        <p id="authStatus" class="status" role="status" aria-live="polite"></p>
-        <div class="notice"><span aria-hidden="true">ⓘ</span><p>Your guest account stays on this device. Use the same browser to keep your username.</p></div>
-      </div>
-      <div id="adminGate" hidden>
-        <span class="eyebrow">STAFF ACCESS</span>
-        <h2>Administrator<span>.</span></h2>
-        <p class="description">Sign in with your authorized administrator account.</p>
-        <form id="adminForm">
-          <label for="gateAdminEmail">Email</label>
-          <input id="gateAdminEmail" type="email" autocomplete="username" required>
-          <label for="gateAdminPassword">Password</label>
-          <input id="gateAdminPassword" type="password" autocomplete="current-password" required>
-          <button class="primary" id="gateAdminLogin" type="submit">Sign in as admin <span aria-hidden="true">→</span></button>
-        </form>
-        <p id="gateAdminStatus" class="status" role="status" aria-live="polite"></p>
-        <button id="backToGuest" class="text-button" type="button">← Back to guest access</button>
-      </div>
-      <button id="showAdminLogin" class="text-button staff-link" type="button">Administrator login</button>
+    <div id="adminGate" hidden>
+      <h1 class="login-prompt">Administrator</h1>
+      <p class="login-subtitle">F3GZ Staff Access</p>
+      <form id="adminForm">
+        <label class="sr-only" for="gateAdminEmail">Email</label>
+        <input class="login-input" id="gateAdminEmail" type="email" placeholder="Email" autocomplete="username" required>
+        <label class="sr-only" for="gateAdminPassword">Password</label>
+        <input class="login-input" id="gateAdminPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button class="login-btn" id="gateAdminLogin" type="submit">Sign In</button>
+      </form>
+      <p id="gateAdminStatus" class="status" role="status" aria-live="polite"></p>
+      <button id="backToGuest" class="text-button" type="button">Back to guest access</button>
     </div>
-    <footer>© <span id="year"></span> F3GZ Finder · Guest access</footer>
   </section>
+  <button id="showAdminLogin" class="staff-link" type="button">Administrator login</button>
 </main>
 <script>
 const firebaseConfig={apiKey:"AIzaSyAVpDXQ1yzSWznfcderJr0etKV8y6Jyofw",authDomain:"orbit-e6740.firebaseapp.com",projectId:"orbit-e6740",storageBucket:"orbit-e6740.firebasestorage.app",messagingSenderId:"91306561959",appId:"1:91306561959:web:f1a667fdb6cfe163a3a682",measurementId:"G-2GJX1V0459"};
