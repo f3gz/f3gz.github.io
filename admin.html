@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- F3GZ PROJECT -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(()=>{const standalone=window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;if(standalone){document.documentElement.classList.add("f3gz-installed-app");}})();
+</script>
+<style>
+@media (display-mode: standalone),(display-mode: fullscreen){#f3gzInstallApp{display:none!important}}
+html.f3gz-installed-app #f3gzInstallApp{display:none!important}
+.admin-stats-wrap{display:grid;gap:16px}.admin-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.admin-stat-card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.admin-stat-card span,.admin-stat-card small{display:block;color:var(--muted)}.admin-stat-card strong{display:block;font-size:clamp(1.5rem,3vw,2.2rem);margin:8px 0;overflow-wrap:anywhere}.admin-stat-card small{font-size:.78rem}.admin-stats-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}.admin-stats-chart{display:flex;align-items:end;gap:10px;min-height:170px;padding-top:12px}.admin-chart-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;height:150px}.admin-chart-col strong,.admin-chart-col small{font-size:.75rem;color:var(--muted)}.admin-chart-track{height:100%;width:min(100%,34px);display:flex;align-items:end;background:var(--panel2);border-radius:8px;overflow:hidden}.admin-chart-track i{display:block;width:100%;min-height:4px;background:var(--accent);border-radius:8px}.admin-top-site{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.admin-top-site span{overflow-wrap:anywhere}.admin-stats-note{padding:0 4px}@media(max-width:760px){.admin-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stats-panels{grid-template-columns:1fr}}
+/* F3GZ ADMIN WORKSPACE — dark glass dashboard inspired by the supplied reference */
+#adminArea{--admin-glow:color-mix(in srgb,var(--accent) 18%,transparent);margin-top:18px}
+#adminArea>.admin-topbar{border-radius:18px;background:linear-gradient(115deg,color-mix(in srgb,var(--panel) 90%,var(--accent) 10%),var(--panel));border:1px solid var(--line);box-shadow:0 16px 45px #0003;padding:18px 22px}
+.admin-layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:18px;align-items:start;margin-top:16px}
+.admin-sidebar{position:sticky;top:86px;max-height:calc(100vh - 105px);overflow-y:auto;padding:16px 11px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 88%,var(--accent) 12%),var(--panel));box-shadow:0 18px 45px #0003;scrollbar-width:thin}
+.admin-side-brand{display:flex;align-items:center;gap:10px;padding:5px 8px 18px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.admin-brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--accent);color:var(--bg);font:900 20px Manrope,sans-serif;box-shadow:0 0 24px var(--admin-glow)}
+.admin-side-brand strong,.admin-side-brand small{display:block}.admin-side-brand strong{font:800 15px Manrope,sans-serif;letter-spacing:.08em}.admin-side-brand small{font-size:9px;letter-spacing:.15em;color:var(--muted);margin-top:2px}
+.admin-side-label{padding:15px 9px 7px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.16em}
+.admin-nav-item{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;margin:2px 0;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);text-align:left;font-size:12px;font-weight:650;transition:background .18s,border-color .18s,color .18s}
+.admin-nav-item>span{width:19px;flex:0 0 19px;text-align:center;color:var(--accent);font-size:16px}
+.admin-nav-item:hover,.admin-nav-item.active{background:var(--admin-glow);border-color:color-mix(in srgb,var(--accent) 32%,transparent);color:var(--text)}
+.admin-side-footer{display:flex;align-items:center;gap:8px;margin:18px 7px 3px;padding:12px 8px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.admin-live-dot{width:7px;height:7px;border-radius:50%;background:#36d6a0;box-shadow:0 0 12px #36d6a0}
+.admin-workspace{min-width:0}.admin-workspace>.admin-page{min-width:0}
+.admin-workspace .admin-page-head{padding:8px 2px 14px;border-bottom:1px solid var(--line)}
+.admin-workspace .panel{border-radius:16px;border-color:var(--line);background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,var(--accent) 4%),var(--panel));box-shadow:0 12px 32px #0002}
+.admin-workspace .admin-welcome{padding:10px 2px 12px}.admin-workspace .admin-welcome h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.035em}
+.admin-workspace .admin-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.admin-workspace .admin-tile{min-height:145px;border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 78%,var(--accent) 22%),var(--panel));border-color:var(--line);box-shadow:inset 0 1px #ffffff08,0 10px 28px #0002}
+.admin-workspace .admin-tile:hover{border-color:var(--accent);box-shadow:0 12px 30px var(--admin-glow);transform:translateY(-2px)}
+.admin-workspace .admin-tile-icon{background:var(--admin-glow);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.admin-workspace .admin-tile-arrow,.admin-workspace .admin-eyebrow{color:var(--accent)}
+.admin-stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.admin-stat-card{background:linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:inset 0 1px #ffffff08,0 10px 25px #0002}
+@media(max-width:900px){.admin-layout{grid-template-columns:180px minmax(0,1fr);gap:12px}.admin-workspace .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#adminArea>.admin-topbar{padding:15px}.admin-layout{display:flex;flex-direction:column;gap:12px}.admin-sidebar{position:relative;top:auto;max-height:none;width:100%;display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;overflow-y:hidden;padding:9px;border-radius:14px}.admin-side-brand,.admin-side-label,.admin-side-footer{display:none}.admin-nav-item{width:auto;flex:0 0 auto;white-space:nowrap;min-height:36px;margin:0;padding:8px 11px}.admin-nav-item>span{width:auto;flex-basis:auto}.admin-workspace{width:100%}.admin-workspace .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-workspace .admin-tile{min-height:132px;padding:13px}}
+@media(max-width:390px){.admin-workspace .admin-grid{grid-template-columns:1fr}.admin-workspace .admin-tile{min-height:112px}}
+/* Compact in-page admin dropdown navigation */.admin-layout{display:block}.admin-sidebar-dropdown{position:relative;margin:14px 0 16px;z-index:30}.admin-sidebar-dropdown>summary{list-style:none;display:flex;align-items:center;gap:11px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(115deg,color-mix(in srgb,var(--panel) 88%,var(--accent) 12%),var(--panel));color:var(--text);cursor:pointer;box-shadow:0 12px 30px #0002}.admin-sidebar-dropdown>summary::-webkit-details-marker{display:none}.admin-dropdown-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--admin-glow);color:var(--accent);font-size:18px}.admin-dropdown-label{font-weight:800}.admin-dropdown-current{margin-left:auto;color:var(--muted);font-size:12px}.admin-dropdown-chevron{color:var(--accent);font-size:18px;transition:transform .2s}.admin-sidebar-dropdown[open] .admin-dropdown-chevron{transform:rotate(180deg)}.admin-sidebar-dropdown .admin-sidebar{position:absolute;top:calc(100% + 8px);left:0;width:min(100%,360px);max-height:min(65vh,520px);overflow:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 22px 55px #0008;display:block}.admin-sidebar-dropdown .admin-side-brand{display:flex}.admin-sidebar-dropdown .admin-side-label{display:block}.admin-sidebar-dropdown .admin-side-footer{display:flex}.admin-sidebar-dropdown .admin-nav-item{width:100%;display:flex;white-space:normal;min-height:40px;margin:2px 0;padding:9px 11px}.admin-workspace{width:100%;min-width:0}.admin-workspace>.admin-page{width:100%;min-width:0}@media(max-width:900px){.admin-layout{display:block}}
+
+/* F3GZ SHARE LINK ICONS */
+.card-actions .copy-share-icon,.site-detail-copy-icon{display:inline-grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;padding:0}
+.card-actions .copy-share-icon svg,.site-detail-copy-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f3gz-copy-choice{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:18px;background:#03060bd9;backdrop-filter:blur(12px)}.f3gz-copy-choice.hidden{display:none!important}.f3gz-copy-choice-card{position:relative;width:min(410px,100%);padding:25px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:22px;background:var(--panel);box-shadow:0 28px 90px #000b}.f3gz-copy-choice-card h2{margin:10px 32px 7px 0;font:800 22px Manrope,sans-serif}.f3gz-copy-choice-close{position:absolute;right:14px;top:14px;width:36px;height:36px;padding:0;font-size:24px;display:grid;place-items:center}.f3gz-copy-choice-option{width:100%;display:flex;align-items:center;gap:13px;margin-top:11px;padding:14px;text-align:left;border-radius:14px;background:var(--panel2);border-color:var(--line)}.f3gz-copy-choice-option:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}.f3gz-copy-choice-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:21px}.f3gz-copy-choice-option strong,.f3gz-copy-choice-option small{display:block}.f3gz-copy-choice-option strong{font-size:14px}.f3gz-copy-choice-option small{margin-top:3px;color:var(--muted);font-size:11px;line-height:1.4}
+</style>
+<title>F3GZ Admin Dashboard</title>
+<meta name="description" content="F3GZ Finder is a discovery platform for exploring Discord servers, websites, and console jailbreak resources. Browse communities and discover new projects.">
+<link rel="canonical" href="https://f3gz.github.io/admin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="F3GZ Finder">
+<meta property="og:title" content="F3GZ Finder – Discover Discord Servers, Websites &amp; More">
+<meta property="og:description" content="F3GZ Finder is a discovery platform for exploring Discord servers, websites, and console jailbreak resources. Browse communities and discover new projects.">
+<meta property="og:url" content="https://f3gz.github.io/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" type="image/svg+xml" href="/f3gz-app-icon.svg">
+<link rel="shortcut icon" href="/f3gz-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/f3gz-app-icon.svg">
+<meta name="theme-color" content="#0b0e14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e14;--panel:#141b27;--panel2:#1c2737;--line:#2b394d;--text:#f4f7fc;--muted:#9eabc0;--accent:#83b3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px "DM Sans",system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:10px 14px}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#07111f;border:0;font-weight:700}button.danger{color:#ff9ba5}
+input,textarea,select{width:100%;background:#0e141e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
+textarea{min-height:85px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:#0b0e14ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+/*-- project f3gz --*/
+.logo{flex:0 1 540px;min-width:0;line-height:0}.logo img{display:block;width:min(100%,430px);height:auto;max-height:96px;object-fit:contain;object-position:left center}nav{position:relative;display:flex;align-items:center;justify-content:flex-end}.nav-menu-toggle{display:inline-flex;align-items:center;gap:9px;border-radius:14px;padding:11px 15px;font-weight:750;background:linear-gradient(135deg,#202b3c,#141c29);box-shadow:0 8px 24px #0003}.nav-menu-toggle .menu-chevron{font-size:12px;transition:transform .2s}.nav-menu-toggle[aria-expanded="true"] .menu-chevron{transform:rotate(180deg)}.nav-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(290px,calc(100vw - 28px));padding:9px;display:none;flex-direction:column;gap:7px;background:rgba(18,25,37,.98);border:1px solid #39475c;border-radius:20px;box-shadow:0 20px 60px #0009;backdrop-filter:blur(18px);z-index:40}.nav-menu.open{display:flex;max-height:min(72vh,560px);overflow-y:auto;overscroll-behavior:contain;animation:navDropIn .16s ease-out}@keyframes navDropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}.nav-menu>button{width:100%;min-height:44px;justify-content:flex-start;text-align:left;border-radius:13px;padding:11px 13px;background:#1a2534}.nav-menu>button:hover{background:#27364a;border-color:var(--accent)}.nav-menu>button.profile-chip{border-radius:13px}.nav-menu .admin-nav{width:100%;height:44px;flex:0 0 auto;display:flex;justify-content:flex-start;padding:10px 13px}.nav-menu .admin-nav.hidden{display:none!important}.nav-menu .icon-btn{width:100%;height:44px;display:flex;justify-content:flex-start}
+main{max-width:1150px;margin:auto;padding:22px 4% 65px}.hero{padding:20px 0}.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 7px}.hero p,.muted{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:visible}
+.thumb{height:120px;border-radius:13px 13px 0 0;background:linear-gradient(135deg,#263e60,#121a27);display:grid;place-items:center;color:var(--accent);font-size:34px}.thumb img{width:100%;height:100%;object-fit:cover}
+.card{position:relative;isolation:isolate;overflow:hidden}.card-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
+.cardbody{padding:14px;position:relative;z-index:1}.card h3{margin:7px 0}.badge{display:inline-block;background:#263951;color:#c8ddff;border-radius:20px;padding:4px 8px;font-size:11px;margin-right:4px}
+.section{display:none}.section.active{display:block}.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.status,.small{font-size:12px;color:var(--muted);margin-top:8px}.empty{text-align:center;padding:28px;color:var(--muted)}
+.notice{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:#101722}.pinned{border-color:#b18b4d}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}
+/* CREATED BY F3GZ  */
+.thumb{height:155px;border-bottom:1px solid var(--line);overflow:hidden;position:relative;z-index:1}
+.cardbody{padding:17px;display:flex;flex-direction:column;min-height:0}
+.category-tags{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;margin:0 0 10px;min-width:0}
+.cardbody h3{margin:0 0 10px;line-height:1.25;overflow-wrap:anywhere}
+.cardbody .badge{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;padding:3px 8px;margin:0;border-radius:999px;font-size:10px;line-height:1.25;white-space:nowrap}.cardbody .badge:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.9;flex:0 0 5px}
+.cardbody>p{margin:0 0 15px;line-height:1.45;max-height:3.0em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+/* CREATED BY F3GZ  */
+.online-panel{margin-top:14px}
+.online-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.online-head h2{margin:0;font-size:18px}
+.online-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.online-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}
+.online-user{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:#0e141e}
+.online-dot{width:9px;height:9px;border-radius:50%;background:#39d98a;box-shadow:0 0 10px #39d98a66;flex:0 0 9px}
+.online-user-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.online-user-meta{font-size:11px;color:var(--muted);margin-top:2px}
+
+body[data-theme="black"]{--bg:#050505;--panel:#101010;--panel2:#1b1b1b;--line:#343434;--text:#f5f5f5;--muted:#a8a8a8;--accent:#f0f0f0}
+body[data-theme="blue"]{--bg:#0b0e14;--panel:#141b27;--panel2:#1c2737;--line:#343b49;--text:#f4f7fc;--muted:#9eabc0;--accent:#e34b55}
+@media(max-width:620px){.logo{flex:1 1 auto}.logo img{width:min(100%,290px);max-height:70px}header{align-items:center;flex-direction:row;gap:8px;padding:10px 3%}.logo{font-size:17px;flex:0 0 auto}nav{width:auto;flex:0 0 auto}nav button{font-size:13px}main{padding-top:10px}.row>*{flex-basis:100%}.row .fit{flex:1}}
+/* CREATED BY F3GZ  */
+:root{--accent:#e34b55}
+body{background:var(--bg)}
+nav button{display:inline-flex;align-items:center;gap:7px}
+nav svg,.icon-btn svg,.profile-chip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn{width:42px;height:42px;padding:10px;display:grid;place-items:center}.theme-btn{width:auto;min-width:112px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;white-space:nowrap;font-weight:700}.theme-btn svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.profile-chip{border-radius:30px;display:flex;align-items:center;gap:8px}
+.account-backdrop{position:fixed;inset:0;z-index:30;background:#05070bdc;backdrop-filter:blur(9px);display:grid;place-items:center;padding:18px}
+.account-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 25px 90px #0009}
+.account-card h2{margin:22px 0 8px}.account-card input{margin:7px 0}.wide{width:100%;margin-top:10px}.quiet-link{border:0;background:transparent;color:var(--muted);width:100%;margin-top:14px}.quiet-link:hover{color:var(--text)}
+.admin-nav{border-color:#a93c45!important;color:#ff9ba5!important;width:42px;height:42px;padding:10px;display:inline-grid;place-items:center;flex:0 0 42px}.admin-nav svg{width:20px;height:20px}
+.admin-extra{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+@media(max-width:800px){.nav-menu-toggle{font-size:13px;padding:10px 12px}.nav-menu{right:0}}
+/* CREATED BY F3GZ  */
+/* CREATED BY F3GZ  */
+/* CREATED BY F3GZ  */
+/* CREATED BY F3GZ  */
+.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.post-actions button,.reaction-btn{font-size:13px;padding:8px 11px}
+.reaction-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.reaction-btn.active{border-color:var(--accent);background:#2b3545}
+.comments-modal{position:fixed;inset:0;z-index:50;background:#05070bdc;display:grid;place-items:center;padding:14px}
+.comments-card{width:min(620px,100%);max-height:min(85svh,760px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 25px 90px #000b}
+.comments-head{display:flex;justify-content:space-between;align-items:center;padding:14px 17px;border-bottom:1px solid var(--line)}
+.comments-list{padding:12px 16px;overflow:auto;flex:1;min-height:120px}
+.comment{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.comment-compose{padding:12px 16px;border-top:1px solid var(--line)}
+.comment-compose .row{align-items:stretch}.comment-compose textarea{min-height:55px}
+.admin-edit{margin-top:8px}
+.edit-site-modal{position:fixed;inset:0;z-index:60;background:#05070bdc;display:grid;place-items:center;padding:14px}.edit-site-card{width:min(600px,100%);max-height:90svh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 25px 90px #000b}.edit-site-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.edit-site-card .field{margin:12px 0}.edit-site-card .field input[type=checkbox]{width:auto}
+
+.hex-color-control{display:flex;align-items:center;gap:8px}.hex-color-control input[type=color]{flex:0 0 48px;width:48px}.hex-color-value{min-width:0;width:100%;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:600 13px ui-monospace,monospace;text-transform:uppercase}
+.card .cardbody h3,.card .cardbody h3 *{font-family:var(--card-font,inherit)!important}
+.card .cardbody>p,.card .cardbody>p *,.card .category-tags .badge{font-family:var(--card-font,inherit)!important}
+/* CREATED BY F3GZ — persistent custom directory card typography */
+.card{font-family:var(--card-font,inherit);color:var(--text)}
+.card .cardbody h3{font-family:var(--card-font,inherit);font-size:var(--card-title-size,18px);color:var(--text)}
+.card .cardbody>p{font-size:var(--card-description-size,14px);color:var(--card-description-color,var(--muted))}
+.card .category-tags .badge{font-size:var(--card-tag-size,10px);color:#c8ddff}
+/* CREATED BY F3GZ — persistent custom directory card finishes */
+.card.card-style-gradient{background:linear-gradient(135deg,var(--card-color-a),var(--card-color-b));border-color:color-mix(in srgb,var(--card-color-a) 55%,white 12%)}
+.card.card-style-ocean,.card.card-style-sunset,.card.card-style-emerald,.card.card-style-violet,.card.card-style-rose,.card.card-style-midnight{background:linear-gradient(135deg,var(--card-color-a),var(--card-color-b))}
+.card.card-style-ocean{border-color:#65c9ff}.card.card-style-sunset{border-color:#ffb06a}.card.card-style-emerald{border-color:#65d6a0}.card.card-style-violet{border-color:#b7a0ff}.card.card-style-rose{border-color:#ff9fca}.card.card-style-midnight{border-color:#64748b}
+.card.card-style-metallic{background:linear-gradient(135deg,color-mix(in srgb,var(--card-color-a) 82%,#111 18%) 0%,color-mix(in srgb,var(--card-color-b) 75%,#171b22 25%) 35%,color-mix(in srgb,var(--card-color-a) 70%,white 30%) 62%,color-mix(in srgb,var(--card-color-b) 75%,#171b22 25%) 100%);border-color:color-mix(in srgb,var(--card-color-a) 55%,white 45%);box-shadow:inset 0 1px 0 #ffffff66,0 10px 28px #0004}
+/* CREATED BY F3GZ — enforce per-card typography and contrast across every finish */
+.card .cardbody h3{font-family:var(--card-font,inherit)!important;font-size:var(--card-title-size,18px)!important;color:var(--card-title-color,var(--card-text-color,var(--text)))!important}
+.card .cardbody>p,.card .cardbody>p.muted{font-family:var(--card-font,inherit)!important;font-size:var(--card-description-size,14px)!important;color:var(--muted)!important}
+.card .cardbody .category-tags .badge{font-family:var(--card-font,inherit)!important;font-size:var(--card-tag-size,10px)!important;color:var(--card-tag-color,#c8ddff)!important}
+.card .cardbody>.small{font-family:var(--card-font,inherit)!important;color:var(--text)!important}
+.card .cardbody{color:var(--card-text-color,var(--text))}
+.card .cardbody button:not(.primary):not(.fav-btn){font-family:var(--card-font,inherit)}
+/* CREATED BY F3GZ — apply each listing finish and typography to its full-details view */
+.site-detail-card.card-style-gradient,.site-detail-card.card-style-ocean,.site-detail-card.card-style-sunset,.site-detail-card.card-style-emerald,.site-detail-card.card-style-violet,.site-detail-card.card-style-rose,.site-detail-card.card-style-midnight{background:linear-gradient(135deg,var(--card-color-a),var(--card-color-b))}
+.site-detail-card.card-style-metallic{background:linear-gradient(135deg,color-mix(in srgb,var(--card-color-a) 82%,#111 18%) 0%,color-mix(in srgb,var(--card-color-b) 75%,#171b22 25%) 35%,color-mix(in srgb,var(--card-color-a) 70%,white 30%) 62%,color-mix(in srgb,var(--card-color-b) 75%,#171b22 25%) 100%)}
+.site-detail-card .site-detail-content{font-family:var(--card-font,inherit);color:var(--card-text-color,var(--text))}
+.site-detail-card .site-detail-content h2{font-family:var(--card-font,inherit);font-size:var(--card-title-size,18px);color:var(--card-title-color,var(--card-text-color,var(--text)))}
+.site-detail-card .site-detail-content>p{font-family:var(--card-font,inherit);font-size:var(--card-description-size,14px);color:var(--card-description-color,var(--card-text-color,var(--muted)))}
+.site-detail-card .site-detail-content .category-tags .badge{font-family:var(--card-font,inherit);font-size:var(--card-tag-size,10px);color:var(--card-tag-color,#c8ddff)}
+.site-detail-card .site-detail-cover{background:linear-gradient(135deg,var(--card-color-a,#202b3b),var(--card-color-b,#121a27))}
+/* CREATED BY F3GZ — aligned server cards and announcement author identity */
+#sites{align-items:stretch}.card{height:100%;display:flex;flex-direction:column}.cardbody{flex:1;display:flex;flex-direction:column}.cardbody>p{min-height:2.9em;max-height:2.9em}.card-actions{display:flex;gap:8px;align-items:stretch;margin-top:auto}.card-actions button{min-width:0;flex:1;padding:11px 9px;font-size:13px}.card-actions .fav-btn{flex:0 0 44px}.card .small{margin-top:10px}
+.announcement-author{display:flex;align-items:center;gap:11px;margin:12px 0 15px}.announcement-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover;background:#252d3b;border:1px solid #465166}.announcement-avatar-fallback{display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}.announcement-author-name{font-weight:800;font-family:Manrope,sans-serif}.announcement-author-role{display:inline-flex;margin-left:7px;padding:3px 7px;border-radius:20px;background:rgba(227,75,85,.14);color:#ff9da4;font-size:9px;font-weight:850;letter-spacing:.1em}.announcement-meta{color:var(--muted);font-size:11px;margin-top:3px}.announcement-title{margin:8px 0!important}.announcement-body{line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}.profile-preview{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#0e141e;margin:12px 0}.profile-preview img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#263144;border:1px solid var(--line)}.profile-preview strong{display:block}.profile-preview small{color:var(--muted)}
+/* CREATED BY F3GZ — modern directory hero and typography */
+body{font-family:"DM Sans",system-ui,Arial,sans-serif;letter-spacing:-.01em}
+h1,h2,h3,.logo,.hero-title{font-family:"Manrope","DM Sans",system-ui,sans-serif;letter-spacing:-.035em}
+.hero-modern{position:relative;isolation:isolate;overflow:hidden;margin:10px 0 22px;padding:clamp(28px,6vw,58px) clamp(20px,4vw,42px);border:1px solid rgba(227,75,85,.22);border-radius:22px;background:radial-gradient(ellipse at 82% 12%,rgba(227,75,85,.19),transparent 42%),linear-gradient(135deg,#171d2a 0%,#101620 55%,#17131b 100%);box-shadow:0 18px 55px rgba(0,0,0,.18)}
+.hero-modern:after{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-95px;bottom:-165px;border:1px solid rgba(227,75,85,.22);border-radius:50%;box-shadow:0 0 0 28px rgba(227,75,85,.035),0 0 0 58px rgba(227,75,85,.025)}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:17px;padding:7px 11px;border:1px solid rgba(227,75,85,.3);border-radius:999px;background:rgba(227,75,85,.09);color:#ff9da4;font-size:10px;font-weight:800;letter-spacing:.16em}
+.hero-live-dot{width:7px;height:7px;border-radius:50%;background:#f06b73;box-shadow:0 0 12px #f06b73}
+.hero-title{max-width:780px;margin:0!important;font-size:clamp(34px,6.8vw,62px)!important;line-height:1.08;font-weight:800;letter-spacing:-.06em!important}
+.hero-title span{display:block;background:linear-gradient(95deg,#fff 5%,#ff9da4 55%,#e34b55 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-modern .hero-subtitle{max-width:560px;margin:17px 0 0;color:#aeb9ca;font-size:clamp(14px,2vw,17px);line-height:1.65}
+@media(max-width:620px){.hero-modern{padding:28px 20px;border-radius:17px}.hero-title{font-size:clamp(34px,10vw,48px)!important}}
+
+
+/* CREATED BY F3GZ — admin console page navigation */
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(120deg,#191e2a,#121720);border-color:rgba(227,75,85,.25)}
+.admin-eyebrow{display:block;color:#ff929a;font-size:10px;font-weight:800;letter-spacing:.17em}
+.admin-welcome{padding:18px 2px 8px}.admin-welcome h2{font-size:clamp(22px,4vw,30px);margin:8px 0 5px}
+.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0 22px}
+.admin-tile{min-width:0;min-height:165px;text-align:left;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;border-radius:16px;background:linear-gradient(145deg,#192231,#111721);border:1px solid #303b4d;transition:transform .18s,border-color .18s,box-shadow .18s}
+.admin-tile:hover{transform:translateY(-3px);border-color:#e34b55;box-shadow:0 12px 30px #0004}
+.admin-tile-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:rgba(227,75,85,.13);color:#ff9da4;font-size:23px;font-weight:700}
+.admin-tile strong{font:700 16px Manrope, sans-serif}.admin-tile small{color:var(--muted);font-size:12px;line-height:1.45}.admin-tile-arrow{margin-top:auto;color:#ff9da4;font-size:12px;font-weight:700}
+.admin-page-head{display:flex;align-items:center;gap:15px;margin:10px 0 16px}.admin-page-head>div{min-width:0}.admin-page-head h2{margin:4px 0 0;font:800 clamp(22px,4vw,30px) Manrope,sans-serif}.admin-page-head>button{flex:0 0 auto}
+@media(max-width:700px){.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-tile{min-height:155px;padding:14px}}
+@media(max-width:390px){.admin-grid{grid-template-columns:1fr}.admin-tile{min-height:130px}}
+
+
+/* CREATED BY F3GZ — compact discovery controls and lightweight action buttons */
+.directory-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,190px) 44px minmax(105px,125px);gap:9px;align-items:center;margin:4px 0 24px;padding:0;background:transparent;border:0}
+.directory-tools input{min-width:0;height:48px;border-radius:13px;padding:0 16px;background:#111823;border-color:#30394a;font-size:15px}
+.directory-tools select{height:48px;min-width:0;border-radius:13px;background:#111823}
+.directory-tools .favorites-icon{height:46px;width:44px;padding:0;display:grid;place-items:center;font-size:23px;color:#ffb6bb;border-radius:13px;background:#171d28;border-color:#343d4d}
+.directory-tools .favorites-icon:hover{background:#28202a;border-color:#e34b55}
+.card-actions{gap:6px}
+.card-actions button{padding:8px 7px;font-size:12px;border-radius:9px;line-height:1.2;min-height:36px}
+.card-actions .fav-btn{flex:0 0 38px;padding:6px;font-size:19px}
+#f3gzToastHost{position:fixed;z-index:9999;top:14px;left:14px;width:min(360px,calc(100vw - 28px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.f3gz-toast{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--panel) 96%,transparent);color:var(--text);box-shadow:0 12px 35px #0008;font-size:13px;font-weight:650;animation:f3gzToastIn .22s ease-out;backdrop-filter:blur(12px)}
+.f3gz-toast-mark{width:23px;height:23px;flex:0 0 23px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.f3gz-toast.out{animation:f3gzToastOut .2s ease-in forwards}
+@keyframes f3gzToastIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes f3gzToastOut{to{opacity:0;transform:translateX(-12px)}}
+@media(max-width:620px){.directory-tools{grid-template-columns:minmax(0,1fr) 44px;gap:8px}.directory-tools input{grid-column:1/-1}.directory-tools select{grid-column:1;grid-row:2}.directory-tools .favorites-icon{grid-column:2;grid-row:2}.directory-tools .all-channels-btn{grid-column:1/-1;grid-row:3}.card-actions button{font-size:11px;padding:8px 5px}}
+.all-channels-btn{white-space:nowrap;min-height:44px}
+.directory-tools button.is-active{border-color:var(--accent);background:rgba(227,75,85,.16);color:#ffd5d8}
+.permission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+.permission-option{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0e141e}
+.permission-option input{width:auto;flex:0 0 auto}
+.f3gz-dialog-backdrop{position:fixed;inset:0;z-index:10000;background:#05070bdc;backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px}
+.f3gz-dialog{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 25px 90px #000b}
+.f3gz-dialog h3{margin:0 0 9px}.f3gz-dialog p{color:var(--muted);line-height:1.5}.f3gz-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.rank-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.rank-pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
+@media(max-width:480px){.rank-row{align-items:flex-start;flex-direction:column}.f3gz-dialog-actions button{flex:1}}
+
+
+/* MEMBER PROFILES */
+.online-user{cursor:pointer;transition:border-color .15s,transform .15s}.online-user:hover{border-color:var(--accent);transform:translateY(-1px)}.online-user-name{color:var(--text)}.profile-modal{position:fixed;inset:0;z-index:70;background:#05070bdc;display:grid;place-items:center;padding:14px}.profile-card{width:min(560px,100%);max-height:90svh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 25px 90px #000b}.profile-banner{height:130px;background:linear-gradient(135deg,#263e60,#121a27);background-size:cover;background-position:center}.profile-content{padding:18px}.profile-avatar{width:86px;height:86px;border-radius:50%;object-fit:cover;background:#263144;border:4px solid var(--panel);margin-top:-58px;position:relative}.profile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.profile-bio{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);margin:10px 0 16px}.profile-close{float:right;margin:10px}.profile-editor{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+
+
+
+
+.directory-switch{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.directory-switch button{display:flex;align-items:center;gap:8px}.directory-switch svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.directory-switch .host-external-btn{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit;text-decoration:none}.directory-switch .host-external-btn:hover{border-color:var(--accent);color:var(--accent)}
+.admin-sort-hint{font-size:12px;color:var(--muted);margin:0 0 12px}.admin-sort-item{cursor:grab}.admin-sort-item.dragging{opacity:.45;border-style:dashed}
+
+
+
+/* F3GZ themes */
+body[data-theme="red"]{--bg:#0b0e14;--panel:#141b27;--panel2:#1c2737;--line:#343b49;--text:#f4f7fc;--muted:#9eabc0;--accent:#e34b55}
+body[data-theme="blue"]{--bg:#081321;--panel:#102238;--panel2:#19314d;--line:#294766;--text:#eef6ff;--muted:#9eb5ce;--accent:#55aaff}
+body[data-theme="purple"]{--bg:#110d1b;--panel:#1d1630;--panel2:#2a2042;--line:#45345f;--text:#f7f0ff;--muted:#b9a9d0;--accent:#b58aff}
+body[data-theme="green"]{--bg:#091510;--panel:#12231b;--panel2:#1b3428;--line:#315342;--text:#effaf2;--muted:#a5c2ae;--accent:#52d18a}
+body[data-theme="orange"]{--bg:#191109;--panel:#281b11;--panel2:#3a2718;--line:#60432b;--text:#fff5e9;--muted:#cbb49b;--accent:#ff9b45}
+body[data-theme="black"]{--bg:#050505;--panel:#101010;--panel2:#1b1b1b;--line:#343434;--text:#f5f5f5;--muted:#a8a8a8;--accent:#f0f0f0}
+
+
+
+
+/* F3GZ VICE CITY — cinematic Miami-inspired 4K theme */
+body[data-theme="vicecity"]{
+  --bg:#100d1c;--panel:rgba(17,14,29,.84);--panel2:rgba(35,24,45,.88);
+  --line:rgba(255,133,183,.25);--text:#fff5f8;--muted:#d2b8c7;--accent:#ff65a8;
+  background-color:#100d1c!important;
+  background-image:linear-gradient(180deg,rgba(8,9,20,.35) 0%,rgba(12,9,22,.70) 42%,rgba(10,9,20,.94) 100%),url("https://images.unsplash.com/photo-1535593063927-5c40dee9cb83?auto=format&fit=crop&fm=jpg&q=90&w=3840")!important;
+  background-position:center top;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;
+}
+body[data-theme="vicecity"] header{
+  background:linear-gradient(100deg,rgba(12,10,23,.88),rgba(34,16,39,.78));
+  border-bottom-color:rgba(255,117,177,.32);backdrop-filter:blur(18px) saturate(145%);
+}
+body[data-theme="vicecity"] .hero h1{
+  text-shadow:0 3px 26px rgba(255,76,153,.42),0 2px 5px #000;
+  letter-spacing:-.045em;
+}
+body[data-theme="vicecity"] .hero p{color:#f3d6e4;text-shadow:0 2px 8px #000}
+body[data-theme="vicecity"] .card,
+body[data-theme="vicecity"] .panel,
+body[data-theme="vicecity"] .notice,
+body[data-theme="vicecity"] .f3gz-settings-panel,
+body[data-theme="vicecity"] .account-card{
+  background:linear-gradient(145deg,rgba(30,20,39,.88),rgba(13,13,27,.86));
+  border-color:rgba(255,130,184,.25);
+  box-shadow:0 18px 48px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(16px) saturate(135%);
+}
+body[data-theme="vicecity"] .card:hover{
+  border-color:rgba(255,104,171,.72);
+  box-shadow:0 20px 55px rgba(255,62,147,.15),0 16px 35px #0007;
+}
+body[data-theme="vicecity"] .badge{
+  color:#ffe4f0;background:rgba(211,68,139,.22);
+  border:1px solid rgba(255,126,184,.22);
+}
+body[data-theme="vicecity"] button.primary{
+  background:linear-gradient(115deg,#ff5da2,#ff9c83);color:#210b1a;
+  box-shadow:0 8px 24px rgba(255,83,159,.25);
+}
+body[data-theme="vicecity"] input,
+body[data-theme="vicecity"] textarea,
+body[data-theme="vicecity"] select{
+  background:rgba(10,10,23,.78);border-color:rgba(255,131,184,.25);
+}
+body[data-theme="vicecity"] footer{background:rgba(10,9,20,.55);border-color:rgba(255,131,184,.2)}
+@media(max-width:700px){
+  body[data-theme="vicecity"]{
+    background-image:linear-gradient(180deg,rgba(8,9,20,.38),rgba(10,9,20,.94)),url("https://images.unsplash.com/photo-1535593063927-5c40dee9cb83?auto=format&fit=crop&fm=jpg&q=85&w=1800")!important;
+    background-attachment:scroll;background-position:center top;
+  }
+}
+@media(prefers-reduced-motion:reduce){body[data-theme="vicecity"] *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* F3GZ unauthorized-copy warning (kept in the page's existing stylesheet) */
+body.f3gz-locked {
+  min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px;
+  color: #f5f7ff; background:
+    radial-gradient(ellipse at 50% 0%, rgba(239,68,86,.19), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(93,113,255,.10), transparent 45%), #080b12;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+body.f3gz-locked .f3gz-denied-card {
+  width: min(100%, 470px); position: relative; overflow: hidden; padding: 38px 30px 30px;
+  text-align: center; background: linear-gradient(160deg, rgba(25,31,45,.97), rgba(13,17,27,.98));
+  border: 1px solid rgba(255,255,255,.10); border-radius: 25px;
+  box-shadow: 0 28px 90px rgba(0,0,0,.55), 0 0 55px rgba(239,68,86,.09);
+}
+body.f3gz-locked .f3gz-denied-card:before { content:""; position:absolute; inset:0 18% auto; height:1px; background:linear-gradient(90deg,transparent,#ff5367,transparent); }
+body.f3gz-locked .f3gz-badge { width:76px; height:76px; margin:0 auto 22px; display:grid; place-items:center; border-radius:23px; color:#ff6678; font-size:34px; background:rgba(255,77,100,.10); border:1px solid rgba(255,91,112,.28); box-shadow:0 0 35px rgba(255,77,100,.12); }
+body.f3gz-locked .f3gz-eyebrow { color:#ff8290; font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; }
+body.f3gz-locked .f3gz-denied-card h1 { margin:12px 0 10px; color:#f5f7ff; font-size:clamp(25px,6vw,34px); line-height:1.12; letter-spacing:-.045em; }
+body.f3gz-locked .f3gz-denied-card p { margin:0 auto; max-width:340px; color:#aab3c5; font-size:14px; line-height:1.7; }
+body.f3gz-locked .f3gz-rule { height:1px; margin:26px 0 20px; background:rgba(255,255,255,.08); }
+body.f3gz-locked .f3gz-status { display:inline-flex; align-items:center; gap:8px; color:#ff9aa5; font-size:12px; font-weight:700; letter-spacing:.04em; }
+body.f3gz-locked .f3gz-dot { width:7px; height:7px; border-radius:50%; background:#ff5367; box-shadow:0 0 12px #ff5367; }
+body.f3gz-locked .f3gz-brand { margin-top:25px; color:#667187; font-size:11px; font-weight:800; letter-spacing:.2em; }
+@media (max-width:420px) { body.f3gz-locked .f3gz-denied-card { padding:32px 22px 25px; border-radius:21px; } }
+
+
+/* F3GZ ADMIN USER MANAGER */
+.admin-user-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;margin:9px 0;border:1px solid var(--line,#303b4d);border-radius:13px;background:rgba(255,255,255,.025)}
+.admin-user-main{min-width:0;display:flex;align-items:center;gap:11px}
+.admin-user-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#29364a;flex:0 0 auto}
+.admin-user-meta{min-width:0}.admin-user-meta strong{display:block;overflow-wrap:anywhere}.admin-user-meta small{display:block;color:var(--muted);margin-top:3px}
+.admin-user-actions{display:flex;gap:7px;flex-wrap:wrap;flex:0 0 auto}
+.admin-user-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.admin-user-detail{padding:12px;border:1px solid var(--line,#303b4d);border-radius:11px;min-width:0}
+.admin-user-detail small{display:block;color:var(--muted);margin-bottom:5px}.admin-user-detail strong{overflow-wrap:anywhere}
+@media(max-width:560px){.admin-user-row{align-items:flex-start;flex-direction:column}.admin-user-actions{width:100%}.admin-user-actions button{flex:1}.admin-user-detail-grid{grid-template-columns:1fr}}
+
+
+/* F3GZ NEXT-GEN AUTH + FEATURE LAYER */
+#accountGate{z-index:1000;background:radial-gradient(ellipse at 15% 15%,#e34b5528,transparent 38%),radial-gradient(ellipse at 85% 80%,#547fc522,transparent 38%),#070a10;backdrop-filter:blur(18px);padding:20px;overflow:auto}
+#accountGate .account-card{width:min(480px,100%);padding:clamp(24px,6vw,38px);border-radius:25px;background:linear-gradient(155deg,#192231f5,#0e141ef7);border:1px solid #465267;box-shadow:0 30px 100px #000b;animation:authRise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes authRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.auth-brand-mark{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#ff6872,#a92534);box-shadow:0 10px 30px #e34b5540;font:900 25px Manrope;margin-bottom:20px}
+.auth-eyebrow{color:#ff9da4;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+#accountGate h2{font:800 clamp(27px,6vw,34px) Manrope;margin:8px 0}
+#accountGate .auth-sub{color:#aeb9ca;line-height:1.6;margin:0 0 20px;font-size:14px}
+#accountGate input{height:49px;margin:6px 0;background:#0a1019;border-radius:12px}
+#accountGate .wide{height:49px;border-radius:12px;margin-top:12px}
+.auth-switch{display:flex;gap:8px;padding:5px;border:1px solid #344154;border-radius:13px;background:#0b111b;margin:18px 0}
+.auth-switch button{flex:1;border:0;background:transparent;color:#aeb9ca}.auth-switch button.active{background:#e34b55;color:white;box-shadow:0 5px 16px #e34b5533}
+.auth-foot{margin-top:18px;text-align:center;color:#8794a8;font-size:11px}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.auth-grid>*{min-width:0}
+#f3gzLoader{position:fixed;inset:0;z-index:900;background:#090d15;display:grid;place-items:center;transition:opacity .35s,visibility .35s}#f3gzLoader.done{opacity:0;visibility:hidden;pointer-events:none}.loader-core{text-align:center}.loader-logo{font:900 28px Manrope;letter-spacing:-.06em}.loader-logo span{color:#e34b55}.loader-orbit{width:52px;height:52px;border:3px solid #303b4d;border-top-color:#e34b55;border-radius:50%;margin:18px auto;animation:loaderSpin .8s linear infinite}@keyframes loaderSpin{to{transform:rotate(360deg)}}
+#f3gzKickScreen,#f3gzMaintenance{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#e34b5530,transparent 55%),#070a10}.kick-card,.maintenance-card{width:min(480px,100%);text-align:center;padding:35px 25px;border:1px solid #75404a;border-radius:24px;background:linear-gradient(150deg,#1b202c,#10151f);box-shadow:0 25px 90px #000a}.kick-icon{font-size:46px;animation:kickPulse 1.1s ease-in-out infinite}.kick-timer{font:900 clamp(42px,12vw,64px) Manrope;color:#ff8f98;margin:12px}.kick-progress{height:7px;background:#303746;border-radius:20px;overflow:hidden}.kick-progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e34b55,#ff9da4);transform-origin:left;animation:kickDrain linear forwards}@keyframes kickPulse{50%{transform:scale(1.08)}}@keyframes kickDrain{to{transform:scaleX(0)}}
+.trending-panel{padding:17px;border:1px solid #6c424b;border-radius:17px;background:linear-gradient(110deg,#261a24,#151b27);margin:14px 0 20px}.trending-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}.trending-head h2{font-size:19px;margin:0}.trending-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}.trending-item{padding:11px;border:1px solid #523640;background:#171b26;border-radius:12px;min-width:0}.trending-item strong{display:block;overflow-wrap:anywhere}.verified-badge{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:3px 7px;border-radius:20px;background:#173b37;color:#78e6ce;font-size:10px;font-weight:900;vertical-align:middle}.site-detail-backdrop{position:fixed;inset:0;z-index:80;background:#05070bdd;display:grid;place-items:center;padding:14px}.site-detail-card{width:min(620px,100%);max-height:90svh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 25px 90px #000b}.site-detail-cover{height:190px;background:#202b3b;overflow:hidden}.site-detail-cover img{width:100%;height:100%;object-fit:cover}.site-detail-content{padding:20px}.site-detail-content h2{overflow-wrap:anywhere}.site-detail-content p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;color:var(--muted)}
+@media(max-width:480px){.auth-grid{grid-template-columns:1fr}.kick-card,.maintenance-card{padding:28px 19px}}
+
+
+/* F3GZ AUTH GATE — hide the app until Firebase confirms an authenticated session */
+html.auth-locked, body.auth-locked{
+  height:100%;
+  min-height:100%;
+  overflow:hidden!important;
+  overscroll-behavior:none;
+}
+body.auth-locked>header,
+body.auth-locked>main,
+body.auth-locked>footer{
+  visibility:hidden!important;
+  pointer-events:none!important;
+  user-select:none!important;
+}
+body.auth-locked .account-backdrop{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  z-index:10000!important;
+  align-items:center;
+}
+body.auth-locked .account-card{
+  max-height:calc(100dvh - 36px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+
+
+/* F3GZ DISCOVERY REFRESH — Plus Jakarta Sans, theme-aware cards and details */
+body{font-family:"Plus Jakarta Sans","DM Sans",system-ui,sans-serif;letter-spacing:-.018em}
+h1,h2,h3,.logo,.hero-title{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.045em}
+button,input,textarea,select{font-family:"Plus Jakarta Sans","DM Sans",sans-serif}
+.hero-title{font-weight:800}
+.trending-panel{border-color:color-mix(in srgb,var(--accent) 34%,var(--line));background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 13%,var(--panel)),var(--panel));box-shadow:0 14px 36px #0002}
+.trending-item{border-color:var(--line);background:color-mix(in srgb,var(--panel2) 78%,transparent);transition:transform .2s,border-color .2s,background .2s}
+.trending-item:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--panel2)}
+.trending-item button{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.trending-item button:hover{border-color:var(--accent)}
+.verified-badge{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,#20b981 15%,var(--panel2));color:#36d6a0;font-size:9px;font-weight:850;letter-spacing:.07em;vertical-align:middle}
+.verified-badge svg{width:14px;height:14px;flex:0 0 14px;fill:currentColor}
+.verified-badge .verified-check{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.grid{gap:17px}
+.card{border-radius:19px;border-color:var(--line);background:var(--panel);box-shadow:0 10px 28px #00000012;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 18px 40px #00000025}
+.thumb{height:145px;position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 24%,var(--panel2)),var(--panel2));color:var(--accent)}
+.cardbody{padding:16px}
+.card h3{font-size:19px;font-weight:800;line-height:1.25}
+.cardbody>p{font-size:13px;line-height:1.65}
+.badge{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:700}
+.card-actions button{border-radius:12px;font-weight:750}
+.site-detail-backdrop{padding:18px;background:rgba(3,6,11,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:detailFade .18s ease-out}
+.site-detail-card{position:relative;width:min(680px,100%);max-height:min(91svh,900px);border-radius:25px;border-color:color-mix(in srgb,var(--accent) 24%,var(--line));overflow:auto;overscroll-behavior:contain;animation:detailRise .24s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 100px #000b}
+.site-detail-cover{height:clamp(170px,34vw,245px);position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,var(--panel2)),var(--panel2))}
+.site-detail-cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.48));pointer-events:none}
+.site-detail-cover img{display:block}
+.verified-cover-badge{position:absolute;z-index:2;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(10,18,27,.78);color:#42dca8;font-size:10px;font-weight:900;letter-spacing:.08em;backdrop-filter:blur(10px);box-shadow:0 5px 18px #0004}
+.verified-cover-badge svg{width:15px;height:15px;fill:currentColor}
+.verified-cover-badge .verified-check{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.thumb .verified-cover-badge{top:10px;left:10px;padding:6px 9px;font-size:9px}
+.verified-icon{display:inline-flex;vertical-align:-.13em;margin-left:5px;color:#36d6a0}
+.verified-icon svg{display:block;width:17px;height:17px;fill:currentColor}
+.verified-icon .verified-check{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.site-detail-close{position:absolute;z-index:4;top:14px;right:14px;width:43px;height:43px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(8,12,19,.72);border:1px solid rgba(255,255,255,.26);color:#fff;backdrop-filter:blur(12px);box-shadow:0 6px 22px #0005;transition:transform .18s,background .18s}
+.site-detail-close:hover{transform:rotate(90deg);background:var(--accent);border-color:transparent}
+.site-detail-close svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.site-detail-content{padding:clamp(19px,4vw,30px)}
+.site-detail-identity{padding-right:38px}
+.site-detail-content h2{font-size:clamp(25px,5vw,34px);font-weight:850;line-height:1.15;margin:12px 0 10px}
+.site-detail-content p{font-size:14px;line-height:1.8;color:var(--muted)}
+.site-detail-content .row button{min-height:48px;border-radius:13px;font-weight:800}
+.site-detail-content .row button.primary{background:var(--accent);color:#fff}
+@keyframes detailFade{from{opacity:0}to{opacity:1}}
+@keyframes detailRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:560px){.trending-grid{grid-template-columns:1fr}.site-detail-backdrop{padding:10px}.site-detail-card{border-radius:20px;max-height:94svh}.site-detail-cover{height:180px}.site-detail-content{padding:19px}.card:hover{transform:none}}
+
+.cover-adjust-panel{margin:16px 0;padding:14px;background:#0e141e;border:1px solid var(--line);border-radius:14px}.cover-adjust-preview{width:min(100%,280px);height:155px;margin:0 auto;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:repeating-conic-gradient(#1b2635 0% 25%,#111a27 0% 50%) 50%/18px 18px;color:var(--muted)}.cover-adjust-preview img{width:100%;height:100%;display:block}.cover-adjust-panel input[type=range]{padding:0;accent-color:var(--accent)}.cover-adjust-panel .row>*{min-width:0}.cover-adjust-panel .field{margin:8px 0}.cover-adjust-panel h3{margin-bottom:5px}
+/* Keep per-listing description colors active on every card finish. */
+.card.card-style-metallic .cardbody>p{color:var(--card-description-color)!important}
+/* F3GZ Jailbreaks directory — image-free pressable firmware cards */
+.jailbreak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:15px;margin:12px 0 22px}
+.jailbreak-card{display:flex;flex-direction:column;min-height:190px;padding:19px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--panel),#101722);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;box-shadow:0 8px 24px #0002}
+.jailbreak-card:hover,.jailbreak-card:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 32px #0004;outline:none}
+.jailbreak-card-top,.jailbreak-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jailbreak-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,var(--panel2));color:var(--accent)}
+.jailbreak-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jailbreak-status{font-size:10px;font-weight:850;letter-spacing:.12em;color:#6ee7a4}
+.jailbreak-card h2{margin:18px 0 6px;font-size:21px}
+.jailbreak-card p{margin:0 0 18px;color:var(--muted);line-height:1.5}
+.jailbreak-card-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.jailbreak-back{margin:0 0 16px}
+
+/* F3GZ RADIO — compact menu control */
+#f3gzRadioAudio{display:none}
+
+/* F3GZ CHRISTMAS MODE — lightweight seasonal layer */
+header{position:sticky}
+header:before{content:none}
+#f3gzChristmasLights{position:fixed;left:0;right:0;top:0;height:28px;z-index:26;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;padding:0 10px;overflow:hidden}
+#f3gzChristmasLights:before{content:"";position:absolute;left:-2%;right:-2%;top:-17px;height:32px;border:2px solid #18251d;border-color:#26352b transparent transparent;border-radius:50%;filter:drop-shadow(0 1px 1px #0008)}
+#f3gzChristmasLights i{position:relative;display:block;flex:0 0 9px;width:9px;height:13px;margin-top:7px;border-radius:45% 45% 50% 50%;background:#e33b45;box-shadow:0 0 8px currentColor,0 0 15px currentColor;animation:f3gzBulbGlow 1.8s ease-in-out infinite alternate}
+#f3gzChristmasLights i:before{content:"";position:absolute;width:5px;height:4px;left:2px;top:-3px;border-radius:2px 2px 0 0;background:#26352b}
+#f3gzChristmasLights i:nth-child(4n+1){background:#f3d46a;color:#f3d46a;animation-delay:-.4s}
+#f3gzChristmasLights i:nth-child(4n+2){background:#e8414e;color:#e8414e;animation-delay:-1s}
+#f3gzChristmasLights i:nth-child(4n+3){background:#50d58a;color:#50d58a;animation-delay:-.7s}
+#f3gzChristmasLights i:nth-child(4n){background:#6bbcff;color:#6bbcff;animation-delay:-1.4s}
+@keyframes f3gzBulbGlow{from{opacity:.58;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
+.card:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:.52;background-image:radial-gradient(circle,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle,#dff4ff 0 1px,transparent 1.7px);background-size:53px 67px,89px 103px;background-position:0 0,31px 22px;animation:f3gzCardSnow 9s linear infinite}
+@keyframes f3gzCardSnow{to{background-position:22px 120px,-24px 150px}}
+@media(prefers-reduced-motion:reduce){#f3gzChristmasLights i,.card:after{animation:none}}
+.logo{position:relative}
+.logo:after{content:"🎅";position:absolute;right:-9px;top:-13px;font-size:22px;line-height:1;filter:drop-shadow(0 2px 5px #0008);transform:rotate(12deg);pointer-events:none}
+.nav-menu-toggle:after{content:"🎄";font-size:15px;margin-left:1px}
+.hero-modern{border-color:color-mix(in srgb,var(--accent) 32%,#2b9a68 30%);background:radial-gradient(ellipse at 85% 8%,rgba(43,154,104,.14),transparent 40%),radial-gradient(ellipse at 5% 95%,rgba(217,54,69,.13),transparent 42%),linear-gradient(135deg,#171d2a 0%,#101620 55%,#17131b 100%)}
+.card,.panel,.notice{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#f3gzChristmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:18;pointer-events:none}
+#f3gzNewYearFireworks{position:fixed;inset:0;width:100%;height:100%;z-index:17;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#f3gzChristmasSnow{display:none}}
+
+
+/* F3GZ CHRISTMAS BUTTON + GLITCH LOGO */
+.logo:after{content:none!important}
+.logo svg{transform-origin:left center;animation:f3gzLogoGlitch 7s infinite;filter:drop-shadow(2px 0 rgba(255,45,75,.45)) drop-shadow(-2px 0 rgba(0,220,255,.35))}
+.logo .f3gz-logo-shadow{fill:#54a9ff}
+.logo .f3gz-logo-text{fill:#54a9ff;stroke:#08111f;stroke-width:2.2px}
+@keyframes f3gzLogoGlitch{
+  0%,91%,93%,95%,100%{transform:translate(0,0) skewX(0);filter:drop-shadow(2px 0 rgba(255,45,75,.35)) drop-shadow(-2px 0 rgba(0,220,255,.3))}
+  91.5%{transform:translate(2px,-1px) skewX(-2deg);filter:drop-shadow(4px 0 #ff3158) drop-shadow(-4px 0 #00eaff)}
+  92%{transform:translate(-2px,1px) skewX(2deg)}
+  92.5%{transform:translate(1px,0) skewX(-1deg)}
+  94%{transform:translate(-1px,0) skewX(1deg);filter:drop-shadow(3px 0 #ff3158) drop-shadow(-3px 0 #00eaff)}
+}
+.nav-menu-toggle{
+ position:relative;isolation:isolate;overflow:visible;
+ min-height:54px;padding:13px 20px 12px;border:1px solid #4c0300;border-radius:15px;
+ color:#fff;font-weight:800;letter-spacing:.01em;text-shadow:0 1px 2px #000c;
+ background:linear-gradient(180deg,#b83b30 0%,#7c1715 58%,#510b0b 100%);
+ box-shadow:inset 1px 1px 0 #ffffff45,inset 0 0 7px #d94b3b,inset 0 25px 32px -20px #f16b54,0 5px 14px #0008;
+ transition:background .25s,box-shadow .25s,transform .15s;
+}
+.nav-menu-toggle:before{
+ content:"";position:absolute;left:-3px;right:-2px;top:-8px;height:19px;z-index:-1;
+ border-radius:15px 15px 8px 8px;
+ background:linear-gradient(180deg,#fff 0%,#e8f5ff 48%,#a9d8ed 100%);
+ clip-path:polygon(0 45%,8% 25%,16% 42%,25% 12%,35% 35%,45% 5%,56% 34%,67% 9%,77% 37%,88% 14%,100% 42%,100% 100%,0 100%);
+ filter:drop-shadow(0 2px 2px #0008);
+}
+.nav-menu-toggle:after{content:"";position:absolute;right:12px;top:-12px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:-9px 4px 0 -2px #dcefff,7px 8px 0 -3px #dcefff;opacity:.95;pointer-events:none}
+.nav-menu-toggle:hover{background:linear-gradient(180deg,#d34a3e,#941e1a 60%,#650e0d);border-color:#ff9c87;box-shadow:inset 1px 1px 0 #ffffff55,inset 0 0 9px #ff6b55,0 7px 19px #0009;transform:translateY(-1px)}
+.nav-menu-toggle:active{transform:translateY(1px);box-shadow:inset 0 3px 9px #390706,0 2px 5px #0008}
+.nav-menu-toggle .menu-chevron{font-size:12px}
+@media(prefers-reduced-motion:reduce){.logo svg{animation:none}.nav-menu-toggle{transition:none}}
+@media(max-width:620px){.nav-menu-toggle{min-height:48px;padding:11px 14px}.logo svg{width:min(100%,290px)}}
+
+
+/* F3GZ CHRISTMAS LAYER FIXES */
+header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:30}
+body{padding-top:var(--f3gz-header-height,96px)}
+#f3gzChristmasLights{z-index:19!important}
+#f3gzChristmasSnow{z-index:18!important}
+.card:after{
+ content:""!important;position:absolute;left:0;right:0;top:0;height:13px;z-index:4;
+ border-radius:inherit;pointer-events:none;opacity:1;
+ background:linear-gradient(180deg,#fff 0%,#f4faff 45%,rgba(220,239,255,.88) 72%,rgba(220,239,255,0) 100%);
+ clip-path:polygon(0 0,100% 0,100% 72%,95% 66%,91% 78%,85% 60%,79% 76%,72% 63%,66% 82%,58% 65%,51% 78%,44% 61%,37% 77%,30% 64%,23% 80%,16% 63%,9% 76%,4% 62%,0 73%);
+ filter:drop-shadow(0 2px 2px rgba(190,220,245,.22));
+}
+@media(prefers-reduced-motion:reduce){.card:after{animation:none!important}}
+
+
+/* F3GZ CHRISTMAS VISIBILITY FIX */
+header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:30;overflow:visible}
+#f3gzChristmasLights{position:absolute!important;left:0;right:0;top:0;height:28px;z-index:1!important;pointer-events:none}
+header .logo,header nav{position:relative;z-index:2}
+.card:after{content:none!important;display:none!important}
+
+
+/* F3GZ FIXED HEADER + CHRISTMAS LOADING SCREEN */
+header{position:fixed!important;inset:0 0 auto 0!important;width:100%!important;z-index:1000!important;transform:none!important}
+body{padding-top:var(--f3gz-header-height,96px)!important}
+#f3gzChristmasLoading{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#123d72 0%,#08234a 48%,#06152d 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease;font-family:system-ui,sans-serif}
+#f3gzChristmasLoading.is-done{opacity:0;visibility:hidden;pointer-events:none}
+#f3gzChristmasLoading .load-box{width:min(86vw,390px);text-align:center;padding:24px}
+#f3gzChristmasLoading .load-brand{font-size:clamp(32px,8vw,48px);font-weight:900;letter-spacing:-2px;text-shadow:3px 0 #ff345b,-3px 0 #35d8ff}
+#f3gzChristmasLoading .load-caption{margin:10px 0 24px;color:#d8eaff;font-size:14px;letter-spacing:.08em}
+#f3gzChristmasLoading .load-track{height:20px;padding:4px;border-radius:20px;background:#00132d;box-shadow:inset 0 3px 7px #0009,0 1px 0 #ffffff30}
+#f3gzChristmasLoading .load-fill{height:100%;width:0;border-radius:15px;background:repeating-linear-gradient(135deg,#c30031 0 12px,#fff 12px 23px,#c30031 23px 25px,#fff 25px 27px);background-size:52px 100%;animation:f3gzCandyStripe 1.3s linear infinite;transition:width .22s ease}
+#f3gzChristmasLoading .load-percent{margin-top:12px;font-size:13px;color:#e7f2ff;font-variant-numeric:tabular-nums}
+@keyframes f3gzCandyStripe{to{background-position:52px 0}}
+@media(prefers-reduced-motion:reduce){#f3gzChristmasLoading,#f3gzChristmasLoading .load-fill{transition:none;animation:none}}
+
+
+/* F3GZ FIX — keep the complete top navigation/header pinned while the directory scrolls */
+html{scroll-padding-top:var(--f3gz-header-height,110px)}
+body{padding-top:var(--f3gz-header-height,110px)!important}
+body>header{
+  position:fixed!important;
+  top:0!important;
+  right:0!important;
+  left:0!important;
+  width:100%!important;
+  z-index:10000!important;
+  transform:translate3d(0,0,0)!important;
+  margin:0!important;
+}
+body>header #f3gzChristmasLights{
+  position:absolute!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  z-index:1!important;
+}
+body>header>.logo,body>header>nav{position:relative;z-index:2}
+
+/* -- f3gz project -- compact, pinned header */
+header{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  margin:0!important;
+  transform:none!important;
+  z-index:10000!important;
+  display:flex!important;
+  align-items:center!important;
+}
+@media(max-width:620px){
+  header{
+    min-height:52px!important;
+    height:auto!important;
+    padding:5px 10px!important;
+    gap:8px!important;
+    flex-wrap:nowrap!important;
+    justify-content:space-between!important;
+  }
+  header .logo{
+    flex:1 1 0!important;
+    width:auto!important;
+    max-width:190px!important;
+    min-width:0!important;
+    line-height:0!important;
+  }
+  header .logo svg{
+    display:block!important;
+    width:100%!important;
+    max-width:190px!important;
+    height:auto!important;
+    max-height:30px!important;
+  }
+  header nav{
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+  }
+  header .nav-menu-toggle{
+    min-height:38px!important;
+    padding:7px 10px!important;
+    gap:6px!important;
+    border-radius:11px!important;
+    font-size:12px!important;
+    white-space:nowrap!important;
+  }
+  header #f3gzChristmasLights{height:19px!important}
+}
+@media(max-width:360px){
+  header .logo{max-width:155px!important}
+  header .logo svg{max-width:155px!important}
+  header .nav-menu-toggle{padding:7px 8px!important;font-size:11px!important}
+}
+
+#themeToggle{display:none!important}#f3gzSettingsButton{display:inline-grid;place-items:center;width:42px;height:42px;padding:9px;flex:0 0 42px;margin-right:14px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:13px}#f3gzSettingsButton svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}body[data-theme="gold"]{--bg:#090806;--panel:#17130d;--panel2:#282014;--line:#66502a;--text:#fff7e6;--muted:#c5b58f;--accent:#e7b84f}body[data-theme="diamond"]{--bg:#090712;--panel:#171326;--panel2:#241b38;--line:#59447b;--text:#f8efff;--muted:#bca9d4;--accent:#c78cff}body[data-theme="ocean"]{--bg:#06131d;--panel:#0c2433;--panel2:#12364b;--line:#1f5a75;--text:#e8faff;--muted:#9fc6d5;--accent:#35c7ed}body[data-theme="emerald"]{--bg:#06140f;--panel:#10251b;--panel2:#183b2b;--line:#2c694b;--text:#edfff4;--muted:#a5cbb4;--accent:#54d995}body[data-theme="venetian"]{--bg:#17090b;--panel:#2a1216;--panel2:#401b22;--line:#71313b;--text:#fff0f0;--muted:#d0a6aa;--accent:#e65b66}body[data-theme="forest"]{--bg:#10140e;--panel:#1c261a;--panel2:#293823;--line:#526746;--text:#f2f5e9;--muted:#bac5a8;--accent:#b9c879}body[data-theme="midnight"]{--bg:#080a13;--panel:#111625;--panel2:#1b2438;--line:#354665;--text:#f0f4ff;--muted:#a6b4d0;--accent:#829cff}body[data-theme="rose"]{--bg:#160d13;--panel:#281923;--panel2:#3b2332;--line:#75465f;--text:#fff1f7;--muted:#d4afc0;--accent:#e99abc}body[data-theme="arctic"]{--bg:#0b151b;--panel:#172832;--panel2:#243d49;--line:#557987;--text:#f0fcff;--muted:#b4d0d9;--accent:#9ceaff}body[data-theme="sunset"]{--bg:#1a0d17;--panel:#2b1727;--panel2:#472337;--line:#85435a;--text:#fff1e9;--muted:#d9b0a2;--accent:#ff9869}body[data-theme="halloween"]{--bg:#130b08;--panel:#24160e;--panel2:#382111;--line:#74451e;--text:#fff3df;--muted:#d4b18a;--accent:#ff8a24}body[data-theme="whatsapp"]{--bg:#07130f;--panel:#10231b;--panel2:#18372a;--line:#32664d;--text:#effff5;--muted:#a9cbb7;--accent:#20c985}body[data-theme="lavender"]{--bg:#130f1d;--panel:#211b31;--panel2:#302746;--line:#65538b;--text:#f8f1ff;--muted:#c5b5dc;--accent:#c4a1ff}body[data-theme="crimson"]{--bg:#16080c;--panel:#2a1018;--panel2:#411723;--line:#792b40;--text:#fff0f3;--muted:#d2a3ad;--accent:#ff456b}body[data-theme="cody"]{--bg:#090e12;--panel:#151f25;--panel2:#20313a;--line:#3c6572;--text:#effcff;--muted:#a9c4cc;--accent:#13b9d8}#allSites,.all-channels-btn{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}#favoriteSites,.favorites-icon,.fav-btn{color:var(--accent)!important;border-color:var(--line)!important}.nav-menu-toggle,.nav-menu,.nav-menu>button{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}.f3gz-settings-backdrop{position:fixed;inset:0;z-index:150;display:none;place-items:center;padding:12px;background:#02040bdc;backdrop-filter:blur(12px)}.f3gz-settings-backdrop.open{display:grid}.f3gz-settings-panel{width:min(980px,100%);max-height:91svh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;color:var(--text)}.f3gz-settings-head{display:flex;align-items:center;justify-content:space-between}.f3gz-settings-head h2{margin:0}.f3gz-settings-head p{margin:4px 0;color:var(--muted);font-size:13px}.f3gz-settings-tabs{display:flex;gap:8px;overflow:auto;padding:12px 0;border-bottom:1px solid var(--line)}.f3gz-settings-tabs button{white-space:nowrap}.f3gz-settings-tabs .active{background:var(--accent);color:#111}.f3gz-theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:14px}.f3gz-theme-tile{display:block;padding:7px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:15px}.f3gz-theme-tile.selected{border:2px solid var(--accent);padding:6px}.f3gz-theme-preview{height:128px;border-radius:10px;overflow:hidden;background:var(--pbg);color:var(--pfg);border:1px solid var(--pacc)}.f3gz-preview-top{height:23px;padding:4px 8px;display:flex;justify-content:space-between;background:color-mix(in srgb,var(--pacc) 20%,var(--pbg));font-size:10px;font-weight:800}.f3gz-preview-top i{width:30px;height:4px;background:var(--pacc);border-radius:5px}.f3gz-preview-body{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}.f3gz-preview-card{height:77px;border-radius:7px;overflow:hidden;background:var(--ppanel);border:1px solid var(--pacc)}.f3gz-preview-cover{height:42px;background:linear-gradient(135deg,var(--pacc),var(--pbg))}.f3gz-preview-lines{padding:5px;display:grid;gap:4px}.f3gz-preview-lines i{height:3px;border-radius:4px;background:var(--pfg);opacity:.7}.f3gz-preview-lines i:last-child{width:55%;background:var(--pacc);opacity:1}.f3gz-theme-meta{display:flex;justify-content:space-between;padding:8px 3px 2px;font-size:13px;font-weight:750}.f3gz-theme-meta small{color:var(--muted)}.f3gz-settings-section{padding:15px 0;border-top:1px solid var(--line)}.f3gz-settings-option{display:flex;justify-content:space-between;align-items:center;padding:10px 0}.f3gz-settings-option small{display:block;color:var(--muted)}.f3gz-settings-option input{width:20px;height:20px;accent-color:var(--accent)}@media(max-width:650px){.f3gz-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.f3gz-theme-preview{height:112px}.f3gz-settings-panel{padding:13px}}/* Keep festive effects on the page, not on the Menu button. */
+.nav-menu-toggle:before,.nav-menu-toggle:after{content:none!important;display:none!important}
+\n/* F3GZ settings: fixed shell, stable tabs and paged theme previews */\n.f3gz-settings-panel{height:min(88svh,820px)!important;max-height:88svh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;gap:0!important}.f3gz-settings-head,.f3gz-settings-tabs{flex:0 0 auto!important}.f3gz-settings-tabs{gap:9px!important;padding:13px 0!important}.f3gz-settings-tabs button{display:inline-flex!important;align-items:center!important;gap:8px!important}.f3gz-settings-tabs button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.f3gz-settings-tabs .active{color:#fff!important}.f3gz-theme-page{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden}.f3gz-theme-grid{flex:1 1 auto;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px!important;padding:12px 0!important;overflow:hidden}.f3gz-theme-tile{min-height:0;display:flex!important;flex-direction:column;justify-content:space-between;overflow:hidden}.f3gz-theme-preview{height:auto!important;min-height:0;flex:1 1 auto}.f3gz-theme-pagination{display:flex;align-items:center;justify-content:center;gap:18px;flex:0 0 48px;border-top:1px solid var(--line)}.f3gz-theme-pagination button{width:38px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text)}.f3gz-theme-pagination button:disabled{opacity:.35;cursor:not-allowed}.f3gz-theme-pagination svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.f3gz-theme-pagination span{min-width:48px;text-align:center;font-size:13px;font-weight:750;color:var(--muted)}.f3gz-settings-section{flex:1 1 auto;overflow:auto}@media(max-width:620px){.f3gz-settings-backdrop{padding:8px!important}.f3gz-settings-panel{height:86svh!important;max-height:86svh!important;padding:13px!important;border-radius:19px!important}.f3gz-settings-head h2{font-size:21px}.f3gz-settings-head p{font-size:12px}.f3gz-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:8px!important}.f3gz-theme-preview{min-height:0}.f3gz-theme-meta{font-size:12px;padding:6px 2px 1px}.f3gz-settings-tabs button{font-size:13px;padding:9px 10px!important}}@media(max-height:650px){.f3gz-settings-panel{height:92svh!important;max-height:92svh!important}.f3gz-theme-preview{min-height:58px}}\n
+/* Theme-aware admin dashboard and neutral menu button */
+#adminArea{color:var(--text)}
+#adminArea .admin-topbar{background:linear-gradient(120deg,var(--panel2),var(--panel));border:1px solid var(--line);color:var(--text)}
+#adminArea .admin-eyebrow{color:var(--accent)}
+#adminArea .admin-welcome h2,#adminArea .admin-page-head h2,#adminArea h2,#adminArea h3,#adminArea strong{color:var(--text)}
+#adminArea .admin-tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);color:var(--text);box-shadow:none}
+#adminArea .admin-tile:hover{border-color:var(--accent);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 18%,transparent)}
+#adminArea .admin-tile-icon{background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--accent)}
+#adminArea .admin-tile-arrow{color:var(--accent)}
+#adminArea .admin-page-head>button,#adminArea button:not(.danger){border-color:var(--line)}
+#adminArea .panel,#adminArea .item,#adminArea .admin-user-detail{background:var(--panel);border-color:var(--line);color:var(--text)}
+#adminArea label,#adminArea .small,#adminArea .muted,#adminArea p{color:var(--muted)}
+#adminArea input,#adminArea textarea,#adminArea select{background:var(--panel2);color:var(--text);border-color:var(--line)}
+.nav-menu-toggle,.nav-menu-toggle:hover,.nav-menu-toggle:focus,.nav-menu-toggle[aria-expanded="true"]{border:1px solid var(--line)!important;outline:0!important;box-shadow:0 8px 24px #0003!important;text-shadow:none!important;filter:none!important}
+.nav-menu-toggle:before,.nav-menu-toggle:after{content:none!important;display:none!important;box-shadow:none!important;filter:none!important}
+
+/* Ensure inactive settings tabs are fully removed from layout. */
+#f3gzTabThemes[hidden],#f3gzTabEffects[hidden],#f3gzTabMusic[hidden]{display:none!important}
+#f3gzTabThemes:not([hidden]){display:flex!important;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden}
+#f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){display:block!important;flex:1 1 auto;min-height:0;overflow:auto}
+
+/* Match the Menu and Settings controls vertically. */
+body>header #navMenuToggle{height:42px!important;min-height:42px!important;box-sizing:border-box!important;padding:0 12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+body>header #f3gzSettingsButton{height:42px!important;min-height:42px!important;width:42px!important;box-sizing:border-box!important;align-self:center!important}
+
+/* Keep every Settings tab the exact same viewport-sized content area. */
+#f3gzTabThemes:not([hidden]),#f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){height:100%!important;max-height:100%!important;min-height:0!important;box-sizing:border-box!important}
+#f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:12px 0!important;border-top:0!important}
+#f3gzTabEffects>h3,#f3gzTabMusic>h3{flex:0 0 auto!important;margin:0 0 12px!important;padding:0!important}
+#f3gzTabEffects .f3gz-settings-option,#f3gzTabMusic .f3gz-settings-option{flex:1 1 auto!important;min-height:0!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;padding:22px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--panel2)!important}
+#f3gzTabThemes:not([hidden]){flex:1 1 auto!important}
+
+/* Lock the settings dialog and every tab to one identical full-size frame. */
+.f3gz-settings-panel{height:88svh!important;min-height:88svh!important;max-height:88svh!important;box-sizing:border-box!important;overflow:hidden!important}
+#f3gzTabThemes:not([hidden]),#f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){height:auto!important;min-height:0!important;max-height:none!important;flex:1 1 0!important;box-sizing:border-box!important}
+#f3gzTabEffects:not([hidden]),#f3gzTabMusic:not([hidden]){display:flex!important;flex-direction:column!important;justify-content:flex-start!important;overflow:hidden!important}
+/* Add breathing room between the separate site-effect cards. */
+#f3gzTabEffects:not([hidden]){gap:14px!important}
+#f3gzTabEffects>h3,#f3gzTabMusic>h3{flex:0 0 auto!important}
+#f3gzTabEffects .f3gz-settings-option,#f3gzTabMusic .f3gz-settings-option{flex:1 1 auto!important;min-height:0!important;width:100%!important}
+@media(max-width:620px){.f3gz-settings-panel{height:86svh!important;min-height:86svh!important;max-height:86svh!important}}
+@media(max-height:650px){.f3gz-settings-panel{height:92svh!important;min-height:92svh!important;max-height:92svh!important}}
+
+.f3gz-youtube-player{width:100%;aspect-ratio:16/9;max-height:170px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{width:100%;height:100%;border:0}.f3gz-track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.f3gz-music-card{display:flex;flex-direction:column;gap:12px}.f3gz-youtube-player{display:block;position:relative;width:100%;height:auto;min-height:150px;aspect-ratio:16/9;max-height:220px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{display:block;width:100%!important;height:100%!important;min-height:150px;border:0}.f3gz-track-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent)}.f3gz-music-card{display:flex;flex-direction:column;gap:12px}.f3gz-youtube-player{display:block;position:relative;width:100%;aspect-ratio:16/9;min-height:160px;max-height:230px;overflow:hidden;border-radius:12px;background:#080b11}.f3gz-youtube-player iframe{display:block;width:100%;height:100%;min-height:160px;border:0}.f3gz-track-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f3gz-track-choice{display:flex;align-items:center;gap:8px;padding:7px;min-width:0;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text)}.f3gz-track-choice img{width:52px;height:38px;object-fit:cover;border-radius:6px}.f3gz-track-choice span{font-size:12px}.f3gz-track-choice.active{border-color:var(--accent)}
+/* Restored current F3GZ music player styles only. */
+/* --- F3GZ music player: scoped CodePen-inspired Web Audio player --- */
+#f3gzCodepenMusic{width:100%;min-width:0}
+#f3gzCodepenMusic .player-block{display:flex;align-self:center;justify-self:center;overflow:hidden;width:100%;max-height:453px;border-radius:28px;font-family:"Manrope","DM Sans",sans-serif;background:#131414}
+#f3gzCodepenMusic .player{position:relative;z-index:1;overflow:hidden;box-sizing:border-box;padding:34px;max-width:625px;width:100%;flex:1 1 625px;background:linear-gradient(-65deg,#0b0b0d,#121213,#313334);border-radius:28px;border:1px solid rgba(255,255,255,.08);color:#fff}
+#f3gzCodepenMusic .player img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#f3gzCodepenMusic .player__settings{display:flex;align-items:center;justify-content:flex-end;gap:18px;min-height:40px}
+#f3gzCodepenMusic .player__playlist-btn,#f3gzCodepenMusic .player__settings-btn{display:flex;align-items:center;justify-content:center;padding:8px;border-radius:50%;background:transparent;cursor:pointer;transition:filter .2s,background .2s}
+#f3gzCodepenMusic .player__playlist-btn.active,#f3gzCodepenMusic .player__settings-btn.active{filter:brightness(0) invert(1)}
+#f3gzCodepenMusic .player__settings-block{display:flex;align-items:center;overflow:hidden;width:0;transition:width .35s}
+#f3gzCodepenMusic .player__settings-btn.active+.player__settings-block{width:auto;max-width:100%;flex:1}
+#f3gzCodepenMusic .player__autoplay-block{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;color:#ddd}
+#f3gzCodepenMusic .player__settings-checkbox{position:relative;display:flex;width:44px;height:22px}
+#f3gzCodepenMusic .player__settings-checkbox input{position:absolute;opacity:0;width:1px;height:1px}
+#f3gzCodepenMusic .player__settings-switch{position:absolute;inset:0;border-radius:24px;background:#676767;cursor:pointer;transition:.3s}
+#f3gzCodepenMusic .player__settings-switch:before{content:"";position:absolute;width:14px;height:14px;left:4px;bottom:4px;border-radius:50%;background:#fff;transition:.3s}
+#f3gzCodepenMusic .player__settings-checkbox input:checked+.player__settings-switch{background:#338e33}
+#f3gzCodepenMusic .player__settings-checkbox input:checked+.player__settings-switch:before{transform:translateX(22px)}
+#f3gzCodepenMusic .player__box{margin-top:12px}
+#f3gzCodepenMusic .player__bars{position:relative;display:flex;align-items:flex-end;gap:4px;width:100%;height:125px;cursor:pointer}
+#f3gzCodepenMusic .player__bar{flex:1 1 0;min-width:2px;min-height:2px;height:0;max-height:125px;background:linear-gradient(to bottom,rgba(255,255,255,.4),rgba(255,255,255,.05));transition:height .15s ease-out,background .4s}
+#f3gzCodepenMusic .player__bar.color{background:linear-gradient(120deg,rgba(59,180,155,.7),rgba(137,58,255,.7) 53%,rgba(253,134,241,.6))}
+#f3gzCodepenMusic .player__audio{display:none}
+#f3gzCodepenMusic .player__info{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:24px}
+#f3gzCodepenMusic .player__music-info{display:flex;flex-direction:column;min-width:0}
+#f3gzCodepenMusic .player__music-author,#f3gzCodepenMusic .player__duration{font-size:12px;line-height:1.5;font-weight:600;color:rgba(255,255,255,.48);text-transform:uppercase}
+#f3gzCodepenMusic .player__music-title{margin:2px 0 0;font-size:clamp(16px,2.4vw,23px);line-height:1.35;font-weight:700;color:#fff;text-transform:uppercase;overflow-wrap:anywhere}
+#f3gzCodepenMusic .player__controller{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+#f3gzCodepenMusic .player__controls{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px)}
+#f3gzCodepenMusic .player__next-btn,#f3gzCodepenMusic .player__prev-btn{display:flex;align-items:center;justify-content:center;padding:5px;border-radius:50%;cursor:pointer;transition:background .2s}
+#f3gzCodepenMusic .player__next-btn.disabled,#f3gzCodepenMusic .player__prev-btn.disabled{opacity:.3;cursor:default;pointer-events:none}
+#f3gzCodepenMusic .player__play-icon,#f3gzCodepenMusic .player__pause-icon,#f3gzCodepenMusic .player__replay-btn img{display:flex;align-items:center;justify-content:center;padding:9px;border-radius:50%;cursor:pointer;transition:background .2s}
+#f3gzCodepenMusic .player__pause-icon.hidden,#f3gzCodepenMusic .player__play-icon.hidden,#f3gzCodepenMusic .player__play-btn.hidden,#f3gzCodepenMusic .player__replay-btn.hidden,#f3gzCodepenMusic .hidden{display:none!important}
+#f3gzCodepenMusic .player__volume-btn{position:relative;flex:0 0 24px;cursor:pointer;padding-right:5px;height:24px}
+#f3gzCodepenMusic .player__volume-icon{position:absolute;inset:0;opacity:1;width:24px!important;height:24px!important;visibility:visible;transition:opacity .2s}
+#f3gzCodepenMusic .player__volume-default.hidden,#f3gzCodepenMusic .player__volume-high.hidden,#f3gzCodepenMusic .player__volume-mute.hidden{opacity:0;visibility:hidden}
+#f3gzCodepenMusic .player__volume-block{position:absolute;overflow:hidden;z-index:10;width:0;bottom:-10px;left:30px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#414143;transition:width .25s}
+#f3gzCodepenMusic .player__volume-btn:hover .player__volume-block,#f3gzCodepenMusic .player__volume-btn:focus-within .player__volume-block{width:150px}
+#f3gzCodepenMusic .player__volume-block input{margin:16px;width:calc(100% - 32px);height:8px;appearance:none;outline:none;border-radius:4px;background:linear-gradient(to right,#fff var(--range,20%),rgba(87,87,87,.46) var(--range,20%));cursor:pointer}
+#f3gzCodepenMusic .player__volume-block input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#fff}
+#f3gzCodepenMusic .player__random-btn{display:flex;align-items:center;justify-content:center;padding:8px;border-radius:50%;background:transparent;cursor:pointer;transition:filter .2s}
+#f3gzCodepenMusic .player__random-btn.active{filter:brightness(0) invert(1)}
+#f3gzCodepenMusic .playlist{width:0;height:100%;overflow:hidden;transition:all .35s}
+#f3gzCodepenMusic .playlist__content{box-sizing:border-box;display:flex;flex-direction:column;height:100%;gap:18px;padding:34px 24px;opacity:0;transition:opacity .2s}
+#f3gzCodepenMusic .player.open-playlist+.playlist,#f3gzCodepenMusic .player.open-playlist+.playlist .playlist__content{width:500px;opacity:1}
+#f3gzCodepenMusic .playlist__top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+#f3gzCodepenMusic .playlist__title{margin:0;font-size:19px;line-height:1.5;font-weight:700;color:#a0a0a0;text-transform:uppercase}
+#f3gzCodepenMusic .playlist__control{position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;cursor:pointer}
+#f3gzCodepenMusic .playlist__content i{position:absolute;width:15px;height:3px;background:#a0a0a0;transition:background .2s}
+#f3gzCodepenMusic .playlist__content i:first-child{transform:rotate(-45deg)}
+#f3gzCodepenMusic .playlist__content i:last-child{transform:rotate(45deg)}
+#f3gzCodepenMusic .playlist__list{display:flex;flex-direction:column;gap:5px;overflow-y:auto;max-height:310px;padding-right:10px}
+#f3gzCodepenMusic .playlist__item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;min-height:34px;border:0;border-radius:7px;background:transparent;cursor:pointer;transition:background .2s;font-family:inherit;text-align:left}
+#f3gzCodepenMusic .playlist__item.current{background:rgba(255,255,255,.08)}
+#f3gzCodepenMusic .playlist__song,#f3gzCodepenMusic .playlist__duration{margin:0;font-size:12px;font-weight:500;line-height:1.4;color:#999}
+#f3gzCodepenMusic .playlist__song-name{color:#eee}
+#f3gzCodepenMusic .playlist__duration{flex:0 0 auto}
+@media(max-width:1280px){
+  #f3gzCodepenMusic .player-block{flex-direction:column;max-height:none}
+  #f3gzCodepenMusic .player{max-width:none;flex:1 1 auto}
+  #f3gzCodepenMusic .player.open-playlist+.playlist,#f3gzCodepenMusic .player.open-playlist+.playlist .playlist__content{width:100%;height:270px;opacity:1}
+  #f3gzCodepenMusic .playlist{width:100%;height:0}
+  #f3gzCodepenMusic .playlist__list{max-height:none}
+}
+@media(max-width:620px){
+  #f3gzCodepenMusic .player{padding:26px 20px 20px}
+  #f3gzCodepenMusic .player__controls{gap:10px}
+  #f3gzCodepenMusic .player__bars{height:95px;gap:3px}
+  #f3gzCodepenMusic .player__controller{gap:8px}
+  #f3gzCodepenMusic .player__volume-btn{width:24px}
+  #f3gzCodepenMusic .playlist__content{padding:20px}
+}
+@media(hover:hover) and (pointer:fine){
+  #f3gzCodepenMusic .playlist__control:hover i{background:#fff}
+  #f3gzCodepenMusic .player__pause-icon:hover,#f3gzCodepenMusic .player__play-icon:hover,#f3gzCodepenMusic .player__replay-icon:hover,#f3gzCodepenMusic .player__random-btn:hover,#f3gzCodepenMusic .player__next-btn:hover,#f3gzCodepenMusic .player__prev-btn:hover{background:rgba(255,255,255,.07)}
+  #f3gzCodepenMusic .player__playlist-btn:hover,#f3gzCodepenMusic .player__settings-btn:hover{filter:brightness(0) invert(1);background:rgba(255,255,255,.06)}
+  #f3gzCodepenMusic .playlist__item:hover{background:rgba(255,255,255,.06)}
+}
+
+
+/* --- Music player color + playlist scrolling refinements --- */
+#f3gzCodepenMusic .player-block{
+  background:#131414;
+  border-radius:40px;
+}
+#f3gzCodepenMusic .player{
+  background:linear-gradient(-65deg,rgba(11,11,13,1),rgba(18,18,19,1),rgba(49,51,52,1));
+  border:1px solid transparent;
+  border-radius:40px;
+  padding:38px;
+}
+#f3gzCodepenMusic .player__playlist-btn.active,
+#f3gzCodepenMusic .player__settings-btn.active,
+#f3gzCodepenMusic .player__random-btn.active{
+  filter:brightness(0) saturate(100%) invert(97%) sepia(100%) saturate(0%) hue-rotate(66deg) brightness(105%) contrast(104%);
+}
+#f3gzCodepenMusic .playlist{
+  min-width:0;
+  min-height:0;
+}
+#f3gzCodepenMusic .playlist__content{
+  min-width:0;
+  min-height:0;
+}
+#f3gzCodepenMusic .playlist__list{
+  min-height:0;
+  flex:1 1 auto;
+  max-height:310px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.18) transparent;
+}
+#f3gzCodepenMusic .playlist__list::-webkit-scrollbar{width:5px}
+#f3gzCodepenMusic .playlist__list::-webkit-scrollbar-track{background:transparent}
+#f3gzCodepenMusic .playlist__list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:8px}
+#f3gzCodepenMusic .playlist__item{flex:0 0 auto;min-height:38px;max-height:none}
+@media(max-width:1280px){
+  #f3gzCodepenMusic .player-block{max-height:none}
+  #f3gzCodepenMusic .playlist{
+    height:0;
+    width:100%;
+    min-height:0;
+    flex:0 0 auto;
+  }
+  #f3gzCodepenMusic .player.open-playlist+.playlist{
+    height:280px;
+    min-height:280px;
+    width:100%;
+    flex:0 0 280px;
+    overflow:hidden;
+  }
+  #f3gzCodepenMusic .player.open-playlist+.playlist .playlist__content{
+    box-sizing:border-box;
+    width:100%;
+    height:280px;
+    min-height:0;
+    padding:22px 24px;
+    opacity:1;
+  }
+  #f3gzCodepenMusic .playlist__list{
+    height:auto;
+    min-height:0;
+    max-height:none;
+    flex:1 1 auto;
+    overflow-y:auto;
+  }
+}
+@media(max-width:620px){
+  #f3gzCodepenMusic .player{padding:28px 20px 22px;border-radius:28px}
+  #f3gzCodepenMusic .player-block{border-radius:28px}
+  #f3gzCodepenMusic .player.open-playlist+.playlist,
+  #f3gzCodepenMusic .player.open-playlist+.playlist .playlist__content{
+    height:250px;
+    min-height:250px;
+  }
+  #f3gzCodepenMusic .player.open-playlist+.playlist{flex-basis:250px}
+  #f3gzCodepenMusic .playlist__content{padding:18px 20px}
+}
+
+/* --- Music player follows the active F3GZ theme --- */
+#f3gzCodepenMusic .player-block{
+  background:var(--panel)!important;
+  border:1px solid var(--line);
+}
+#f3gzCodepenMusic .player{
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--panel) 88%,var(--accent) 12%),
+    var(--panel2) 58%,
+    color-mix(in srgb,var(--panel2) 72%,var(--accent) 28%))!important;
+  border:1px solid var(--line)!important;
+  color:var(--text)!important;
+}
+#f3gzCodepenMusic .player__music-title,
+#f3gzCodepenMusic .player__autoplay-block,
+#f3gzCodepenMusic .playlist__song-name{color:var(--text)!important}
+#f3gzCodepenMusic .player__music-author,
+#f3gzCodepenMusic .player__duration,
+#f3gzCodepenMusic .playlist__title,
+#f3gzCodepenMusic .playlist__song,
+#f3gzCodepenMusic .playlist__duration{color:var(--muted)!important}
+#f3gzCodepenMusic .player__bar{
+  background:linear-gradient(to top,
+    color-mix(in srgb,var(--accent) 25%,transparent),
+    color-mix(in srgb,var(--accent) 65%,var(--text) 35%))!important;
+}
+#f3gzCodepenMusic .player__bar.color{
+  background:linear-gradient(to top,var(--accent),color-mix(in srgb,var(--accent) 45%,var(--text)))!important;
+}
+#f3gzCodepenMusic .player__settings-switch{background:var(--line)!important}
+#f3gzCodepenMusic .player__settings-checkbox input:checked+.player__settings-switch{background:var(--accent)!important}
+#f3gzCodepenMusic .playlist{
+  background:var(--panel2);
+  border-left:1px solid var(--line);
+}
+#f3gzCodepenMusic .playlist__item.current,
+#f3gzCodepenMusic .playlist__item:hover{
+  background:color-mix(in srgb,var(--accent) 16%,var(--panel2))!important;
+}
+#f3gzCodepenMusic .playlist__content i{background:var(--muted)!important}
+#f3gzCodepenMusic .player__playlist-btn.active,
+#f3gzCodepenMusic .player__settings-btn.active,
+#f3gzCodepenMusic .player__random-btn.active{
+  filter:none!important;
+  background:color-mix(in srgb,var(--accent) 18%,transparent)!important;
+}
+#f3gzCodepenMusic .player__bar.color{box-shadow:0 0 8px color-mix(in srgb,var(--accent) 30%,transparent)}
+
+
+
+/* F3GZ DIRECTORY PAGINATION */
+.f3gz-pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin:28px auto 12px;min-height:42px}
+.f3gz-pagination button{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font-weight:700;transition:background .18s,border-color .18s,transform .18s}
+.f3gz-pagination button:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.f3gz-pagination button.active{background:var(--accent);border-color:var(--accent);color:#07111f;box-shadow:0 5px 18px color-mix(in srgb,var(--accent) 25%,transparent)}
+.f3gz-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.f3gz-pagination .f3gz-page-arrow svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.f3gz-pagination{gap:6px;margin-top:22px}.f3gz-pagination button{width:38px;height:38px;border-radius:11px}}
+
+/* F3GZ — keep directory search and favorites controls theme-aware */
+.directory-tools input,
+.directory-tools select{
+  background:var(--panel2)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+.directory-tools input::placeholder{color:var(--muted);opacity:1}
+.directory-tools input:focus,
+.directory-tools select:focus{
+  border-color:var(--accent)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+.directory-tools .favorites-icon{
+  color:var(--accent)!important;
+  background:var(--panel2)!important;
+  border-color:var(--line)!important;
+}
+.directory-tools .favorites-icon:hover{
+  color:var(--accent)!important;
+  background:color-mix(in srgb,var(--accent) 14%,var(--panel2))!important;
+  border-color:var(--accent)!important;
+}
+#favoriteSites.is-active,
+.directory-tools button.is-active#favoriteSites{
+  color:var(--accent)!important;
+  background:color-mix(in srgb,var(--accent) 18%,var(--panel2))!important;
+  border-color:var(--accent)!important;
+}
+
+</style>
+<style>
+/* -- f3gz project -- natural-scroll theme glass header */
+html{scroll-padding-top:0!important}
+body{padding-top:0!important}
+body>header{
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  width:calc(100% - 24px)!important;
+  margin:12px auto 0!important;
+  min-height:66px;
+  padding:10px 16px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line))!important;
+  border-radius:20px!important;
+  background:color-mix(in srgb,var(--panel) 76%,transparent)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(155%);
+  backdrop-filter:blur(20px) saturate(155%);
+  box-shadow:0 12px 36px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  z-index:20!important;
+  transform:none!important;
+  overflow:visible!important;
+}
+body>header .logo,body>header nav{position:relative;z-index:2}
+body>header .nav-menu{z-index:50}
+@media(max-width:620px){
+  body>header{
+    width:calc(100% - 18px)!important;
+    min-height:54px!important;
+    padding:7px 10px!important;
+    margin-top:9px!important;
+    gap:7px!important;
+    border-radius:17px!important;
+  }
+  body>header .logo{flex:1 1 auto!important;min-width:0!important;max-width:190px!important}
+  body>header .logo svg{width:100%!important;max-width:190px!important;max-height:31px!important}
+  body>header nav{flex:0 0 auto!important;width:auto!important}
+  body>header .nav-menu-toggle{min-height:39px!important;padding:7px 10px!important;font-size:12px!important;border-radius:12px!important}
+}
+@media(max-width:360px){
+  body>header .logo{max-width:155px!important}
+  body>header .logo svg{max-width:155px!important}
+  body>header .nav-menu-toggle{padding:7px 8px!important;font-size:11px!important}
+}
+
+/* -- f3gz project -- restore original theme-reactive text logo */
+body>header{min-height:66px!important;padding:8px 16px!important}
+body>header .logo{display:block!important;flex:0 1 280px!important;width:280px!important;max-width:280px!important;min-width:0!important;line-height:0!important}
+body>header .logo svg{display:block!important;width:100%!important;max-width:280px!important;height:auto!important;max-height:44px!important;overflow:visible!important;animation:none!important;filter:none!important;transform:none!important}
+body>header .logo .f3gz-logo-shadow,body>header .logo .f3gz-logo-text{fill:var(--accent)!important;stroke:color-mix(in srgb,var(--accent) 25%,#111)!important}
+body>header .logo svg text{font-family:Manrope,"DM Sans",system-ui,sans-serif!important;font-size:58px!important;font-weight:800!important;letter-spacing:-2px!important}
+@media(max-width:620px){
+ body>header{min-height:54px!important;padding:6px 10px!important}
+ body>header .logo{flex:1 1 auto!important;width:auto!important;max-width:185px!important}
+ body>header .logo svg{width:100%!important;max-width:185px!important;max-height:32px!important}
+}
+@media(max-width:360px){
+ body>header .logo{max-width:150px!important}
+ body>header .logo svg{max-width:150px!important;max-height:28px!important}
+}
+
+/* Compact icon-only menu button, slightly larger than Settings. */
+body>header #navMenuToggle{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;border-radius:14px!important}
+body>header #navMenuToggle .menu-lines-icon{display:block!important;width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;stroke-linecap:round!important}
+body>header #navMenuToggle .menu-chevron{display:none!important}
+
+/* Match Settings exactly to the icon-only Menu button. */
+body>header #f3gzSettingsButton{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex:0 0 48px!important;box-sizing:border-box!important;padding:11px!important;display:inline-grid!important;place-items:center!important;border-radius:14px!important}
+body>header #f3gzSettingsButton svg{width:25px!important;height:25px!important;display:block!important}
+
+/* F3GZ MUSIC PLAYER — controls inside the Settings music card */
+.f3gz-music-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:24px!important;padding:24px!important}
+.f3gz-music-card-head{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+.f3gz-music-card-head strong{display:block;font-size:17px;color:var(--text)}
+.f3gz-music-card-head small{display:block;margin-top:5px;color:var(--muted);font-size:12px}
+.f3gz-music-power{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;cursor:pointer}
+.f3gz-music-controls{display:flex;align-items:center;gap:18px;width:100%}
+#f3gzMusicPlayPause{flex:0 0 48px;width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 28%,transparent)}
+#f3gzMusicPlayPause svg{width:22px;height:22px;fill:currentColor}
+.f3gz-music-volume{flex:1;min-width:0}
+.f3gz-music-volume>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--muted);font-size:12px}
+.f3gz-music-volume output{font-weight:700;color:var(--text)}
+#f3gzMusicVolume{width:100%;accent-color:var(--accent);cursor:pointer}
+@media(max-width:520px){.f3gz-music-card{padding:18px!important;gap:20px!important}.f3gz-music-controls{gap:14px}}
+</style>
+
+<style>
+/* F3GZ INSTALL PAGE LINK — preserve established header spacing */
+#f3gzInstallApp{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex:0 0 48px!important;box-sizing:border-box!important;padding:11px!important;margin-right:14px!important;display:inline-grid!important;place-items:center!important;border-radius:13px!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+#f3gzInstallApp svg{width:23px!important;height:23px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#f3gzInstallApp:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+</style>
+<style>
+/* F3GZ installed app: keep the app focused on Websites and Discord only */
+html.f3gz-installed-app #showJailbreakDirectory,
+html.f3gz-installed-app #jailbreaks{display:none!important}
+</style>
+
+
+<style id="f3gz-admin-sort-spacing">
+/* F3GZ — give listing reorder controls their own breathing room */
+.admin-sort-item{padding:16px 0}
+.admin-sort-item>button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:12px 9px 0 0;padding:9px 13px;vertical-align:middle}
+.admin-sort-item>button:nth-of-type(1),
+.admin-sort-item>button:nth-of-type(2){min-width:112px;border-radius:11px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 15%,var(--panel2)),var(--panel2));border-color:color-mix(in srgb,var(--accent) 35%,var(--line));font-weight:700;gap:7px}
+.admin-sort-item>button:nth-of-type(1):not(:disabled):hover,
+.admin-sort-item>button:nth-of-type(2):not(:disabled):hover{background:color-mix(in srgb,var(--accent) 22%,var(--panel2));transform:translateY(-1px)}
+.admin-sort-item>button:nth-of-type(1):disabled,
+.admin-sort-item>button:nth-of-type(2):disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:520px){
+ .admin-sort-item>button{margin:10px 8px 0 0}
+ .admin-sort-item>button:nth-of-type(1),
+ .admin-sort-item>button:nth-of-type(2){min-width:calc(50% - 8px)}
+}
+</style><style>
+#adminSites [data-listing-id],#adminWebsites [data-listing-id]{user-select:none;-webkit-user-select:none}
+#adminSites .server-drag-handle,#adminWebsites .server-drag-handle{display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;color:var(--accent);font-size:12px;font-weight:700;padding:14px 0}
+#adminSites .admin-sort-item.dragging,#adminWebsites .admin-sort-item.dragging{opacity:.55;outline:2px solid var(--accent)}
+</style><style id="f3gz-custom-select-styles">
+/* F3GZ CUSTOM SELECT SYSTEM */
+.f3gz-select{position:relative;display:inline-block;min-width:0;width:100%;font:inherit;z-index:5}
+.directory-tools>.f3gz-select{width:auto;flex:0 1 220px;min-width:155px}
+.f3gz-select-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.f3gz-select-trigger{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;text-align:left;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 94%,white 6%),var(--panel));color:var(--text);box-shadow:inset 0 1px 0 #ffffff0b,0 5px 16px #0002;transition:border-color .18s,box-shadow .18s,background .18s,transform .18s}
+.f3gz-select-trigger:hover,.f3gz-select.open .f3gz-select-trigger{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent),0 8px 22px #0003}
+.f3gz-select-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.f3gz-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px}
+.f3gz-select-chevron{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:transform .2s}
+.f3gz-select.open .f3gz-select-chevron{transform:rotate(180deg)}
+.f3gz-select-popover{position:absolute;top:calc(100% + 8px);left:0;right:0;min-width:100%;max-height:min(310px,55vh);overflow:auto;overscroll-behavior:contain;padding:6px;background:color-mix(in srgb,var(--panel) 96%,#080d16 4%);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:15px;box-shadow:0 18px 48px #0009, inset 0 1px 0 #ffffff0a;backdrop-filter:blur(18px);z-index:1000;opacity:0;visibility:hidden;transform:translateY(-5px) scale(.985);transform-origin:top center;transition:opacity .15s,transform .15s,visibility .15s}
+.f3gz-select.open .f3gz-select-popover{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.f3gz-select-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:39px;padding:9px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text);text-align:left;font-size:13px;font-weight:550;line-height:1.35}
+.f3gz-select-option:hover,.f3gz-select-option[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--panel2));border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+.f3gz-select-option[aria-selected="true"]{color:var(--accent);font-weight:750}
+.f3gz-select-check{width:16px;height:16px;flex:0 0 16px;opacity:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f3gz-select-option[aria-selected="true"] .f3gz-select-check{opacity:1}
+.f3gz-select-empty{padding:12px;color:var(--muted);font-size:12px}
+@media(max-width:620px){.directory-tools>.f3gz-select{flex:1 1 100%;width:100%;min-width:0}.f3gz-select-popover{max-height:48vh}}
+@media(prefers-reduced-motion:reduce){.f3gz-select-popover,.f3gz-select-trigger,.f3gz-select-chevron{transition:none}}
+</style><style>body{min-height:100vh}body>main{width:100%;max-width:none;margin:0;padding:24px}#admin{display:block!important;width:100%;max-width:1500px;margin:auto}#admin>.hero{margin-top:0}#adminArea{width:100%}@media(max-width:600px){body>main{padding:12px}}</style></head>
+<body data-theme="blue"><div id="f3gzToastHost" aria-live="polite" aria-atomic="false"></div><div id="f3gzDialogHost"></div><main><section id="admin" class="section active"><div class="hero"><h1>Admin console</h1><p>Manage directory content and community submissions.</p></div>
+<div class="panel hidden" id="adminLogin"><h2>Administrator login</h2><div class="field"><label>Email</label><input id="adminEmail" type="email" value="free.zyfaro@gmail.com" autocomplete="username"></div><div class="field"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password"></div><button class="primary" id="loginAdmin">Sign in</button><div id="loginStatus" class="status"></div></div>
+<div id="adminArea" class="hidden">
+<div class="panel admin-topbar"><div><span class="admin-eyebrow">F3GZ CONTROL CENTER</span><h2 style="margin:5px 0 0">Admin dashboard</h2></div><a href="/" class="fit" style="margin-right:8px">← Website</a><button id="logoutAdmin" class="fit">Sign out</button></div>
+<div class="admin-layout"><details class="admin-sidebar-dropdown"><summary><span class="admin-dropdown-mark">☰</span><span class="admin-dropdown-label">Admin menu</span><span class="admin-dropdown-current" id="adminDropdownCurrent">Dashboard</span><span class="admin-dropdown-chevron">⌄</span></summary><nav class="admin-sidebar" aria-label="Admin navigation">
+<div class="admin-side-brand"><span class="admin-brand-mark">F</span><div><strong>F3GZ</strong><small>CONTROL CENTER</small></div></div>
+<div class="admin-side-label">OVERVIEW</div>
+<button type="button" class="admin-nav-item active" data-admin-nav="home" onclick="showAdminPage('home')"><span>⌂</span> Dashboard</button>
+<button type="button" class="admin-nav-item" data-admin-nav="activity" onclick="showAdminPage('activity');loadAdminStats()"><span>▥</span> Statistics</button>
+<div class="admin-side-label">DIRECTORY</div>
+<button type="button" class="admin-nav-item" data-admin-nav="add" onclick="showAdminPage('add')"><span>＋</span> Add a server</button>
+<button type="button" class="admin-nav-item" data-admin-nav="servers" onclick="showAdminPage('servers')"><span>▤</span> Manage servers</button>
+<button type="button" class="admin-nav-item" data-admin-nav="verified" onclick="showAdminPage('verified')"><span>✓</span> Verified listings</button>
+<button type="button" class="admin-nav-item" data-admin-nav="websites" onclick="showAdminPage('websites')"><span>◎</span> Websites</button>
+<div class="admin-side-label">COMMUNITY</div>
+<button type="button" class="admin-nav-item" data-admin-nav="news" onclick="showAdminPage('news')"><span>✦</span> Announcements</button>
+<button type="button" class="admin-nav-item" data-admin-nav="suggestions" onclick="showAdminPage('suggestions')"><span>↗</span> Suggestions</button>
+<button type="button" class="admin-nav-item" data-admin-nav="reports" onclick="showAdminPage('reports')"><span>⚑</span> Reports</button>
+<button type="button" class="admin-nav-item" data-admin-nav="users" onclick="showAdminPage('users')"><span>♙</span> Manage users</button>
+<div class="admin-side-label">ADMIN TOOLS</div>
+<button type="button" class="admin-nav-item" data-admin-nav="kicks" onclick="showAdminPage('kicks')"><span>↯</span> Account kicks</button>
+<button type="button" class="admin-nav-item" data-admin-nav="settings" onclick="showAdminPage('settings')"><span>⚙</span> Admin profile</button>
+<button type="button" class="admin-nav-item" data-admin-nav="ranks" onclick="showAdminPage('ranks')"><span>♛</span> Ranks & permissions</button>
+<button type="button" class="admin-nav-item" data-admin-nav="system" onclick="showAdminPage('system')"><span>⟳</span> System tools</button>
+<div class="admin-side-footer"><span class="admin-live-dot"></span> Admin workspace</div>
+</nav></details><main class="admin-workspace"><div id="adminPageHome" class="admin-page">
+<div class="admin-welcome"><div><div class="admin-eyebrow">WORKSPACE OVERVIEW</div><h2>What would you like to manage?</h2><p class="muted">Choose a section to open its own workspace.</p></div></div>
+<div class="admin-grid">
+<button class="admin-tile" type="button" onclick="showAdminPage('add')"><span class="admin-tile-icon">＋</span><strong>Add a server</strong><small>Create a new directory listing</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('servers')"><span class="admin-tile-icon">▤</span><strong>Manage servers</strong><small>Edit, feature, or remove listings</small><span class="admin-tile-arrow">Open section →</span></button><button class="admin-tile" type="button" onclick="showAdminPage('verified')"><span class="admin-tile-icon">✓</span><strong>Verified listings</strong><small>View and manage all verified servers and websites</small><span class="admin-tile-arrow">Open section →</span></button><button class="admin-tile" type="button" onclick="showAdminPage('websites')"><span class="admin-tile-icon">◎</span><strong>Manage websites</strong><small>Edit, feature, or remove website listings</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('news')"><span class="admin-tile-icon">✦</span><strong>Announcements</strong><small>Publish and manage directory news</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('suggestions')"><span class="admin-tile-icon">↗</span><strong>Suggestions</strong><small>Review community submissions</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('reports')"><span class="admin-tile-icon">⚑</span><strong>Reports</strong><small>Review reported listings and issues</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('users')"><span class="admin-tile-icon">♙</span><strong>Manage users</strong><small>Search members, inspect profiles, and remove accounts</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('kicks')"><span class="admin-tile-icon">👢</span><strong>Account kicks</strong><small>End a member session with a custom reason and countdown</small><span class="admin-tile-arrow">Open section →</span></button><button class="admin-tile" type="button" onclick="showAdminPage('activity');loadAdminStats()"><span class="admin-tile-icon">▥</span><strong>Statistics dashboard</strong><small>View visitors, members, listings and activity</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('settings')"><span class="admin-tile-icon">⚙</span><strong>Announcement profile</strong><small>Change the name and picture shown on your posts</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('ranks')"><span class="admin-tile-icon">♛</span><strong>Ranks & permissions</strong><small>Create custom staff ranks and configure their permissions</small><span class="admin-tile-arrow">Open section →</span></button>
+<button class="admin-tile" type="button" onclick="showAdminPage('system')"><span class="admin-tile-icon">⟳</span><strong>System tools</strong><small>Refresh cached website files for visitors</small><span class="admin-tile-arrow">Open section →</span></button>
+</div></div>
+<div id="adminPageAdd" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">DIRECTORY MANAGEMENT</span><h2>Add a server</h2></div></div><div class="panel"><div class="field"><label>Listing type</label><select id="newListingType"><option value="discord">Discord server</option><option value="website">Website</option></select></div><div class="field"><label>Name</label><input id="newName" maxlength="70"></div><div class="field"><label>URL</label><input id="newUrl" maxlength="300" placeholder="https://example.com"></div><div class="field"><label>Categories (separate multiple categories with commas)</label><input id="newCategories" maxlength="300" placeholder="Discord, Gaming, Jailbreak, Community"></div><div class="field"><label>Description</label><textarea id="newDescription" maxlength="300"></textarea></div><div class="field"><label>Thumbnail (optional; saved in Firestore)</label><input id="newImage" type="file" accept="image/*"></div><label><input id="newFeatured" type="checkbox" style="width:auto"> Featured</label><br><button class="primary" id="addSite" style="margin-top:12px">Add server</button><div id="addStatus" class="status"></div></div></div>
+<div id="adminPageServers" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">DIRECTORY MANAGEMENT</span><h2>Manage servers</h2></div></div><div class="panel"><p class="admin-sort-hint">Drag listings up or down to change their order on the public directory. Your order is saved automatically.</p><div id="adminSites">Loading...</div></div></div>
+<div id="adminPageVerified" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">DIRECTORY MANAGEMENT</span><h2>Verified listings</h2></div></div><div class="panel"><div class="row"><div class="field"><label>Search verified listings</label><input id="verifiedListingSearch" type="search" placeholder="Search by name..."></div><div class="field"><label>Listing type</label><select id="verifiedListingType"><option value="all">All listings</option><option value="discord">Discord servers</option><option value="website">Websites</option></select></div></div><div class="small" id="verifiedListingCount">Loading...</div><div id="verifiedListingResults">Loading...</div></div></div><div id="adminPageWebsites" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">DIRECTORY MANAGEMENT</span><h2>Manage websites</h2></div></div><div class="panel"><p class="admin-sort-hint">Drag website listings up or down to change their order on the public directory. Your order is saved automatically.</p><div id="adminWebsites">Loading...</div></div></div>
+<div id="adminPageNews" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">COMMUNICATIONS</span><h2>Announcements</h2></div></div><div class="panel"><h3>Publish announcement</h3><div class="field"><label>Title</label><input id="newsTitle" maxlength="100"></div><div class="field"><label>Message</label><textarea id="newsText" maxlength="1500"></textarea></div><div class="field"><label>Category</label><select id="newsCategory"><option>Update</option><option>Maintenance</option><option>Important</option></select></div><label><input id="newsPinned" type="checkbox" style="width:auto"> Pin announcement</label><br><button class="primary" id="publishNews" style="margin-top:12px">Publish</button><div id="adminNews"></div></div></div>
+<div id="adminPageSuggestions" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">COMMUNITY INPUT</span><h2>Server suggestions</h2></div></div><div class="panel"><div id="adminSuggestions">Loading...</div></div></div>
+<div id="adminPageReports" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">MODERATION</span><h2>Reports</h2></div></div><div class="panel"><div id="adminReports">Loading...</div></div></div>
+<div id="adminPageActivity" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">ANALYTICS OVERVIEW</span><h2>Statistics dashboard</h2></div><button type="button" onclick="loadAdminStats()">↻ Refresh</button></div><div id="adminStats" class="admin-stats-wrap"><div class="panel">Loading statistics…</div></div></div>
+<div id="adminPageUsers" class="admin-page hidden">
+  <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">COMMUNITY MANAGEMENT</span><h2>Manage users</h2></div></div>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div><h3 style="margin:0">Member accounts</h3><div id="adminUserCount" class="small">Loading users…</div></div>
+      <button type="button" class="danger" id="deleteAllUsers">Reset all users</button>
+    </div>
+    <div class="field" style="margin-top:16px"><label for="adminUserSearch">Search by username</label><input id="adminUserSearch" type="search" placeholder="Type a username…"></div>
+    <div id="adminUserList" aria-live="polite">Loading users…</div>
+    <div id="adminUserStatus" class="status"></div>
+  </div>
+  <div class="panel" id="adminUserDetails" style="display:none">
+    <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap"><h3 style="margin:0">User profile</h3><button type="button" id="closeAdminUserDetails">Close</button></div>
+    <div id="adminUserProfile" style="margin-top:14px"></div>
+  </div>
+  <div class="panel">
+    <strong>What gets reset?</strong>
+    <p class="small">User profiles, reserved usernames, online presence, chat messages, suggestions, reports, and user-authored comments/reactions are removed. Directory listings and announcements are kept. Recorded website visits and listing visit counters are reset to zero. Firebase Authentication account records require a trusted backend and are not deleted by this page.</p>
+  </div>
+</div>
+
+<div id="adminPageSystem" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">SITE MAINTENANCE</span><h2>System tools</h2></div></div><div class="panel"><h3>Reset site cache</h3><p class="muted">Tell open F3GZ pages to clear available browser asset caches and reload the latest site version. Guest accounts and Firebase data are not cleared.</p><button type="button" class="primary" id="f3gzAdminCacheReset">⟳ Reset site cache</button><div id="f3gzCacheResetStatus" class="status" aria-live="polite"></div><p class="small">Visitors who are offline or have blocked Firestore updates will refresh the next time they reconnect and reload the site.</p></div></div>
+<div id="adminPageRanks" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">STAFF MANAGEMENT</span><h2>Ranks & permissions</h2></div></div><div class="panel"><h3>Create a rank</h3><div class="field"><label>Rank name</label><input id="newRankName" maxlength="32" placeholder="e.g. Moderator"></div><div class="field"><label>Badge color</label><input id="newRankColor" type="color" value="#e34b55" style="width:76px;height:44px;padding:4px"></div><div class="field"><label>Permissions</label><div id="newRankPermissions" class="permission-grid"></div></div><button id="createRank" class="primary" type="button">Create rank</button><div id="rankStatus" class="status"></div></div><div class="panel"><h3>Existing ranks</h3><div id="rankList">Loading ranks…</div></div><p class="small">Rank definitions are stored in Firestore under <code>ranks</code>. This editor is available to the configured owner account only. Firestore security rules must also enforce staff permissions; hiding controls in the page is not a security boundary.</p></div>
+<div id="adminPageKicks" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">SESSION MODERATION</span><h2>Account kicks</h2></div></div><div class="panel"><p class="muted">Send a member a custom kick screen. The countdown ends their current session; it does not ban the account.</p><div class="field"><label>Member UID</label><input id="kickTargetUid" placeholder="Paste the member UID"></div><div class="field"><label>Screen title</label><input id="kickCustomTitle" maxlength="70" value="You've been kicked"></div><div class="field"><label>Reason shown to member</label><textarea id="kickCustomReason" maxlength="400" placeholder="Enter the reason for this kick"></textarea></div><div class="field"><label>Countdown (seconds)</label><input id="kickCustomSeconds" type="number" min="3" max="300" value="8"></div><div class="field"><label>Footer message</label><input id="kickCustomMessage" maxlength="140" value="You will be signed out when the countdown ends."></div><button class="primary" id="sendAccountKick" type="button">Send account kick</button><div id="kickAdminStatus" class="status"></div></div></div><div id="adminPageSettings" class="admin-page hidden"><div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button><div><span class="admin-eyebrow">PUBLIC IDENTITY</span><h2>Announcement profile</h2></div></div><div class="panel"><p class="muted">This name and picture appear beside announcements you publish.</p><div class="field"><label>Display name</label><input id="announcementAuthorName" maxlength="40" placeholder="F3GZ"></div><div class="field"><label>Profile picture</label><input id="announcementAuthorImage" type="file" accept="image/*"></div><div class="profile-preview"><img id="announcementProfilePreview" alt="Profile preview"><div><strong id="announcementPreviewName">F3GZ</strong><small>ADMIN · Announcement author</small></div></div><div class="row"><button id="clearAnnouncementAvatar" type="button">Remove picture</button><button id="saveAnnouncementProfile" class="primary" type="button">Save profile</button></div><div id="announcementProfileStatus" class="status"></div></div><div class="panel"><h3>Maintenance mode</h3><p class="muted">Temporarily show a maintenance screen to everyone.</p><label><input id="maintenanceToggle" type="checkbox" style="width:auto"> Enable maintenance mode</label><div class="field"><label>Maintenance message</label><textarea id="maintenanceAdminMessage" maxlength="300" placeholder="We are updating F3GZ Finder. Check back soon."></textarea></div><button id="saveMaintenance" type="button" class="primary">Save maintenance settings</button><div id="maintenanceAdminStatus" class="status"></div></div></div>
+</div></section></main><div id="editSiteModal" class="edit-site-modal hidden" role="dialog" aria-modal="true" aria-label="Edit server"><div class="edit-site-card"><div class="edit-site-head"><h2 style="margin:0">Edit server</h2><button type="button" onclick="closeEditSite()" aria-label="Close">✕</button></div><input id="editSiteId" type="hidden"><div class="field"><label>Listing type</label><select id="editSiteType"><option value="discord">Discord server</option><option value="website">Website</option></select></div><div class="field"><label>Server name</label><input id="editSiteName" maxlength="70"></div><div class="field"><label>Website / invite URL</label><input id="editSiteUrl" maxlength="300"></div><div class="field"><label>Categories (separate multiple with commas)</label><input id="editSiteCategories" maxlength="300" placeholder="Discord, Gaming, Community"></div><div class="field"><label>Description</label><textarea id="editSiteDescription" maxlength="300"></textarea></div><div class="field"><label>Replace thumbnail (optional)</label><input id="editSiteImage" type="file" accept="image/*"></div><div class="panel cover-adjust-panel"><h3 style="margin-top:0">Cover image adjustments</h3><p class="small">These controls are admin-only. Adjust the thumbnail shown on public server cards.</p><div class="cover-adjust-preview" id="editCoverPreview"><span>No cover image selected</span></div><div class="field"><label>Fit mode</label><select id="editCoverFit"><option value="cover">Cover</option><option value="contain">Contain</option><option value="fill">Fill</option></select></div><div class="field"><label>Zoom <span id="editCoverZoomValue">100%</span></label><input id="editCoverZoom" type="range" min="100" max="250" value="100"></div><div class="row"><div class="field"><label>Horizontal position <span id="editCoverXValue">50%</span></label><input id="editCoverX" type="range" min="0" max="100" value="50"></div><div class="field"><label>Vertical position <span id="editCoverYValue">50%</span></label><input id="editCoverY" type="range" min="0" max="100" value="50"></div></div><button type="button" id="resetCoverAdjustments">Reset adjustments</button></div><label><input id="editSiteRemoveImage" type="checkbox" style="width:auto"> Remove current thumbnail</label><div class="field"><label>Full-card background image (optional)</label><input id="editSiteBackgroundImage" type="file" accept="image/*"><small class="small">This image fills the card behind its content. Keep the floating decoration as a separate transparent PNG/WebP.</small></div><label><input id="editSiteRemoveBackgroundImage" type="checkbox" style="width:auto"> Remove full-card background</label><div class="field"><label>Background image strength</label><input id="editSiteBackgroundOpacity" type="range" min="10" max="100" value="38"><small class="small">Lower values blend the image with your card colors.</small></div><div class="field"><label><input id="editSiteFeatured" type="checkbox" style="width:auto"> Featured server</label><br><label><input id="editSiteVerified" type="checkbox" style="width:auto"> Verified server (admin approval)</label></div><div class="field"><label>Card finish</label><select id="editSiteCardStyle"><option value="default">Use current site theme</option><option value="gradient">Custom color blend</option><option value="ocean">Ocean blue</option><option value="sunset">Sunset orange</option><option value="emerald">Emerald green</option><option value="violet">Violet glow</option><option value="rose">Rose pink</option><option value="midnight">Midnight</option><option value="metallic">Metallic blend</option></select></div><div class="row"><div class="field"><label>First card color · HEX</label><div class="hex-color-control"><input id="editSiteCardColorA" type="color" value="#6d5dfc" style="height:44px;padding:4px"><input id="editSiteCardColorAHex" class="hex-color-value" type="text" maxlength="7" spellcheck="false" placeholder="#000000" aria-label="First card color hex code"></div><div class="field"><label>Second card color · HEX</label><div class="hex-color-control"><input id="editSiteCardColorB" type="color" value="#e34b9b" style="height:44px;padding:4px"><input id="editSiteCardColorBHex" class="hex-color-value" type="text" maxlength="7" spellcheck="false" placeholder="#000000" aria-label="Second card color hex code"></div></div><p class="small">Custom card colors stay saved on the listing and do not change when visitors switch the site theme.</p><h3>Card text appearance</h3><div class="field"><label>Card font</label><select id="editSiteCardFont"><option value="DM Sans">DM Sans</option><option value="Manrope">Manrope</option><option value="Plus Jakarta Sans">Plus Jakarta Sans</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Trebuchet MS">Trebuchet MS</option></select></div><div class="row"><div class="field"><label>Title size</label><select id="editSiteCardTitleSize"><option>14</option><option>15</option><option>16</option><option>17</option><option selected>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>24</option><option>26</option></select></div><div class="field"><label>Description size</label><select id="editSiteCardDescriptionSize"><option>11</option><option>12</option><option>13</option><option selected>14</option><option>15</option><option>16</option><option>17</option><option>18</option></select></div><div class="field"><label>Category text size</label><select id="editSiteCardTagSize"><option>9</option><option selected>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div></div><p class="small">Font and text sizes are saved per listing and stay the same when visitors change the site theme.</p><div class="row"><button type="button" onclick="closeEditSite()">Cancel</button><button type="button" class="primary" id="saveEditSite">Save changes</button></div><div id="editSiteStatus" class="status"></div></div></div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
+document.body.dataset.theme=localStorage.getItem("f3gz_theme")||"blue";
+if(location.hostname!=="f3gz.github.io")throw Error("F3GZ: unauthorized website host");
+const firebaseConfig={apiKey:"AIzaSyAVpDXQ1yzSWznfcderJr0etKV8y6Jyofw",authDomain:"orbit-e6740.firebaseapp.com",projectId:"orbit-e6740",storageBucket:"orbit-e6740.firebasestorage.app",messagingSenderId:"91306561959",appId:"1:91306561959:web:f1a667fdb6cfe163a3a682",measurementId:"G-2GJX1V0459"};
+const ADMIN_EMAILS=new Set(["free.zyfaro@gmail.com","mehmetrustem31@gmail.com"]);const isAdminEmail=email=>ADMIN_EMAILS.has(String(email||"").trim().toLowerCase());firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
+const msg=(id,t)=>$(id).textContent=t;
+/* CREATED BY F3GZ — native alert replacements */
+function toast(message,kind="success",duration=3400){
+  const host=$("f3gzToastHost");if(!host)return;
+  const item=document.createElement("div");item.className="f3gz-toast";
+  const mark=document.createElement("span");mark.className="f3gz-toast-mark";mark.textContent=kind==="error"?"!":kind==="info"?"i":"✓";
+  const label=document.createElement("span");label.textContent=String(message||"");
+  item.append(mark,label);host.appendChild(item);
+  setTimeout(()=>{item.classList.add("out");setTimeout(()=>item.remove(),220)},duration);
+}
+
+/* CREATED BY F3GZ — custom in-site dialogs; no native alert/confirm/prompt or Notification API. */
+function f3gzDialog({title="Confirm",message="",value="",input=false,confirmText="Continue",danger=false}={}){
+  return new Promise(resolve=>{
+    const host=$("f3gzDialogHost");if(!host)return resolve(input?null:false);
+    const wrap=document.createElement("div");wrap.className="f3gz-dialog-backdrop";
+    const card=document.createElement("div");card.className="f3gz-dialog";card.setAttribute("role","dialog");card.setAttribute("aria-modal","true");
+    const heading=document.createElement("h3");heading.textContent=title;
+    const body=document.createElement("p");body.textContent=message;
+    card.append(heading,body);
+    let field=null;if(input){field=document.createElement("input");field.value=value;field.maxLength=1500;card.append(field)}
+    const actions=document.createElement("div");actions.className="f3gz-dialog-actions";
+    const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Cancel";
+    const ok=document.createElement("button");ok.type="button";ok.textContent=confirmText;ok.className=danger?"danger":"primary";
+    const finish=result=>{wrap.remove();resolve(result)};
+    cancel.onclick=()=>finish(input?null:false);ok.onclick=()=>finish(input?field.value:true);
+    wrap.addEventListener("click",e=>{if(e.target===wrap)finish(input?null:false)});
+    card.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();finish(input?null:false)}if(e.key==="Enter"&&input){e.preventDefault();finish(field.value)}});
+    actions.append(cancel,ok);card.append(actions);wrap.append(card);host.append(wrap);
+    if(field){field.focus();field.select()}else ok.focus();
+  });
+}
+const f3gzConfirm=(message,opts={})=>f3gzDialog({title:opts.title||"Are you sure?",message,confirmText:opts.confirmText||"Confirm",danger:!!opts.danger});
+const f3gzPrompt=(message,value="")=>f3gzDialog({title:"Edit details",message,value,input:true,confirmText:"Save"});
+
+const validUrl=s=>{try{let u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}};
+let isAdmin=false,websites=[];async function loadWebsites(){} async function loadNews(){} function renderSites(){}
+function siteTime(site){const value=site.createdAt;return value&&typeof value.toMillis==="function"?value.toMillis():value&&typeof value.seconds==="number"?value.seconds*1000:0}
+function safeCardColor(value,fallback){return /^#[0-9a-fA-F]{6}$/.test(String(value||""))?value:fallback;}
+let verifiedListingsCache=[];
+function renderVerifiedListings(listings){
+ verifiedListingsCache=(listings||[]).filter(x=>x.verified===true);
+ const host=$("verifiedListingResults"),count=$("verifiedListingCount");
+ if(!host||!count)return;
+ const query=String($("verifiedListingSearch").value||"").trim().toLowerCase(),type=$("verifiedListingType").value;
+ const rows=verifiedListingsCache.filter(x=>(type==="all"||(type==="website"?x.type==="website":String(x.type||"discord")==="discord"))&&String(x.name||"").toLowerCase().includes(query));
+ count.textContent=verifiedListingsCache.length+" verified listing"+(verifiedListingsCache.length===1?"":"s")+" · "+rows.length+" shown";
+ host.innerHTML=rows.length?rows.map(x=>'<div class="item"><strong>'+esc(x.name||"Unnamed listing")+'</strong> <span class="badge">✓ Verified</span> <span class="badge">'+(x.type==="website"?"Website":"Discord server")+'</span><div class="small">'+esc(x.url||"")+'</div><button type="button" onclick="editSite(\''+x.id+'\')">Edit listing</button> <button type="button" class="danger" onclick="removeListingVerification(\''+x.id+'\')">Remove verification</button></div>').join(""):'<div class="empty">No verified listings match this search.</div>';
+}
+async function loadVerifiedListings(){
+ if(!isAdmin)return;
+ $("verifiedListingResults").textContent="Loading verified listings…";
+ try{const snap=await db.collection("websites").get();renderVerifiedListings(snap.docs.map(d=>({id:d.id,...d.data()})));}
+ catch(e){$("verifiedListingResults").textContent="Could not load verified listings: "+e.message;}
+}
+$("verifiedListingSearch").addEventListener("input",()=>renderVerifiedListings(verifiedListingsCache));
+$("verifiedListingType").addEventListener("change",()=>renderVerifiedListings(verifiedListingsCache));
+window.removeListingVerification=async id=>{
+ if(!isAdmin||!confirm("Remove the verified badge from this listing? The listing itself will not be deleted."))return;
+ try{await db.collection("websites").doc(id).update({verified:false});toast("Verification removed.");await loadVerifiedListings();await loadWebsites();await loadAdmin();}
+ catch(e){toast("Could not remove verification: "+e.message);}
+};
+function showAdminPage(page){if(!isAdmin)return;document.querySelectorAll("#adminArea .admin-page").forEach(p=>p.classList.add("hidden"));const target=$("adminPage"+page.charAt(0).toUpperCase()+page.slice(1));if(target)target.classList.remove("hidden");document.querySelectorAll("#adminArea .admin-nav-item").forEach(b=>b.classList.toggle("active",b.dataset.adminNav===page));const menu=document.querySelector("#adminArea .admin-sidebar-dropdown");if(menu)menu.open=false;const active=document.querySelector("#adminArea .admin-nav-item[data-admin-nav=\""+page+"\"]");const label=$("adminDropdownCurrent");if(label&&active)label.textContent=active.textContent.trim();if(page==="ranks")loadRanks();if(page==="users")loadAdminUsers();if(page==="verified")loadVerifiedListings();window.scrollTo({top:0,behavior:"smooth"})}
+$("sendAccountKick").onclick=async()=>{if(!isAdmin)return;const uid=$("kickTargetUid").value.trim(),reason=$("kickCustomReason").value.trim(),seconds=Math.max(3,Math.min(300,Math.floor(Number($("kickCustomSeconds").value)||8)));if(!uid)return msg("kickAdminStatus","Enter the member UID.");if(uid===auth.currentUser?.uid)return msg("kickAdminStatus","You cannot kick your own admin session.");try{await db.collection("accountKicks").doc(uid).set({uid,title:$("kickCustomTitle").value.trim()||"You've been kicked",reason:reason||"Your session has been ended by an administrator.",message:$("kickCustomMessage").value.trim(),countdownSeconds:seconds,issuedBy:auth.currentUser.uid,issuedAt:firebase.firestore.FieldValue.serverTimestamp(),expiresAt:firebase.firestore.Timestamp.fromDate(new Date(Date.now()+Math.max(seconds+30,60)*1000))});msg("kickAdminStatus","Kick sent. The member will see the countdown and be signed out.");$("kickTargetUid").value="";$("kickCustomReason").value=""}catch(e){msg("kickAdminStatus","Could not send kick: "+e.message)}};
+$("saveMaintenance").onclick=async()=>{if(!isAdmin)return;try{await db.collection("siteSettings").doc("maintenance").set({enabled:$("maintenanceToggle").checked,message:$("maintenanceAdminMessage").value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid});msg("maintenanceAdminStatus","Maintenance settings saved.")}catch(e){msg("maintenanceAdminStatus","Could not save: "+e.message)}};db.collection("siteSettings").doc("maintenance").get().then(s=>{if(s.exists){$("maintenanceToggle").checked=!!s.data().enabled;$("maintenanceAdminMessage").value=s.data().message||""}}).catch(()=>{});
+let announcementProfile={name:"F3GZ",avatar:""};
+async function loadAnnouncementProfile(){try{const snap=await db.collection("announcements").doc("_adminProfile").get();if(snap.exists){const d=snap.data();announcementProfile={name:String(d.name||"F3GZ"),avatar:String(d.avatar||"")}}}catch(e){console.warn("Announcement profile could not load",e)}syncAnnouncementProfileForm()}
+function syncAnnouncementProfileForm(){const name=$("announcementAuthorName"),preview=$("announcementProfilePreview"),previewName=$("announcementPreviewName");if(name)name.value=announcementProfile.name||"F3GZ";if(previewName)previewName.textContent=announcementProfile.name||"F3GZ";if(preview){preview.src=announcementProfile.avatar||"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#29364a"/><text x="40" y="49" text-anchor="middle" font-family="Arial" font-size="30" font-weight="700" fill="white">'+((announcementProfile.name||"F").trim().charAt(0).toUpperCase())+'</text></svg>')}}
+$("announcementAuthorName").addEventListener("input",()=>{$("announcementPreviewName").textContent=$("announcementAuthorName").value.trim()||"F3GZ"});
+$("announcementAuthorImage").addEventListener("change",async()=>{try{const data=await compressImage($("announcementAuthorImage").files[0]);if(data){$("announcementProfilePreview").src=data;}}catch(e){msg("announcementProfileStatus",e.message)}});
+$("clearAnnouncementAvatar").onclick=()=>{announcementProfile.avatar="";$("announcementAuthorImage").value="";syncAnnouncementProfileForm();msg("announcementProfileStatus","Picture removed from preview. Save to apply.")};
+$("saveAnnouncementProfile").onclick=async()=>{if(!isAdmin)return;const name=$("announcementAuthorName").value.trim();if(!name)return msg("announcementProfileStatus","Enter a display name.");try{$("saveAnnouncementProfile").disabled=true;msg("announcementProfileStatus","Saving profile…");let avatar=announcementProfile.avatar;if($("announcementAuthorImage").files[0])avatar=await compressImage($("announcementAuthorImage").files[0]);await db.collection("announcements").doc("_adminProfile").set({name,avatar,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});announcementProfile={name,avatar};$("announcementAuthorImage").value="";syncAnnouncementProfileForm();msg("announcementProfileStatus","Announcement profile saved!")}catch(e){msg("announcementProfileStatus","Could not save: "+e.message)}finally{$("saveAnnouncementProfile").disabled=false}};
+$("f3gzAdminCacheReset").onclick=async()=>{
+ if(!isAdmin)return;
+ const ok=await f3gzConfirm("This will ask all currently connected visitors to reload F3GZ using the latest website files. Their guest accounts and Firebase data will stay untouched.",{title:"Reset site cache",confirmText:"Reset cache",danger:true});
+ if(!ok)return;
+ const button=$("f3gzAdminCacheReset");button.disabled=true;msg("f3gzCacheResetStatus","Sending refresh signal…");
+ try{
+  await db.runTransaction(async tx=>{
+   const ref=db.collection("siteSettings").doc("cacheReset"),snap=await tx.get(ref);
+   const version=Number(snap.exists?snap.data().version||0:0)+1;
+   tx.set(ref,{version,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});
+  });
+  msg("f3gzCacheResetStatus","Refresh signal sent. Connected visitors will reload shortly.");
+  toast("Site cache reset signal sent.");
+ }catch(e){msg("f3gzCacheResetStatus","Could not reset cache: "+e.message);toast("Cache reset failed.","error");}
+ finally{button.disabled=false;}
+};
+async function compressImage(file){if(!file)return "";if(!file.type.startsWith("image/"))throw Error("Choose an image file.");let data=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)});let img=await new Promise((ok,no)=>{let i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=data});let c=document.createElement("canvas"),scale=Math.min(1,600/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);let q=.65,out=c.toDataURL("image/jpeg",q);while(out.length>130000&&q>.2){q-=.08;out=c.toDataURL("image/jpeg",q)}if(out.length>145000)throw Error("Image is too large. Choose a smaller image.");return out}
+$("addSite").onclick=async()=>{let name=$("newName").value.trim(),url=$("newUrl").value.trim(),categories=[...new Set($("newCategories").value.split(",").map(x=>x.trim()).filter(Boolean))];if(!name||!validUrl(url))return msg("addStatus","Enter a website name and valid URL.");if(!categories.length)categories=["Other"];try{let image=await compressImage($("newImage").files[0]);await db.collection("websites").add({type:$("newListingType").value,name,url,categories,category:categories[0],description:$("newDescription").value.trim(),image,featured:$("newFeatured").checked,visits:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg("addStatus","Website added.");["newName","newUrl","newCategories","newDescription"].forEach(id=>$(id).value="");$("newImage").value="";$("newFeatured").checked=false;await loadWebsites();loadAdmin()}catch(e){msg("addStatus","Could not add: "+e.message)}};
+$("publishNews").onclick=async()=>{let title=$("newsTitle").value.trim(),text=$("newsText").value.trim();if(!title||!text)return msg("adminNews","Add a title and message.");try{await db.collection("announcements").add({title,text,category:$("newsCategory").value,pinned:$("newsPinned").checked,authorName:announcementProfile.name||"F3GZ",authorAvatar:announcementProfile.avatar||"",createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("newsTitle").value="";$("newsText").value="";$("newsPinned").checked=false;msg("adminNews","Announcement published.");await loadNews();loadAdmin()}catch(e){msg("adminNews","Could not publish: "+e.message)}};
+async function moveAdminListing(id,type,direction){
+ if(!isAdmin)return;
+ try{
+  const snap=await db.collection('websites').get();
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>String(x.type||'discord').toLowerCase()===type);
+  rows.sort((a,b)=>Number(a.sortOrder??999999)-Number(b.sortOrder??999999)||siteTime(b)-siteTime(a));
+  const i=rows.findIndex(x=>x.id===id),j=i+direction;if(i<0||j<0||j>=rows.length)return;
+  [rows[i],rows[j]]=[rows[j],rows[i]];
+  const batch=db.batch();rows.forEach((x,n)=>batch.update(db.collection('websites').doc(x.id),{sortOrder:n}));await batch.commit();
+  websites=websites.map(x=>({...x,sortOrder:rows.findIndex(y=>y.id===x.id)>=0?rows.findIndex(y=>y.id===x.id):x.sortOrder}));
+  await loadAdmin();renderSites();toast('Listing order saved.','success',1800);
+ }catch(e){console.error(e);toast('Could not move listing: '+(e.message||'Unknown error'));}
+}
+let adminSummaryShown=false;
+async function showAdminSiteSummary(){if(!isAdmin||adminSummaryShown)return;adminSummaryShown=true;try{const [su,rr]=await Promise.all([db.collection("suggestions").get(),db.collection("reports").get()]);const pendingSubmissions=su.docs.filter(d=>(d.data().status||"pending")==="pending").length;const pendingReports=rr.docs.filter(d=>!["reviewed","closed","resolved"].includes(String(d.data().status||"pending").toLowerCase())).length;const summary=pendingSubmissions||pendingReports?`You have ${pendingSubmissions} pending submission${pendingSubmissions===1?"":"s"} and ${pendingReports} report${pendingReports===1?"":"s"} to review.`:"You're all good! No pending submissions or reports.";toast(summary,"info",6500);}catch(e){console.warn("Admin site summary unavailable:",e)}}
+async function loadAdminStats(){
+if(!isAdmin)return;const root=$("adminStats");if(!root)return;root.innerHTML='<div class="panel">Loading statistics…</div>';
+try{
+const results=await Promise.all([db.collection("visits").get(),db.collection("profiles").get(),db.collection("websites").get(),db.collection("suggestions").get(),db.collection("reports").get()]);
+const visitDocs=results[0].docs,profiles=results[1],sites=results[2],suggestions=results[3],reports=results[4],now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),month=new Date(today);month.setDate(month.getDate()-29);
+const dateOf=v=>{const x=v.createdAt||v.timestamp||v.visitedAt;if(!x)return null;if(typeof x.toDate==="function")return x.toDate();if(x.seconds)return new Date(x.seconds*1000);const d=new Date(x);return isNaN(d)?null:d};
+const dated=visitDocs.map(d=>dateOf(d.data())).filter(Boolean),todayCount=dated.filter(d=>d>=today).length,last30=dated.filter(d=>d>=month).length;
+const card=(name,value,detail)=>'<div class="admin-stat-card"><span>'+name+'</span><strong>'+value+'</strong><small>'+detail+'</small></div>';
+const counts={};visitDocs.forEach(d=>{const v=d.data(),id=String(v.siteId||v.websiteId||"");if(id)counts[id]=(counts[id]||0)+1;});
+const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,count])=>{const d=sites.docs.find(x=>x.id===id);return{name:d?(d.data().name||id):id,count};});
+const days=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);days.push({date:d,label:d.toLocaleDateString(undefined,{weekday:"short"}),count:dated.filter(x=>x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth()&&x.getDate()===d.getDate()).length});}
+const max=Math.max(1,...days.map(x=>x.count));
+root.innerHTML='<div class="admin-stats-grid">'+card("Recorded visits",visitDocs.length,"Saved visit records")+card("Today",todayCount,"Records dated today")+card("Last 30 days",last30,"Recent visit records")+card("Members",profiles.size,"Saved profiles")+card("Listings",sites.size,"Directory entries")+card("Suggestions",suggestions.size,"All submissions")+card("Reports",reports.size,"All reports")+'</div><div class="admin-stats-panels"><section class="panel"><h3>Last 7 days</h3><div class="admin-stats-chart">'+days.map(x=>'<div class="admin-chart-col"><strong>'+x.count+'</strong><div class="admin-chart-track"><i style="height:'+Math.max(4,Math.round(x.count/max*100))+'%"></i></div><small>'+x.label+'</small></div>').join("")+'</div></section><section class="panel"><h3>Most visited listings</h3>'+(top.length?top.map((x,i)=>'<div class="admin-top-site"><span>'+(i+1)+'. '+esc(x.name)+'</span><strong>'+x.count+'</strong></div>').join(""):'<p class="small">No listing visit records yet.</p>')+'</section></div><p class="small admin-stats-note">Visit totals use the existing saved visit records. They are not a guaranteed count of unique people or every page load.</p>';
+}catch(e){console.error("Statistics dashboard failed:",e);root.innerHTML='<div class="panel"><strong>Could not load statistics.</strong><p class="small">'+esc(e.message||"Check admin Firestore permissions and try again.")+'</p><button type="button" onclick="loadAdminStats()">Try again</button></div>';}
+}
+async function loadAdmin(){if(!isAdmin)return;try{await loadAnnouncementProfile();
+let ss=await db.collection("websites").get();const adminListings=ss.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>Number(a.sortOrder??999999)-Number(b.sortOrder??999999));const discordListings=adminListings.filter(x=>String(x.type||"discord")==="discord"),websiteListings=adminListings.filter(x=>String(x.type)==="website");const renderAdminListing=(x,i,kind)=>'<div class="item admin-sort-item" '+'data-listing-id="'+esc(x.id)+'" data-listing-kind="'+kind+'"><span class="server-drag-handle" aria-hidden="true">⠿ Hold to drag</span>'+'<strong>'+esc(x.name)+'</strong><div class="small">'+esc(x.url)+'</div><button type="button" onclick="moveAdminListing(\''+x.id+'\',\''+kind+'\',-1)" '+(i===0?'disabled':'')+'>↑ Move up</button> <button type="button" onclick="moveAdminListing(\''+x.id+'\',\''+kind+'\',1)" '+(i===(kind==='discord'?discordListings.length:websiteListings.length)-1?'disabled':'')+'>↓ Move down</button> <button onclick="editSite(\''+x.id+'\')">Edit</button> <button class="danger" onclick="deleteSite(\''+x.id+'\')">Delete</button></div>';$("adminSites").innerHTML=discordListings.length?discordListings.map((x,i)=>renderAdminListing(x,i,'discord')).join(''):"No Discord servers yet.";$("adminWebsites").innerHTML=websiteListings.length?websiteListings.map((x,i)=>renderAdminListing(x,i,'website')).join(''):"No website listings yet.";renderVerifiedListings(adminListings);
+let ns=await db.collection("announcements").orderBy("createdAt","desc").limit(100).get();$("adminNews").innerHTML=ns.docs.filter(d=>d.data().type!=="updateLog").map(d=>`<div class="item">${esc(d.data().title)} <button onclick="editNews('${d.id}')">Edit</button> <button class="danger" onclick="deleteNews('${d.id}')">Delete</button></div>`).join("");
+let su=await db.collection("suggestions").orderBy("createdAt","desc").limit(50).get();$("adminSuggestions").innerHTML=su.empty?"No suggestions.":su.docs.map(d=>{let x=d.data();return `<div class="item"><strong>${esc(x.name)}</strong> <span class="badge">${x.type==="website"?"Website":"Discord"}</span> <span class="badge">${esc(x.status)}</span><div>${esc(x.url)}</div>${x.image?`<img src="${esc(x.image)}" alt="Submission cover" style="width:100px;height:65px;object-fit:cover;border-radius:8px;margin:7px 0">`:""}<div class="small">${esc(x.description||"")}</div>${x.status==="pending"?`<button class="primary" onclick="approveSuggestion('${d.id}')">Approve</button> <button class="danger" onclick="rejectSuggestion('${d.id}')">Reject</button>`:""}<button class="danger" onclick="deleteSuggestion('${d.id}')">Delete permanently</button></div>`}).join("");
+let rr=await db.collection("reports").orderBy("createdAt","desc").limit(50).get();$("adminReports").innerHTML=rr.empty?"No reports.":rr.docs.map(d=>{let x=d.data();return `<div class="item"><strong>${esc(x.type||"Report")}</strong> <span class="badge">${esc(x.status)}</span><p>${esc(x.details)}</p><div class="small">${esc(x.site||"")}</div><button onclick="closeReport('${d.id}')">Mark reviewed</button> <button class="danger" onclick="deleteReport('${d.id}')">Delete</button></div>`}).join("");
+let vv=await db.collection("visits").get();$("adminStats").textContent="Recorded website visits: "+vv.size;
+}catch(e){console.error(e);$("adminStats").textContent="Admin data could not load: "+e.message}}
+
+/* F3GZ ADMIN USER MANAGEMENT — Firestore guest profiles and user activity. */
+let adminUsersCache=[];
+const adminDate=value=>{
+  try{
+    if(value&&typeof value.toDate==="function")return value.toDate().toLocaleString();
+    if(value&&typeof value.seconds==="number")return new Date(value.seconds*1000).toLocaleString();
+  }catch(e){}
+  return "Not available";
+};
+async function loadAdminUsers(){
+  if(!isAdmin)return;
+  const host=$("adminUserList"),count=$("adminUserCount");
+  host.textContent="Loading users…";count.textContent="Loading…";
+  try{
+    const snap=await db.collection("profiles").get();
+    adminUsersCache=snap.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>String(a.username||"").localeCompare(String(b.username||"")));
+    count.textContent=adminUsersCache.length+" registered member profile"+(adminUsersCache.length===1?"":"s");
+    renderAdminUsers();
+  }catch(e){
+    host.textContent="Could not load users: "+e.message;
+    count.textContent="User list unavailable";
+  }
+}
+window.prepareAccountKick=uid=>{$("kickTargetUid").value=uid;showAdminPage("kicks");};
+function renderAdminUsers(){
+  const host=$("adminUserList"),query=String($("adminUserSearch").value||"").trim().toLowerCase();
+  const rows=adminUsersCache.filter(u=>String(u.username||u.displayName||"").toLowerCase().includes(query));
+  if(!rows.length){host.innerHTML='<div class="empty">'+(adminUsersCache.length?"No usernames match your search.":"No registered member profiles found.")+'</div>';return}
+  host.innerHTML=rows.map(u=>{
+    const username=esc(u.username||u.displayName||"Unnamed user");
+    const avatar=esc(u.avatar||"");
+    return `<div class="admin-user-row"><div class="admin-user-main">${avatar?`<img class="admin-user-avatar" src="${avatar}" alt="">`:'<div class="admin-user-avatar" aria-hidden="true"></div>'}<div class="admin-user-meta"><strong>${username}</strong><small>${esc(u.accountType||"guest")} · Joined ${esc(adminDate(u.createdAt))}</small></div></div><div class="admin-user-actions"><button type="button" onclick="inspectAdminUser('${esc(u.uid)}')">View profile</button><button type="button" onclick="prepareAccountKick('${esc(u.uid)}')">Kick</button><button type="button" class="danger" onclick="deleteAdminUser('${esc(u.uid)}')">Delete</button></div></div>`;
+  }).join("");
+}
+$("adminUserSearch").addEventListener("input",renderAdminUsers);
+$("closeAdminUserDetails").onclick=()=>{$("adminUserDetails").style.display="none"};
+window.inspectAdminUser=async uid=>{
+  if(!isAdmin)return;
+  const user=adminUsersCache.find(u=>u.uid===uid);if(!user)return;
+  const host=$("adminUserProfile");
+  const safe=(v)=>esc(v||"Not provided");
+  host.innerHTML=`<div class="admin-user-main">${user.avatar?`<img class="admin-user-avatar" src="${esc(user.avatar)}" alt="">`:'<div class="admin-user-avatar"></div>'}<div class="admin-user-meta"><strong>${safe(user.displayName||user.username)}</strong><small>@${safe(user.username)}</small></div></div>
+  <div class="admin-user-detail-grid">
+    <div class="admin-user-detail"><small>Username</small><strong>${safe(user.username)}</strong></div>
+    <div class="admin-user-detail"><small>Account type</small><strong>${safe(user.accountType||"guest")}</strong></div>
+    <div class="admin-user-detail"><small>Display name</small><strong>${safe(user.displayName)}</strong></div>
+    <div class="admin-user-detail"><small>Created</small><strong>${esc(adminDate(user.createdAt))}</strong></div>
+    <div class="admin-user-detail"><small>User ID</small><strong>${esc(uid)}</strong></div>
+    <div class="admin-user-detail"><small>Bio</small><strong>${safe(user.bio)}</strong></div>
+  </div>
+  <button type="button" class="danger" onclick="deleteAdminUser('${esc(uid)}')">Delete this user</button>`;
+  $("adminUserDetails").style.display="block";
+  $("adminUserDetails").scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+async function deleteDocsInQuery(query){
+  const snap=await query.get();
+  for(let i=0;i<snap.docs.length;i+=400){
+    const batch=db.batch();snap.docs.slice(i,i+400).forEach(d=>batch.delete(d.ref));await batch.commit();
+  }
+  return snap.size;
+}
+async function removeUserFirestoreData(uid){
+  const profileRef=db.collection("profiles").doc(uid);
+  const profileSnap=await profileRef.get();
+  const profile=profileSnap.exists?profileSnap.data():{};
+  const username=String(profile.username||profile.usernameLower||"").trim().toLowerCase();
+  const tasks=[
+    deleteDocsInQuery(db.collection("chat").where("uid","==",uid)),
+    deleteDocsInQuery(db.collection("suggestions").where("uid","==",uid)),
+    deleteDocsInQuery(db.collection("reports").where("uid","==",uid)),
+    deleteDocsInQuery(db.collection("presence").where("uid","==",uid))
+  ];
+  // Remove username reservations by UID. Do not construct doc("") when a
+  // legacy or incomplete profile has no username stored.
+  tasks.push(deleteDocsInQuery(db.collection("usernameKeys").where("uid","==",uid)));
+  await Promise.all(tasks);
+  // Remove user-authored nested comments and reactions without deleting announcement posts.
+  try{await deleteDocsInQuery(db.collectionGroup("comments").where("uid","==",uid))}catch(e){console.warn("Could not clean comment records:",e.message);throw e}
+  try{await deleteDocsInQuery(db.collectionGroup("reactions").where("uid","==",uid))}catch(e){console.warn("Could not clean reaction records:",e.message);throw e}
+  await db.collection("presence").doc(uid).delete().catch(()=>{});
+  await profileRef.delete().catch(()=>{});
+}
+window.deleteAdminUser=async uid=>{
+  if(!isAdmin)return;
+  const user=adminUsersCache.find(u=>u.uid===uid);if(!user)return;
+  const yes=await f3gzConfirm(`Permanently delete @${user.username||"this user"} and their Firestore profile/activity? This cannot be undone. Firebase Authentication cleanup is not included.`,{title:"Delete user",danger:true,confirmText:"Delete user"});
+  if(!yes)return;
+  try{
+    $("adminUserStatus").textContent="Deleting user data…";
+    await removeUserFirestoreData(uid);
+    $("adminUserDetails").style.display="none";
+    $("adminUserStatus").textContent="User profile and related Firestore activity deleted.";
+    toast("User data deleted.","success");
+    await loadAdminUsers();
+  }catch(e){$("adminUserStatus").textContent="Could not fully delete user data: "+e.message;toast("User deletion failed: "+e.message,"error",6000)}
+};
+$("deleteAllUsers").onclick=async()=>{
+  if(!isAdmin)return;
+  const first=await f3gzConfirm("This removes every guest profile, username reservation, presence record, chat message, suggestion, report, user-authored comment/reaction, and recorded visit. Website listings and announcements stay, but every listing visit counter will be reset to zero. Continue?",{title:"Reset all users",danger:true,confirmText:"Continue"});
+  if(!first)return;
+  const phrase=await f3gzPrompt('Type RESET USERS to confirm the permanent user-data reset:');
+  if(phrase!=="RESET USERS")return toast("Reset cancelled. Confirmation did not match.","info");
+  const button=$("deleteAllUsers");button.disabled=true;
+  try{
+    $("adminUserStatus").textContent="Resetting user database…";
+    const collections=["profiles","usernameKeys","presence","chat","suggestions","reports","visits"];
+    for(const name of collections)await deleteDocsInQuery(db.collection(name));
+    // Keep directory listings, but reset each listing's recorded visit counter.
+    const siteSnap=await db.collection("websites").get();
+    for(let i=0;i<siteSnap.docs.length;i+=400){
+      const batch=db.batch();
+      siteSnap.docs.slice(i,i+400).forEach(doc=>batch.update(doc.ref,{visits:0}));
+      await batch.commit();
+    }
+    // Remove nested comments/reactions too. If any cleanup fails, report failure
+    // instead of claiming the reset completed successfully.
+    await deleteDocsInQuery(db.collectionGroup("comments"));
+    await deleteDocsInQuery(db.collectionGroup("reactions"));
+
+    // Refresh the live directory and admin dashboard after the visit history
+    // and every listing's numeric visit counter have been reset.
+    adminUsersCache=[];$("adminUserDetails").style.display="none";
+    $("adminUserCount").textContent="0 registered member profiles";
+    $("adminUserList").innerHTML='<div class="empty">No registered member profiles found.</div>';
+    await loadWebsites();
+    await loadAdmin();
+    $("adminUserStatus").textContent="Reset complete: user data and recorded visit history were deleted. All listing visit counters are zero. Directory listings and announcements were preserved. Firebase Authentication accounts were not deleted.";
+    toast("User data and visit history reset successfully.","success",5000);
+  }catch(e){$("adminUserStatus").textContent="Reset stopped before completion: "+e.message;toast("Reset did not finish: "+e.message,"error",6500)}
+  finally{button.disabled=false}
+};
+
+window.deleteSite=async id=>{if(await f3gzConfirm("Delete this website?",{danger:true,confirmText:"Delete"})){await db.collection("websites").doc(id).delete();await loadWebsites();loadAdmin()}};
+window.deleteNews=async id=>{if(await f3gzConfirm("Delete this announcement?",{danger:true,confirmText:"Delete"})){await db.collection("announcements").doc(id).delete();await loadNews();loadAdmin()}};
+window.editNews=async id=>{try{const ref=db.collection("announcements").doc(id),snap=await ref.get();if(!snap.exists)return;const x=snap.data();const title=await f3gzPrompt("Edit announcement title:",x.title||"");if(title===null)return;const text=await f3gzPrompt("Edit announcement message:",x.text||"");if(text===null)return;const category=await f3gzPrompt("Category:",x.category||"Update");if(category===null)return;await ref.update({title:title.trim(),text:text.trim(),category:category.trim()});await loadNews();await loadAdmin();toast("Announcement updated.")}catch(e){toast("Could not edit announcement: "+e.message)}};
+window.editSite=async id=>{try{const snap=await db.collection("websites").doc(id).get();if(!snap.exists)return;const x=snap.data();$("editSiteId").value=id;$("editSiteType").value=x.type||"discord";$("editSiteName").value=x.name||"";$("editSiteUrl").value=x.url||"";$("editSiteCategories").value=(Array.isArray(x.categories)?x.categories:[x.category||"Other"]).join(", ");$("editSiteDescription").value=x.description||"";$("editSiteFeatured").checked=!!x.featured;$("editSiteVerified").checked=!!x.verified;$("editSiteCardStyle").value=["gradient","ocean","sunset","emerald","violet","rose","midnight","metallic"].includes(x.cardStyle)?x.cardStyle:"default";$("editSiteCardColorA").value=safeCardColor(x.cardColorA,"#6d5dfc");$("editSiteCardColorB").value=safeCardColor(x.cardColorB,"#e34b9b");$("editSiteCardFont").value=["DM Sans","Manrope","Plus Jakarta Sans","Arial","Georgia","Trebuchet MS"].includes(x.cardFont)?x.cardFont:"DM Sans";$("editSiteCardTitleSize").value=[14,15,16,17,18,19,20,21,22,24,26].includes(Number(x.cardTitleSize))?Number(x.cardTitleSize):18;$("editSiteCardDescriptionSize").value=[11,12,13,14,15,16,17,18].includes(Number(x.cardDescriptionSize))?Number(x.cardDescriptionSize):14;$("editSiteCardTagSize").value=[9,10,11,12,13,14].includes(Number(x.cardTagSize))?Number(x.cardTagSize):10;$("editSiteImage").value="";$("editSiteRemoveImage").checked=false;$("editSiteBackgroundImage").value="";$("editSiteRemoveBackgroundImage").checked=false;$("editSiteBackgroundOpacity").value=Number(x.cardBackgroundOpacity)||38;setCoverAdjustmentInputs(x);updateCoverAdjustmentPreview(x.image||"");msg("editSiteStatus","");$("editSiteModal").classList.remove("hidden")}catch(e){toast("Could not open server editor: "+e.message)}};
+window.closeEditSite=()=>$("editSiteModal").classList.add("hidden");
+function coverAdjustmentsFromInputs(){return{coverFit:$("editCoverFit").value,coverZoom:Math.max(100,Math.min(250,Number($("editCoverZoom").value)||100)),coverX:Math.max(0,Math.min(100,Number($("editCoverX").value)||0)),coverY:Math.max(0,Math.min(100,Number($("editCoverY").value)||0))}}
+function setCoverAdjustmentInputs(x={}){$("editCoverFit").value=["cover","contain","fill"].includes(x.coverFit)?x.coverFit:"cover";$("editCoverZoom").value=Math.max(100,Math.min(250,Number(x.coverZoom)||100));$("editCoverX").value=Math.max(0,Math.min(100,Number.isFinite(Number(x.coverX))?Number(x.coverX):50));$("editCoverY").value=Math.max(0,Math.min(100,Number.isFinite(Number(x.coverY))?Number(x.coverY):50));updateCoverAdjustmentLabels()}
+function coverImageStyle(x={}){const fit=["cover","contain","fill"].includes(x.coverFit)?x.coverFit:"cover",zoom=Math.max(100,Math.min(250,Number(x.coverZoom)||100)),px=Math.max(0,Math.min(100,Number.isFinite(Number(x.coverX))?Number(x.coverX):50)),py=Math.max(0,Math.min(100,Number.isFinite(Number(x.coverY))?Number(x.coverY):50));return `object-fit:${fit};object-position:${px}% ${py}%;transform:scale(${zoom/100});transform-origin:${px}% ${py}%`}
+function updateCoverAdjustmentLabels(){if(!$("editCoverZoom"))return;$("editCoverZoomValue").textContent=$("editCoverZoom").value+"%";$("editCoverXValue").textContent=$("editCoverX").value+"%";$("editCoverYValue").textContent=$("editCoverY").value+"%"}
+let currentCoverPreviewSrc="";function updateCoverAdjustmentPreview(src){const box=$("editCoverPreview");if(!box)return;if(src)currentCoverPreviewSrc=src;const file=$("editSiteImage").files[0];if(file){const reader=new FileReader();reader.onload=()=>{currentCoverPreviewSrc=reader.result;renderPreview(currentCoverPreviewSrc)};reader.readAsDataURL(file)}else renderPreview(currentCoverPreviewSrc);function renderPreview(url){box.innerHTML=url?`<img src="${esc(url)}" alt="Cover preview" style="${coverImageStyle(coverAdjustmentsFromInputs())}">`:"<span>No cover image selected</span>"}}
+["editCoverFit","editCoverZoom","editCoverX","editCoverY"].forEach(id=>$(id).addEventListener("input",()=>{updateCoverAdjustmentLabels();updateCoverAdjustmentPreview("")}));
+$("editSiteImage").addEventListener("change",()=>updateCoverAdjustmentPreview(""));
+$("resetCoverAdjustments").onclick=()=>{setCoverAdjustmentInputs({});updateCoverAdjustmentPreview("")};
+
+const cardHexPairs=[["editSiteCardColorA","editSiteCardColorAHex"],["editSiteCardColorB","editSiteCardColorBHex"]];
+function syncCardHexFromPicker(){cardHexPairs.forEach(([picker,hex])=>$(hex).value=$(picker).value.toUpperCase())}
+cardHexPairs.forEach(([picker,hex])=>{$(picker).addEventListener("input",()=>$(hex).value=$(picker).value.toUpperCase());$(hex).addEventListener("input",()=>{const v=$(hex).value.trim();if(/^#[0-9a-fA-F]{6}$/.test(v))$(picker).value=v})});
+const cardThemeColors={ocean:["#075985","#38bdf8"],sunset:["#9a3412","#fb923c"],emerald:["#064e3b","#34d399"],violet:["#4c1d95","#a78bfa"],rose:["#881337","#fb7185"],midnight:["#0f172a","#334155"]};
+$("editSiteCardStyle").onchange=()=>{const pair=cardThemeColors[$("editSiteCardStyle").value];if(pair){$("editSiteCardColorA").value=pair[0];$("editSiteCardColorB").value=pair[1]}};
+$("saveEditSite").onclick=async()=>{const id=$("editSiteId").value,name=$("editSiteName").value.trim(),url=$("editSiteUrl").value.trim(),categories=[...new Set($("editSiteCategories").value.split(",").map(v=>v.trim()).filter(Boolean))],description=$("editSiteDescription").value.trim();if(!name)return msg("editSiteStatus","Enter a server name.");if(!validUrl(url))return msg("editSiteStatus","Enter a valid http(s) URL.");try{$("saveEditSite").disabled=true;msg("editSiteStatus","Saving changes…");const ref=db.collection("websites").doc(id),snap=await ref.get();if(!snap.exists)throw Error("This server no longer exists.");let image=snap.data().image||"",cardBackgroundImage=snap.data().cardBackgroundImage||"";if($("editSiteRemoveImage").checked)image="";if($("editSiteImage").files[0])image=await compressImage($("editSiteImage").files[0]);if($("editSiteRemoveBackgroundImage").checked)cardBackgroundImage="";if($("editSiteBackgroundImage").files[0])cardBackgroundImage=await compressImage($("editSiteBackgroundImage").files[0]);await ref.update({type:$("editSiteType").value,name,url,categories:categories.length?categories:["Other"],category:categories[0]||"Other",description,image,cardBackgroundImage,cardBackgroundOpacity:Number($("editSiteBackgroundOpacity").value)||38,featured:$("editSiteFeatured").checked,verified:$("editSiteVerified").checked,cardStyle:$("editSiteCardStyle").value,cardColorA:safeCardColor($("editSiteCardColorA").value,"#6d5dfc"),cardColorB:safeCardColor($("editSiteCardColorB").value,"#e34b9b"),cardFont:$("editSiteCardFont").value,cardTitleSize:Number($("editSiteCardTitleSize").value),cardDescriptionSize:Number($("editSiteCardDescriptionSize").value),cardTagSize:Number($("editSiteCardTagSize").value),...coverAdjustmentsFromInputs()});closeEditSite();await loadWebsites();await loadAdmin()}catch(e){msg("editSiteStatus","Could not save: "+e.message)}finally{$("saveEditSite").disabled=false}};
+/* CREATED BY F3GZ  */
+window.approveSuggestion=async id=>{try{let r=await db.collection("suggestions").doc(id).get(),x=r.data();if(!x)return;if(x.status!=="pending")return toast("This submission has already been reviewed.");await db.collection("websites").add({type:x.type==="website"?"website":"discord",name:x.name,url:x.url,category:x.category||"Other",categories:[x.category||"Other"],description:x.description||"",image:x.image||"",featured:false,visits:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await r.ref.update({status:"approved"});await loadWebsites();await loadAdmin();toast("Submission approved and published.","success")}catch(e){toast("Could not approve: "+e.message)}};
+window.rejectSuggestion=async id=>{if(await f3gzConfirm("Mark this suggestion as rejected? It will remain in the list.",{confirmText:"Reject"})){await db.collection("suggestions").doc(id).update({status:"rejected"});loadAdmin()}};
+window.deleteSuggestion=async id=>{if(await f3gzConfirm("Permanently delete this suggestion? This cannot be undone.",{danger:true,confirmText:"Delete permanently"})){try{await db.collection("suggestions").doc(id).delete();await loadAdmin()}catch(e){toast("Could not delete suggestion: "+e.message)}}};
+window.closeReport=async id=>{await db.collection("reports").doc(id).update({status:"reviewed"});loadAdmin()};
+window.deleteReport=async id=>{if(await f3gzConfirm("Delete this report?",{danger:true,confirmText:"Delete"})){await db.collection("reports").doc(id).delete();loadAdmin()}};
+/* CREATED BY F3GZ — owner-managed custom ranks and permission definitions. */
+const F3GZ_PERMISSION_LABELS={
+  manageServers:"Manage servers",manageAnnouncements:"Manage announcements",
+  reviewSuggestions:"Review suggestions",reviewReports:"Review reports",
+  viewAnalytics:"View visitor activity",manageRanks:"Manage ranks",
+  manageProfiles:"Manage member profiles"
+};
+function rankPermissionInputs(target,selected={}){
+  const root=$(target);if(!root)return;
+  root.innerHTML=Object.entries(F3GZ_PERMISSION_LABELS).map(([key,label])=>`<label class="permission-option"><input type="checkbox" value="${key}" ${selected[key]?"checked":""}>${label}</label>`).join("");
+}
+function readRankPermissions(target){
+  const root=$(target),out={};if(root)root.querySelectorAll('input[type="checkbox"]').forEach(i=>out[i.value]=i.checked);return out;
+}
+async function loadRanks(){
+  if(!isAdmin)return;
+  try{
+    const snap=await db.collection("ranks").orderBy("createdAt","asc").get();
+    $("rankList").innerHTML=snap.empty?'<div class="empty">No custom ranks yet. Create your first rank above.</div>':snap.docs.map(d=>{
+      const r=d.data(),color=/^#[0-9a-f]{6}$/i.test(r.color||"")?r.color:"#e34b55";
+      const count=Object.values(r.permissions||{}).filter(Boolean).length;
+      return `<div class="rank-row"><div><span class="rank-pill" style="background:${color}22;color:${color};border:1px solid ${color}66">${esc(r.name||"Unnamed rank")}</span><div class="small">${count} enabled permissions</div></div><div class="row" style="flex:0 0 auto"><button type="button" onclick="editRank('${d.id}')">Edit permissions</button><button type="button" class="danger" onclick="deleteRank('${d.id}')">Delete</button></div></div>`;
+    }).join("");
+  }catch(e){$("rankList").textContent="Could not load ranks: "+e.message}
+}
+$("createRank").onclick=async()=>{
+  if(!isAdmin)return;
+  const name=$("newRankName").value.trim();if(!name)return msg("rankStatus","Enter a rank name.");
+  try{
+    $("createRank").disabled=true;
+    await db.collection("ranks").add({name,color:$("newRankColor").value,permissions:readRankPermissions("newRankPermissions"),createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:auth.currentUser.uid});
+    $("newRankName").value="";rankPermissionInputs("newRankPermissions");msg("rankStatus","Rank created.");toast("Custom rank created.");await loadRanks();
+  }catch(e){msg("rankStatus","Could not create rank: "+e.message)}
+  finally{$("createRank").disabled=false}
+};
+window.editRank=async id=>{
+  if(!isAdmin)return;
+  try{
+    const ref=db.collection("ranks").doc(id),snap=await ref.get();if(!snap.exists)return;
+    const r=snap.data(),host=$("f3gzDialogHost"),wrap=document.createElement("div");
+    wrap.className="f3gz-dialog-backdrop";
+    const card=document.createElement("div");card.className="f3gz-dialog";card.style.maxHeight="88svh";card.style.overflow="auto";
+    const title=document.createElement("h3");title.textContent="Edit rank";card.append(title);
+    const nameLabel=document.createElement("label");nameLabel.textContent="Rank name";nameLabel.className="field";
+    const nameInput=document.createElement("input");nameInput.maxLength=32;nameInput.value=r.name||"";nameLabel.append(nameInput);card.append(nameLabel);
+    const colorLabel=document.createElement("label");colorLabel.textContent="Badge color";colorLabel.className="field";
+    const colorInput=document.createElement("input");colorInput.type="color";colorInput.value=/^#[0-9a-f]{6}$/i.test(r.color||"")?r.color:"#e34b55";colorInput.style.width="76px";colorInput.style.height="44px";colorInput.style.padding="4px";colorLabel.append(colorInput);card.append(colorLabel);
+    const permTitle=document.createElement("p");permTitle.textContent="Choose the permissions this rank should have.";card.append(permTitle);
+    const grid=document.createElement("div");grid.className="permission-grid";
+    Object.entries(F3GZ_PERMISSION_LABELS).forEach(([key,label])=>{
+      const item=document.createElement("label");item.className="permission-option";
+      const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=!!r.permissions?.[key];checkbox.dataset.permission=key;
+      item.append(checkbox,document.createTextNode(label));grid.append(item);
+    });
+    card.append(grid);
+    const actions=document.createElement("div");actions.className="f3gz-dialog-actions";
+    const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Cancel";
+    const save=document.createElement("button");save.type="button";save.className="primary";save.textContent="Save rank";
+    const close=()=>wrap.remove();cancel.onclick=close;
+    save.onclick=async()=>{
+      const name=nameInput.value.trim();if(!name){toast("Enter a rank name.","error");nameInput.focus();return}
+      const permissions={};grid.querySelectorAll("input").forEach(box=>permissions[box.dataset.permission]=box.checked);
+      save.disabled=true;save.textContent="Saving…";
+      try{await ref.update({name,color:colorInput.value,permissions,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});close();toast("Rank and permissions updated.");await loadRanks()}
+      catch(e){save.disabled=false;save.textContent="Save rank";toast("Could not update rank: "+e.message,"error")}
+    };
+    actions.append(cancel,save);card.append(actions);wrap.append(card);wrap.addEventListener("click",e=>{if(e.target===wrap)close()});host.append(wrap);nameInput.focus();
+  }catch(e){toast("Could not edit rank: "+e.message,"error")}
+};
+window.deleteRank=async id=>{
+  if(!isAdmin)return;
+  if(!await f3gzConfirm("Delete this custom rank? This does not delete member accounts.",{danger:true,confirmText:"Delete rank"}))return;
+  try{await db.collection("ranks").doc(id).delete();toast("Rank deleted.");await loadRanks()}catch(e){toast("Could not delete rank: "+e.message,"error")}
+};
+rankPermissionInputs("newRankPermissions");
+$("logoutAdmin").onclick=async()=>{await auth.signOut();location.replace("/login.html?admin=1&next=%2Fadmin.html")};$("loginAdmin").onclick=()=>location.replace("/login.html?admin=1&next=%2Fadmin.html");
+auth.onAuthStateChanged(user=>{isAdmin=!!(user&&!user.isAnonymous&&isAdminEmail(user.email));if(!user){location.replace("/login.html?admin=1&next=%2Fadmin.html");return;}if(!isAdmin){$("adminLogin").classList.remove("hidden");$("adminLogin").innerHTML='<h2>Admin access required</h2><p>This account is not authorized to open the dashboard.</p><button class="primary" id="adminDeniedSignOut">Sign out</button><p><a href="/">Back to F3GZ Finder</a></p>';$("adminDeniedSignOut").onclick=()=>auth.signOut().then(()=>location.replace("/login.html?admin=1&next=%2Fadmin.html"));return;}$("adminLogin").classList.add("hidden");$("adminArea").classList.remove("hidden");showAdminPage("home");loadAdmin();setTimeout(showAdminSiteSummary,700);});
+</script><script>
+/* F3GZ CUSTOM SELECT SYSTEM — replaces native grey dropdown UI site-wide */
+(()=> {
+  const SELECTOR="select:not([multiple]):not([size])";
+  let serial=0,openControl=null;
+  const svgCheck='<svg class="f3gz-select-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>';
+  function close(control){if(!control)return;control.classList.remove("open");control.querySelector(".f3gz-select-trigger")?.setAttribute("aria-expanded","false");if(openControl===control)openControl=null}
+  function closeAll(except){document.querySelectorAll(".f3gz-select.open").forEach(c=>{if(c!==except)close(c)})}
+  function enhance(select){
+    if(select.dataset.f3gzEnhanced==="1"||select.multiple||select.size>0)return;
+    select.dataset.f3gzEnhanced="1";
+    const wrap=document.createElement("div");wrap.className="f3gz-select";wrap.dataset.selectId=String(++serial);
+    const trigger=document.createElement("button");trigger.type="button";trigger.className="f3gz-select-trigger";trigger.setAttribute("aria-haspopup","listbox");trigger.setAttribute("aria-expanded","false");
+    const value=document.createElement("span");value.className="f3gz-select-value";
+    const arrow=document.createElementNS("http://www.w3.org/2000/svg","svg");arrow.setAttribute("viewBox","0 0 24 24");arrow.setAttribute("class","f3gz-select-chevron");arrow.setAttribute("aria-hidden","true");arrow.innerHTML='<path d="m6 9 6 6 6-6"/>';
+    trigger.append(value,arrow);
+    const pop=document.createElement("div");pop.className="f3gz-select-popover";pop.setAttribute("role","listbox");
+    if(select.id)pop.id="f3gz-options-"+select.id;
+    trigger.setAttribute("aria-controls",pop.id||("f3gz-options-"+serial));
+    select.classList.add("f3gz-select-native");
+    select.parentNode.insertBefore(wrap,select);wrap.append(select,trigger,pop);
+    function selectedLabel(){const opt=select.options[select.selectedIndex];return opt?opt.textContent.trim():"Choose an option"}
+    function render(){
+      value.textContent=selectedLabel();
+      trigger.title=selectedLabel();
+      pop.replaceChildren();
+      const options=Array.from(select.options);
+      if(!options.length){const empty=document.createElement("div");empty.className="f3gz-select-empty";empty.textContent="No options available";pop.append(empty);return}
+      options.forEach((opt,index)=>{
+        const b=document.createElement("button");b.type="button";b.className="f3gz-select-option";b.setAttribute("role","option");b.setAttribute("aria-selected",String(index===select.selectedIndex));b.disabled=opt.disabled;
+        const label=document.createElement("span");label.textContent=opt.textContent.trim();b.append(label);
+        const icon=document.createElement("span");icon.innerHTML=svgCheck;b.append(icon.firstChild);
+        b.addEventListener("click",()=>{
+          if(opt.disabled)return;
+          select.selectedIndex=index;
+          select.dispatchEvent(new Event("input",{bubbles:true}));
+          select.dispatchEvent(new Event("change",{bubbles:true}));
+          render();close(wrap);trigger.focus();
+        });
+        pop.append(b);
+      });
+    }
+    function show(){
+      if(select.disabled)return;
+      closeAll(wrap);render();wrap.classList.add("open");trigger.setAttribute("aria-expanded","true");openControl=wrap;
+      const current=pop.querySelector('[aria-selected="true"]:not(:disabled)')||pop.querySelector("button:not(:disabled)");
+      if(current)current.scrollIntoView({block:"nearest"});
+    }
+    trigger.addEventListener("click",()=>wrap.classList.contains("open")?close(wrap):show());
+    trigger.addEventListener("keydown",e=>{
+      if(["ArrowDown","ArrowUp","Enter"," "].includes(e.key)){e.preventDefault();if(!wrap.classList.contains("open"))show();else move(e.key==="ArrowUp"?-1:1)}
+      else if(e.key==="Escape")close(wrap);
+    });
+    function move(dir){
+      const items=Array.from(pop.querySelectorAll("button:not(:disabled)"));if(!items.length)return;
+      let i=items.indexOf(document.activeElement);i=(i+dir+items.length)%items.length;items[i].focus();
+    }
+    pop.addEventListener("keydown",e=>{
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();move(e.key==="ArrowDown"?1:-1)}
+      else if(e.key==="Home"||e.key==="End"){e.preventDefault();const a=pop.querySelectorAll("button:not(:disabled)");(e.key==="Home"?a[0]:a[a.length-1])?.focus()}
+      else if(e.key==="Escape"){e.preventDefault();close(wrap);trigger.focus()}
+      else if(e.key==="Tab")close(wrap);
+    });
+    select.addEventListener("change",render);
+    select.addEventListener("input",render);
+    new MutationObserver(render).observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["disabled","label","value"]});
+    render();
+  }
+  function scan(root=document){if(root.matches?.(SELECTOR))enhance(root);root.querySelectorAll?.(SELECTOR).forEach(enhance)}
+  scan();
+  new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node)}))).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener("click",e=>{if(openControl&&!openControl.contains(e.target))close(openControl)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openControl)close(openControl)});
+})();
+</script><script>
+(()=>{
+ for(const listId of ['adminSites','adminWebsites']){
+ const list=document.getElementById(listId);if(!list)continue;
+ let pending=null,busy=false;
+ const rows=()=>Array.from(list.querySelectorAll('[data-listing-id]'));
+ function cleanup(p){
+  clearTimeout(p.timer);p.handle.removeEventListener('pointermove',p.move);p.handle.removeEventListener('pointerup',p.end);p.handle.removeEventListener('pointercancel',p.end);
+  p.card.classList.remove('dragging');if(p.handle.hasPointerCapture(p.id))p.handle.releasePointerCapture(p.id);if(pending===p)pending=null;
+ }
+ list.addEventListener('pointerdown',e=>{
+  const handle=e.target.closest('.server-drag-handle');if(!handle||busy||pending||e.button!==0)return;
+  const card=handle.closest('[data-listing-id]');if(!card)return;
+  e.preventDefault();const p={id:e.pointerId,handle,card,from:rows().indexOf(card),x:e.clientX,y:e.clientY,active:false};pending=p;
+  handle.setPointerCapture(e.pointerId);
+  p.timer=setTimeout(()=>{if(pending!==p)return;p.active=true;card.classList.add('dragging');if(navigator.vibrate)navigator.vibrate(25);},300);
+  p.move=ev=>{if(ev.pointerId!==p.id)return;
+   if(!p.active){if(Math.hypot(ev.clientX-p.x,ev.clientY-p.y)>10)cleanup(p);return;}
+   ev.preventDefault();const other=rows().find(x=>x!==card&&(()=>{const b=x.getBoundingClientRect();return ev.clientY>=b.top&&ev.clientY<=b.bottom;})());
+   if(other){const b=other.getBoundingClientRect();list.insertBefore(card,ev.clientY<b.top+b.height/2?other:other.nextSibling);}
+   const edge=50;if(ev.clientY<edge)window.scrollBy(0,-12);else if(ev.clientY>window.innerHeight-edge)window.scrollBy(0,12);
+  };
+  p.end=async ev=>{if(ev.pointerId!==p.id)return;const active=p.active,from=p.from,to=rows().indexOf(card);cleanup(p);
+   if(!active||from===to)return;if(ev.type==='pointercancel'){loadAdmin();return;}
+   busy=true;try{if(!isAdmin)throw Error('Admin access required');const snap=await db.collection('websites').get();const order=rows().map(x=>x.dataset.listingId);const batch=db.batch();order.forEach((key,n)=>{const doc=snap.docs.find(d=>d.id===key);if(doc)batch.update(doc.ref,{sortOrder:n});});await batch.commit();websites=websites.map(x=>order.includes(x.id)?{...x,sortOrder:order.indexOf(x.id)}:x);await loadAdmin();renderSites();toast('Listing order saved.','success',1800);}catch(err){console.error(err);toast('Could not save listing order.');loadAdmin();}finally{busy=false;}
+  };
+  handle.addEventListener('pointermove',p.move,{passive:false});handle.addEventListener('pointerup',p.end);handle.addEventListener('pointercancel',p.end);
+ });
+ }
+})();
+</script></body></html>
