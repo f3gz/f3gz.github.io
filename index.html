@@ -986,7 +986,7 @@ html.f3gz-installed-app #jailbreaks{display:none!important}
 <style>
 /* F3GZ main directory refresh — login-inspired surfaces */
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-body:not(.auth-locked){background:radial-gradient(ellipse at 50% -15%,color-mix(in srgb,var(--accent) 15%,var(--bg)) 0%,var(--bg) 57%);background-attachment:fixed}
+body:not(.auth-locked){background:radial-gradient(circle at 50% 30%,#1e264d 0%,#050714 100%);background-attachment:fixed}
 header{backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .hero h1{font-family:inherit;font-weight:700;letter-spacing:-.045em;line-height:1.15}
 .hero p{line-height:1.65}
@@ -1008,6 +1008,10 @@ header{backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:600px){.card{border-radius:18px}.card .thumb{height:140px;border-radius:17px 17px 0 0}.cardbody{padding:15px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* One fixed palette, matching the login screen. */
+body{--bg:#050714;--panel:#101527;--panel2:#1a2038;--line:#343b55;--text:#fff;--muted:#aeb9d2;--accent:#0078d4;color:var(--text)}
+body:not(.auth-locked){background:radial-gradient(circle at 50% 30%,#1e264d 0%,#050714 100%);background-attachment:fixed}
 </style>
 </head>
 <body class="auth-locked">
@@ -1023,8 +1027,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 
 <button id="f3gzInstallApp" type="button" aria-label="Install F3GZ Finder" title="Install F3GZ Finder" onclick="window.location.href='/install/'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></button><button id="f3gzSettingsButton" type="button" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.6-1.5L13.6 2h-3.2L10 5.1a8 8 0 0 0-2.6 1.5L5 5.6 3 9l2 1.5a7 7 0 0 0 0 3L3 15l2 3.4 2.4-1a8 8 0 0 0 2.6 1.5l.4 3.1h3.2l.4-3.1a8 8 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></button><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="Open menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><svg class="menu-lines-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
-<button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button id="themeToggle" type="button" class="icon-btn theme-btn" aria-label="Change color theme" title="Change color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeToggleLabel">Theme: Blue</span></button><button id="profileButton" type="button" class="profile-chip hidden"></button><button id="memberSignOut" type="button" class="hidden">Sign out</button>
-</div></nav></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Customize how the discovery hub looks and feels.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button class="active" data-stab="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.3-3.5 1.8 1.8 0 0 1 1.2-3.1H18a3 3 0 0 0 3-3c0-4.6-4-8.4-9-8.4Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="16" cy="8.2" r="1"/></svg>Themes</button><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabThemes" class="f3gz-theme-page"><div id="f3gzThemeGrid" class="f3gz-theme-grid"></div><div class="f3gz-theme-pagination"><button id="f3gzThemePrev" type="button" aria-label="Previous themes"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span id="f3gzThemePageLabel">1 / 4</span><button id="f3gzThemeNext" type="button" aria-label="Next themes"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></section><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3>
+<button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button id="profileButton" type="button" class="profile-chip hidden"></button><button id="memberSignOut" type="button" class="hidden">Sign out</button>
+</div></nav></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Manage site effects and music.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3>
 <label class="f3gz-settings-option"><span>New Year fireworks<small>Colourful fireworks across the screen</small></span><input id="f3gzFireworksToggle" type="checkbox"></label></section><section id="f3gzTabMusic" class="f3gz-settings-section" hidden><h3>Background music</h3>
 <div id="f3gzCodepenMusic" class="f3gz-codepen-music">
   <div class="player-block">
@@ -1339,10 +1343,7 @@ window.showCommentReactions=(postId,commentId)=>{const strip=document.getElement
 
 
 
-const F3GZ_THEME_CYCLE=["blue","purple","red","green","orange","black","vicecity"];
-function applyTheme(theme){if(!F3GZ_THEME_CYCLE.includes(theme))theme="blue";document.body.dataset.theme=theme;localStorage.setItem("f3gz_theme",theme);const label=theme.charAt(0).toUpperCase()+theme.slice(1);$("themeToggleLabel").textContent="Theme: "+label;$("themeToggle").setAttribute("aria-label","Current theme: "+label);$("themeToggle").title="Current theme: "+label;}
-$("themeToggle").onclick=()=>{const current=F3GZ_THEME_CYCLE.indexOf(document.body.dataset.theme);applyTheme(F3GZ_THEME_CYCLE[(current+1)%F3GZ_THEME_CYCLE.length])};
-applyTheme(localStorage.getItem("f3gz_theme")||"blue");
+
 loadWebsites();loadNews();setDirectoryType("discord");window.addEventListener("load",()=>setTimeout(()=>$("f3gzLoader")?.classList.add("done"),450));setTimeout(()=>$("f3gzLoader")?.classList.add("done"),2500);
   /* CREATED BY F3GZ  */
 const F3GZ_ICON_SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
@@ -1438,28 +1439,6 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",()=>{stopPresence()});
   /* CREATED BY F3GZ  */
-const F3GZ_THEMES=["red","blue","purple","green","orange","black","gold","diamond","ocean","emerald","venetian","forest","midnight","rose","arctic","sunset","halloween","whatsapp","lavender","crimson","cody"];
-const F3GZ_THEME_NAMES={"red":"Red","blue":"Blue","purple":"Purple","green":"Green","orange":"Orange","black":"Black","gold":"Gold","diamond":"Diamond","ocean":"Ocean","emerald":"Emerald","venetian":"Venetian","forest":"Forest","midnight":"Midnight","rose":"Rose","arctic":"Arctic","sunset":"Sunset","halloween":"Halloween","whatsapp":"Whatsapp","lavender":"Lavender","crimson":"Crimson","cody":"Cody"};
-applyTheme=function(theme){
-  if(!F3GZ_THEMES.includes(theme)) theme="red";
-  document.body.dataset.theme=theme;
-  localStorage.setItem("f3gz_theme",theme);
-  const toggle=$("themeToggle");
-  if(toggle){
-    $("themeToggleLabel").textContent="Theme: "+F3GZ_THEME_NAMES[theme];
-    toggle.setAttribute("aria-label","Current theme: "+F3GZ_THEME_NAMES[theme]+". Tap to change.");
-    toggle.title="Current theme: "+F3GZ_THEME_NAMES[theme]+" — tap to change";
-  }
-};
-applyTheme(localStorage.getItem("f3gz_theme")||"red");
-$("themeToggle").onclick=()=>{
-  const current=document.body.dataset.theme||"red";
-  applyTheme(F3GZ_THEMES[(F3GZ_THEMES.indexOf(current)+1)%F3GZ_THEMES.length]);
-};
-
-
-
-
 const adminNav=document.createElement("button");adminNav.className="admin-nav hidden";adminNav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6zM9 12l2 2 4-4"/></svg><span>Admin</span>';adminNav.setAttribute("aria-label","Admin");adminNav.title="Admin";adminNav.onclick=()=>{if(isAdmin){const tab=window.open("/admin.html","_blank","noopener");if(!tab)alert("Allow pop-ups to open the admin panel.");}};document.querySelector("#navMenu").appendChild(adminNav);
 </script>
 <script>
@@ -1742,7 +1721,7 @@ const adminNav=document.createElement("button");adminNav.className="admin-nav hi
 <script>
 
 </script>
-<script>(()=>{const $=id=>document.getElementById(id),m=$("f3gzSettingsModal"),g=$("f3gzThemeGrid");if(!m||!g)return;const ns=["red","blue","purple","green","orange","black","gold","diamond","ocean","emerald","venetian","forest","midnight","rose","arctic","sunset","halloween","whatsapp","lavender","crimson","cody","vicecity"],pal={"red":["#e34b55","#100b0d","#211417","#fff4f4"],"blue":["#4b83ed","#071321","#102a43","#eff7ff"],"purple":["#b58aff","#100b18","#21172d","#fbf4ff"],"green":["#52d18a","#07140e","#14251b","#effff5"],"orange":["#ff9b45","#170e0a","#2b1c13","#fff4e9"],"black":["#f0f0f0","#050505","#171717","#f5f5f5"],"gold":["#e7b84f","#090806","#17130d","#fff7e6"],"diamond":["#c78cff","#090712","#171326","#f8efff"],"ocean":["#35c7ed","#06131d","#0c2433","#e8faff"],"emerald":["#54d995","#06140f","#10251b","#edfff4"],"venetian":["#e65b66","#17090b","#2a1216","#fff0f0"],"forest":["#b9c879","#10140e","#1c261a","#f2f5e9"],"midnight":["#829cff","#080a13","#111625","#f0f4ff"],"rose":["#e99abc","#160d13","#281923","#fff1f7"],"arctic":["#9ceaff","#0b151b","#172832","#f0fcff"],"sunset":["#ff9869","#1a0d17","#2b1727","#fff1e9"],"halloween":["#ff8a24","#130b08","#24160e","#fff3df"],"whatsapp":["#20c985","#07130f","#10231b","#effff5"],"lavender":["#c4a1ff","#130f1d","#211b31","#f8f1ff"],"crimson":["#ff456b","#16080c","#2a1018","#fff0f3"],"cody":["#13b9d8","#090e12","#151f25","#effcff"],"vicecity":["#ff5da2","#100d1c","#21172b","#fff4f8"]},pretty=n=>({blue:"Ocean Blue",venetian:"Venetian Red",rose:"Rose Gold"}[n]||n[0].toUpperCase()+n.slice(1));const tiles=ns.map(n=>{const [a,b,p,f]=pal[n];const x=document.createElement("button");x.type="button";x.className="f3gz-theme-tile";x.dataset.theme=n;x.style.cssText="--pacc:"+a+";--pbg:"+b+";--ppanel:"+p+";--pfg:"+f;x.innerHTML='<div class="f3gz-theme-preview"><div class="f3gz-preview-top"><span>F3GZ</span><i></i></div><div class="f3gz-preview-body"><div class="f3gz-preview-card"><div class="f3gz-preview-cover"></div><div class="f3gz-preview-lines"><i></i><i></i></div></div><div class="f3gz-preview-card"><div class="f3gz-preview-cover"></div><div class="f3gz-preview-lines"><i></i><i></i></div></div></div></div><div class="f3gz-theme-meta"><span>'+pretty(n)+'</span><small>Preview</small></div>';x.onclick=()=>{applyTheme(n);sync()};return x});let page=0;const pageSize=6,pages=Math.ceil(tiles.length/pageSize),label=$("f3gzThemePageLabel"),prev=$("f3gzThemePrev"),next=$("f3gzThemeNext");function renderPage(){g.replaceChildren(...tiles.slice(page*pageSize,(page+1)*pageSize));label.textContent=(page+1)+" / "+pages;prev.disabled=page===0;next.disabled=page===pages-1}prev.onclick=()=>{if(page>0){page--;renderPage()}};next.onclick=()=>{if(page<pages-1){page++;renderPage()}};renderPage();function sync(){g.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",x.dataset.theme===(document.body.dataset.theme||"blue")));$("f3gzFireworksToggle").checked=localStorage.getItem("f3gz_fireworks")==="on";const a=$("f3gzRadioAudio"),musicToggle=$("f3gzMusicToggleSetting");if(musicToggle)musicToggle.checked=!!a&&!a.paused&&!a.muted}function close(){m.classList.remove("open");document.body.style.overflow=""}$("f3gzSettingsButton").onclick=()=>{sync();m.classList.add("open");document.body.style.overflow="hidden"};$("f3gzSettingsClose").onclick=close;m.onclick=e=>{if(e.target===m)close()};document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});document.querySelectorAll("[data-stab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-stab]").forEach(z=>z.classList.toggle("active",z===b));["Themes","Effects","Music"].forEach(n=>$("f3gzTab"+n).hidden=b.dataset.stab!==n.toLowerCase())});$("f3gzFireworksToggle").onchange=e=>{localStorage.setItem("f3gz_fireworks",e.target.checked?"on":"off");location.reload()};})();</script>
+<script>(()=>{const $=id=>document.getElementById(id),m=$("f3gzSettingsModal"),button=$("f3gzSettingsButton"),closeButton=$("f3gzSettingsClose");if(!m||!button||!closeButton)return;function close(){m.classList.remove("open");document.body.style.overflow="";button.focus()}button.addEventListener("click",()=>{const fireworks=$("f3gzFireworksToggle"),audio=$("f3gzRadioAudio"),music=$("f3gzMusicToggleSetting");if(fireworks)fireworks.checked=localStorage.getItem("f3gz_fireworks")==="on";if(music)music.checked=!!audio&&!audio.paused&&!audio.muted;m.classList.add("open");document.body.style.overflow="hidden"});closeButton.addEventListener("click",close);m.addEventListener("click",e=>{if(e.target===m)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&m.classList.contains("open"))close()});const tabs=[...m.querySelectorAll("[data-stab]")];function selectTab(b){tabs.forEach(t=>t.classList.toggle("active",t===b));["Effects","Music"].forEach(n=>{const section=$("f3gzTab"+n);if(section)section.hidden=b.dataset.stab!==n.toLowerCase()})}tabs.forEach(b=>b.addEventListener("click",()=>selectTab(b)));if(tabs[0])selectTab(tabs[0]);const fireworks=$("f3gzFireworksToggle");if(fireworks)fireworks.addEventListener("change",()=>{localStorage.setItem("f3gz_fireworks",fireworks.checked?"on":"off");location.reload()})})();</script>
 
 <script>
 /* F3GZ FIREWORKS ENGINE — lightweight canvas effect */
