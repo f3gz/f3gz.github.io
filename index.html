@@ -1544,7 +1544,7 @@ function setDirectoryType(type){directoryType=type==="website"?"website":"discor
 $("showDiscordDirectory").onclick=()=>setDirectoryType("discord");$("showWebsiteDirectory").onclick=()=>setDirectoryType("website");
 
 function setDirectoryMode(next){mode=next;f3gzSetShareParams({tab:"home",directory:directoryType,view:next==="all"?null:next});renderSites()}
-$("featuredSites").onclick=()=>setDirectoryMode("featured");$("recentSites").onclick=()=>setDirectoryMode("recent");
+
 (function restoreF3GZSharedTab(){const p=new URLSearchParams(location.search),tab=p.get("tab")||"home",directory=p.get("directory"),view=p.get("view");f3gzOpenSharedTab(tab);if(tab==="home"&&directory)setDirectoryType(directory);if(tab==="home"&&view&&["favorites","featured","recent"].includes(view))setDirectoryMode(view)})();
 (function cleanF3GZDefaultUrl(){const u=new URL(location.href),p=u.searchParams;if(u.pathname==="/"&&!u.hash&&[...p.keys()].length>0&&[...p.keys()].every(k=>k==="tab"||k==="directory")&&(!p.has("tab")||p.get("tab")==="home")&&(!p.has("directory")||p.get("directory")==="discord"))history.replaceState(history.state,"","/");})();
 window.toggleFav=id=>{let a=JSON.parse(localStorage.getItem("f3gz_favs")||"[]");a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem("f3gz_favs",JSON.stringify(a));if(mode==="favorites"&&!a.includes(id)){toast("Removed from favorites.","info");}else{toast(a.includes(id)?"Added to favorites.":"Removed from favorites.","success",1800)}renderSites()};
