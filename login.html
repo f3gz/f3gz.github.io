@@ -144,14 +144,17 @@ load();setInterval(()=>{if(pool.length)rotate();else load()},300000);
 })();
 
 const params=new URLSearchParams(location.search);
-function safeNext(){try{const u=new URL(params.get("next")||"/",location.origin);if(u.origin===location.origin&&u.pathname!=="/login.html"&&u.pathname!=="/login")return u.pathname+u.search+u.hash}catch{}return "/";}
-const next=safeNext();
+const RETURN_KEY="f3gz_login_return";
+function safeTarget(value){try{const u=new URL(value||"/",location.origin);if(u.origin===location.origin&&u.pathname!=="/login.html"&&u.pathname!=="/login")return u.pathname+u.search+u.hash}catch{}return "/";}
+function isDefaultTarget(value){try{const u=new URL(value,location.origin);const p=u.searchParams;return u.pathname==="/"&&!u.hash&&[...p.keys()].every(k=>k==="tab"||k==="directory")&&(!p.has("tab")||p.get("tab")==="home")&&(!p.has("directory")||p.get("directory")==="discord")}catch{return false}}
+let next="/";
+try{const stored=sessionStorage.getItem(RETURN_KEY);if(params.has("next")){next=safeTarget(params.get("next"));if(isDefaultTarget(next))next="/";sessionStorage.setItem(RETURN_KEY,next);if(!params.has("admin")&&location.search)history.replaceState(history.state,"","/login.html"+location.hash);}else if(stored){next=safeTarget(stored);if(isDefaultTarget(next))next="/";}}catch{next=safeTarget(params.get("next"));if(isDefaultTarget(next))next="/";}
 const usernamePattern=/^[A-Za-z][A-Za-z0-9_]{5,23}$/;
 const ADMIN_EMAILS=new Set(["free.zyfaro@gmail.com","mehmetrustem31@gmail.com"]);
 const isAdminEmail=email=>ADMIN_EMAILS.has(String(email||"").trim().toLowerCase());
 let registrationInProgress=false,redirecting=false;
 const persistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>auth.setPersistence(firebase.auth.Auth.Persistence.SESSION));
-function go(){if(!redirecting){redirecting=true;location.replace(next);}}
+function go(){if(!redirecting){redirecting=true;try{sessionStorage.removeItem(RETURN_KEY)}catch{}location.replace(next);}}
 function msg(id,text){$(id).textContent=text;}
 function setBusy(button,busy){button.disabled=busy;}
 function showAdmin(show){$("memberAuth").hidden=show;$("adminGate").hidden=!show;$("showAdminLogin").hidden=show;if(show)requestAnimationFrame(()=>$("gateAdminEmail").focus());}
