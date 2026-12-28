@@ -1197,6 +1197,10 @@ button:hover{box-shadow:0 3px 7px #000a,inset 0 1px 0 #ffffff2b}
 button:active{box-shadow:0 2px 6px #0009,inset 0 2px 6px #0006}
 #sites .card .verified-cover-badge{backdrop-filter:none;-webkit-backdrop-filter:none}
 </style>
+<style id="f3gz-mobile-render-performance">
+/* The header scrolls naturally; a translucent surface preserves its look without a live blur. */
+body>header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
 <style id="f3gz-header-search-style">
 .f3gz-search-wrap{position:relative;display:inline-flex;align-items:center;margin-right:8px}
 #f3gzSearchToggle{display:grid;place-items:center;width:48px;height:48px;min-width:48px;min-height:48px;box-sizing:border-box;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);cursor:pointer}
@@ -1249,7 +1253,7 @@ button:active{box-shadow:0 2px 6px #0009,inset 0 2px 6px #0006}
       </div>
       <div class="player__box">
         <div class="player__wave-box"><div class="player__bars" id="bars" aria-label="Audio waveform seek control"></div></div>
-        <audio crossorigin="anonymous" id="audioPlayer" class="player__audio" preload="metadata"></audio>
+        <audio crossorigin="anonymous" id="audioPlayer" class="player__audio" preload="none"></audio>
       </div>
       <div class="player__info">
         <div class="player__music-info">
@@ -1520,7 +1524,7 @@ if(!list.length){$("sites").innerHTML='<div class="empty">No websites found yet.
 const pageCount=Math.ceil(list.length/DIRECTORY_PAGE_SIZE),page=Math.min(directoryPages[directoryType]||1,pageCount);
 directoryPages[directoryType]=page;
 const pageItems=list.slice((page-1)*DIRECTORY_PAGE_SIZE,page*DIRECTORY_PAGE_SIZE);
-$("sites").innerHTML=pageItems.map(s=>{let f=JSON.parse(localStorage.getItem("f3gz_favs")||"[]").includes(s.id);return `<article class="card"><div class="thumb">${s.image?`<img src="${esc(s.image)}" alt="" style="${coverImageStyle(s)}">`:(directoryType==="discord"?'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:34px;height:34px;fill:currentColor"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 13 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-5.3-12.6Z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>')}${f3gzCardIconRow(s)}</div><div class="cardbody"><div class="category-tags">${siteCategories(s).map(c=>`<span class="badge">${esc(c)}</span>`).join("")}${s.featured?'<span class="badge">Featured</span>':""}</div><h3>${esc(s.name)}${s.verified?verifiedIcon():""}</h3><p class="muted">${esc(s.description||"No description.")}</p><button type="button" onclick="showSiteDetails('${s.id}')" style="margin:0 0 9px">View full details</button><div class="card-actions"><button class="primary" onclick="openSite('${s.id}')">↗ Open</button><button class="copy-share-icon" type="button" onclick="copySiteLink('${s.id}')" title="Copy F3GZ share link" aria-label="Copy F3GZ share link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><button class="fav-btn" type="button" onclick="toggleFav('${s.id}')" aria-label="${f?"Remove favorite":"Add favorite"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></button></div>${String(s.type||"discord").toLowerCase()==="discord"?f3gzDiscordStatsMarkup(s):""}<div class="small">${Number(s.visits||0)} recorded visits</div></div></article>`}).join("");
+$("sites").innerHTML=pageItems.map(s=>{let f=JSON.parse(localStorage.getItem("f3gz_favs")||"[]").includes(s.id);return `<article class="card"><div class="thumb">${s.image?`<img src="${esc(s.image)}" alt="" loading="lazy" decoding="async" style="${coverImageStyle(s)}">`:(directoryType==="discord"?'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:34px;height:34px;fill:currentColor"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 13 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-5.3-12.6Z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>')}${f3gzCardIconRow(s)}</div><div class="cardbody"><div class="category-tags">${siteCategories(s).map(c=>`<span class="badge">${esc(c)}</span>`).join("")}${s.featured?'<span class="badge">Featured</span>':""}</div><h3>${esc(s.name)}${s.verified?verifiedIcon():""}</h3><p class="muted">${esc(s.description||"No description.")}</p><button type="button" onclick="showSiteDetails('${s.id}')" style="margin:0 0 9px">View full details</button><div class="card-actions"><button class="primary" onclick="openSite('${s.id}')">↗ Open</button><button class="copy-share-icon" type="button" onclick="copySiteLink('${s.id}')" title="Copy F3GZ share link" aria-label="Copy F3GZ share link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><button class="fav-btn" type="button" onclick="toggleFav('${s.id}')" aria-label="${f?"Remove favorite":"Add favorite"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></button></div>${String(s.type||"discord").toLowerCase()==="discord"?f3gzDiscordStatsMarkup(s):""}<div class="small">${Number(s.visits||0)} recorded visits</div></div></article>`}).join("");
 renderDirectoryPagination(pageCount,page);
 f3gzRefreshDiscordStats(pageItems.filter(s=>String(s.type||"discord").toLowerCase()==="discord")).then(()=>{document.querySelectorAll("#sites .discord-card-stats").forEach((node,i)=>{const sites=pageItems.filter(s=>String(s.type||"discord").toLowerCase()==="discord");if(sites[i])node.outerHTML=f3gzDiscordStatsMarkup(sites[i]);});});
 }
@@ -1897,12 +1901,6 @@ const adminNav=document.createElement("button");adminNav.className="admin-nav hi
       name.className="playlist__song-name";
       name.textContent=parts.slice(1).join(" - ");
       song.append(name);
-      const probe=new Audio();
-      probe.preload="metadata";
-      probe.src=track.url;
-      probe.addEventListener("loadedmetadata",()=>{
-        item.querySelector(".playlist__duration").textContent=makeTime(probe.duration);
-      },{once:true});
       const choose=()=>{
         loadTrack(index);
         if(autoplayBtn.checked)startPlayback();
@@ -1961,7 +1959,7 @@ const adminNav=document.createElement("button");adminNav.className="admin-nav hi
     duration.textContent=makeTime(audio.duration-audio.currentTime);
     if(!audio.paused)updateBars();
   });
-  audio.addEventListener("loadedmetadata",()=>{duration.textContent=makeTime(audio.duration)});
+  audio.addEventListener("loadedmetadata",()=>{duration.textContent=makeTime(audio.duration);const row=playlistItems[currentIndex];if(row)row.querySelector(".playlist__duration").textContent=makeTime(audio.duration)});
   audio.addEventListener("play",()=>{
     updateButtons(true);
     const animate=()=>{
