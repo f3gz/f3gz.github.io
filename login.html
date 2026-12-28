@@ -90,7 +90,21 @@ form{display:flex;flex-direction:column;align-items:center}
 .preview-tag{font-size:9px;padding:4px 7px}
 @media(max-width:600px){.login-visual{height:220px}.login-preview{height:155px;padding:12px}.preview-body{gap:6px}.preview-body b{font-size:13px}.preview-body small{font-size:8px}.preview-avatar{width:23px;height:23px;font-size:11px}.preview-badges{margin-top:9px;gap:4px}.preview-badges img,.preview-verified{width:15px;height:15px}.preview-tag{display:inline-flex;font-size:7px;padding:3px 5px}}
 @media(max-height:650px) and (min-width:601px){.login-visual{height:210px}.login-preview{height:170px}}
-.login-faq{width:min(100%,700px);margin:55px auto 0;text-align:left}.login-faq h2{text-align:center;font-size:clamp(24px,5vw,34px);font-weight:500;margin:0 0 32px}.login-faq details{background:#101010;border:1px solid #222;border-radius:20px;margin:0 0 14px;overflow:hidden}.login-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px;list-style:none;cursor:pointer;font-size:clamp(16px,4vw,22px)}.login-faq summary::-webkit-details-marker{display:none}.login-faq svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.login-faq details[open] svg{transform:rotate(180deg)}.login-faq details p{color:#aaa;margin:0;padding:0 22px 22px;line-height:1.6}</style>
+.login-screen{overflow:visible}
+html{scrollbar-width:thin;scrollbar-color:var(--login-accent) #101010;scroll-behavior:smooth}
+html::-webkit-scrollbar{width:6px}html::-webkit-scrollbar-track{background:#101010}html::-webkit-scrollbar-thumb{background:var(--login-accent);border-radius:10px}
+.login-faq{width:min(100%,440px);margin:44px auto 0;text-align:left}
+.login-faq h2{text-align:center;font-size:clamp(22px,4vw,28px);font-weight:500;margin:0 0 26px}
+.login-faq details{background:#101010;border:1px solid #222;border-radius:14px;margin:0 0 9px;box-shadow:0 8px 22px #0006;animation:faqFloat 5s ease-in-out infinite}
+.login-faq details:nth-of-type(2n){animation-delay:-2.5s}
+.login-faq summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;list-style:none;cursor:pointer;font-size:clamp(14px,3.5vw,18px)}
+.login-faq summary::-webkit-details-marker{display:none}
+.login-faq svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.login-faq details[open] svg{transform:rotate(180deg)}
+.login-faq details p{color:#aaa;margin:0;padding:0 16px 16px;line-height:1.5;font-size:13px}
+@keyframes faqFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.login-faq details{animation:none}html{scroll-behavior:auto}}
+</style>
 <link rel="stylesheet" href="/login.css?v=4">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
