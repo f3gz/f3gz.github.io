@@ -2202,6 +2202,10 @@ const adminNav=document.createElement("button");adminNav.className="admin-nav hi
 @keyframes detailBackdropOut{to{opacity:0}}
 @keyframes detailExit{to{opacity:0;transform:translateY(18px) scale(.975)}}
 @media(prefers-reduced-motion:reduce){#siteDetailModal.is-closing,#siteDetailModal.is-closing .site-detail-card{animation-duration:.01ms}}
+/* Blend uploaded covers into the directory card surface without recoloring artwork */
+.card .thumb:has(> img)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent 45%,color-mix(in srgb,var(--panel) 35%,transparent) 76%,var(--panel) 100%)}
+.card .thumb>img{display:block}
+.card .thumb .verified-cover-badge,.card .thumb .card-icon-row,.card .thumb .f3gz-card-icons{z-index:2}
 </style>
 <div id="jailbreakInstructions" role="dialog" aria-modal="true" aria-labelledby="jailbreakInstructionsTitle" hidden><div class="instruction-panel">
 <button type="button" class="instruction-close" aria-label="Close instructions">×</button>
