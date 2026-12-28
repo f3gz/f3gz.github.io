@@ -77,17 +77,30 @@ form{display:flex;flex-direction:column;align-items:center}
 @media(max-height:650px) and (min-width:601px){.login-screen{padding-top:70px}.login-visual{height:230px}.login-preview{height:180px;top:15px}.preview-cover{height:105px}}
 @media(prefers-reduced-motion:reduce){.login-preview{animation:none}}
 
+/* Text-only rotating login cards */
+.login-visual{height:300px}.login-visual:after{inset:72% 0 -4%}
+.login-preview{height:210px;display:flex;flex-direction:column;justify-content:center;padding:20px}
+.preview-body{padding:0;white-space:normal;align-items:flex-start;gap:10px}
+.preview-body b{font-size:clamp(16px,2.5vw,24px);line-height:1.1;white-space:normal;overflow-wrap:anywhere}
+.preview-body small{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+.preview-avatar{width:32px;height:32px;font-size:15px}
+.preview-badges{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.preview-badges img,.preview-verified{width:20px;height:20px;object-fit:contain;display:inline-flex}
+.preview-verified{color:#4d91ff}.preview-verified svg{width:100%;height:100%}
+.preview-tag{font-size:9px;padding:4px 7px}
+@media(max-width:600px){.login-visual{height:220px}.login-preview{height:155px;padding:12px}.preview-body{gap:6px}.preview-body b{font-size:13px}.preview-body small{font-size:8px}.preview-avatar{width:23px;height:23px;font-size:11px}.preview-badges{margin-top:9px;gap:4px}.preview-badges img,.preview-verified{width:15px;height:15px}.preview-tag{display:inline-flex;font-size:7px;padding:3px 5px}}
+@media(max-height:650px) and (min-width:601px){.login-visual{height:210px}.login-preview{height:170px}}
 </style>
-<link rel="stylesheet" href="/login.css?v=3">
+<link rel="stylesheet" href="/login.css?v=4">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<style>.login-visual .preview-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:1;background:#101010}.login-visual .preview-cover>span{position:relative;z-index:2}.login-visual .preview-cover>span[hidden]{display:none!important}.login-visual .preview-body>div{min-width:0}.login-visual .preview-body small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}</style></head>
+</head>
 <body>
 <main class="login-screen" id="loginScreen" hidden>
   <a class="login-brand" href="/" aria-label="F3GZ Finder home">f3gz<span>.</span></a>
   <section class="login-content" aria-label="F3GZ guest access">
-    <div class="login-visual" aria-hidden="true"><div class="login-preview preview-left"><div class="preview-cover cover-left"><span>F3GZ</span></div><div class="preview-body"><span class="preview-avatar">F</span><div><b>F3GZ Community</b><small>Discover your next server</small></div><span class="preview-tag">Verified</span></div></div><div class="login-preview preview-center"><div class="preview-cover cover-center"><span>PLAY<br>TOGETHER.</span></div><div class="preview-body"><span class="preview-avatar">D</span><div><b>Discord Servers</b><small>Find communities you'll love</small></div><span class="preview-tag">Explore</span></div></div><div class="login-preview preview-right"><div class="preview-cover cover-right"><span>F3GZ<br><small>FINDER</small></span></div><div class="preview-body"><span class="preview-avatar">W</span><div><b>Websites &amp; Projects</b><small>Explore something new</small></div><span class="preview-tag">Discover</span></div></div></div>
+    <div class="login-visual" aria-hidden="true"><div class="login-preview preview-left"><div class="preview-body"><span class="preview-avatar">F</span><div><b>F3GZ Community</b><small>Discover your next server</small></div></div><div class="preview-badges"></div></div><div class="login-preview preview-center"><div class="preview-body"><span class="preview-avatar">D</span><div><b>Discord Servers</b><small>Find communities you'll love</small></div></div><div class="preview-badges"></div></div><div class="login-preview preview-right"><div class="preview-body"><span class="preview-avatar">W</span><div><b>Websites &amp; Projects</b><small>Explore something new</small></div></div><div class="preview-badges"></div></div></div>
     <div id="memberAuth">
       
       <p class="login-subtitle">F3GZ Finder</p>
@@ -123,8 +136,8 @@ const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById
 
 // Rotate three distinct public listing previews without changing authentication.
 (()=>{const cards=[...document.querySelectorAll(".login-preview")];let pool=[],previous=new Set(),loading=false;
-const safeImage=v=>{try{const u=new URL(v,location.origin);return ["https:","http:"].includes(u.protocol)||u.protocol==="data:"&&/^data:image\//i.test(v)?u.href:""}catch{return ""}};
-function render(site,card){const name=String(site.name||"Community");const title=card.querySelector(".preview-body b"),desc=card.querySelector(".preview-body small"),avatar=card.querySelector(".preview-avatar"),tag=card.querySelector(".preview-tag"),cover=card.querySelector(".preview-cover");title.textContent=name;desc.textContent=site.description||site.category||"Explore on F3GZ";tag.textContent=site.verified?"Verified":site.type==="website"?"Website":"Discord";avatar.textContent=name[0].toUpperCase();const url=safeImage(site.image);cover.querySelectorAll("img").forEach(i=>i.remove());const fallback=cover.querySelector(":scope > span");if(url){const img=new Image();img.alt="";img.loading="eager";img.onload=()=>{fallback.hidden=true};img.onerror=()=>{img.remove();fallback.hidden=false};img.src=url;cover.prepend(img)}fallback.textContent=name;card.setAttribute("aria-label",name);}
+const awardUrl=v=>{const u=String(v||"");return /^https:\/\/www\.svgrepo\.com\/download\/\d+\/[a-z0-9-]+\.svg$/.test(u)?u:""};
+function render(site,card){const name=String(site.name||"Community");const title=card.querySelector(".preview-body b"),desc=card.querySelector(".preview-body small"),avatar=card.querySelector(".preview-avatar"),badges=card.querySelector(".preview-badges");title.textContent=name;desc.textContent=site.description||site.category||"Explore on F3GZ";avatar.textContent=name[0].toUpperCase();badges.replaceChildren();if(site.verified){const v=document.createElement("span");v.className="preview-verified";v.title="Verified";v.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5 14.6 4.2 17.6 4.1 18.5 7 20.9 8.8 20 11.7 20.9 14.6 18.5 16.4 17.6 19.3 14.6 19.2 12 20.7 9.4 19.2 6.4 19.3 5.5 16.4 3.1 14.6 4 11.7 3.1 8.8 5.5 7 6.4 4.1 9.4 4.2z"/><path fill="none" stroke="#fff" stroke-width="2" d="m8.2 12.1 2.5 2.5 5.2-5.4"/></svg>';badges.append(v)}const seen=new Set();const add=v=>{const u=awardUrl(v);if(!u||seen.has(u))return;seen.add(u);const img=document.createElement("img");img.src=u;img.alt="";img.title="Server badge";badges.append(img)};add(site.coverBadge);(Array.isArray(site.serverBadges)?site.serverBadges:[]).forEach(v=>add(typeof v==="string"?v:v.icon||v.url));const label=document.createElement("span");label.className="preview-tag";label.textContent=site.type==="website"?"Website":"Discord";badges.append(label);card.setAttribute("aria-label",name);}
 function rotate(){if(!pool.length)return;const fresh=pool.filter(x=>!previous.has(x.id));const candidates=[...fresh,...pool.filter(x=>previous.has(x.id))];for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}const picked=candidates.slice(0,cards.length);picked.forEach((site,i)=>render(site,cards[i]));previous=new Set(picked.map(x=>x.id));}
 async function load(){if(loading)return;loading=true;try{const snap=await db.collection("websites").get();pool=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name);rotate()}catch(e){console.warn("Login previews unavailable",e)}finally{loading=false}}
 load();setInterval(()=>{if(pool.length)rotate();else load()},300000);
