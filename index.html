@@ -2202,34 +2202,6 @@ const adminNav=document.createElement("button");adminNav.className="admin-nav hi
 @keyframes detailBackdropOut{to{opacity:0}}
 @keyframes detailExit{to{opacity:0;transform:translateY(18px) scale(.975)}}
 @media(prefers-reduced-motion:reduce){#siteDetailModal.is-closing,#siteDetailModal.is-closing .site-detail-card{animation-duration:.01ms}}
-/* Directory visual cleanup */
-.card{border-radius:18px!important;box-shadow:none!important;overflow:hidden}
-.cardbody{padding:15px!important;gap:8px!important}
-.cardbody h3{margin:2px 0;font-size:18px;letter-spacing:-.03em}
-.cardbody>p{margin:0 0 6px;line-height:1.45}
-.cardbody>button:not(.primary){align-self:flex-start!important;width:auto!important;min-height:0!important;padding:2px 0!important;margin:0 0 8px!important;border:0!important;background:none!important;color:var(--muted);font-size:12px;font-weight:500;text-align:left}
-.cardbody>button:not(.primary):hover{color:var(--accent)}
-.card-actions{gap:8px!important;align-items:center!important}
-.card-actions .primary{border-radius:10px!important;min-height:40px!important;font-size:13px!important;font-weight:600!important}
-.card-actions .fav-btn,.card-actions .copy-share-icon{flex:0 0 40px!important;width:40px!important;height:40px!important;min-height:40px!important;border:0!important;background:transparent!important;color:var(--muted);padding:0!important;box-shadow:none!important}
-.card-actions .fav-btn:hover,.card-actions .copy-share-icon:hover{color:var(--accent);background:var(--panel2)!important}
-.card .badge{border-radius:7px;font-size:10px}
-@media(max-width:600px){.cardbody{padding:14px!important}.card-actions{gap:6px!important}.card-actions .fav-btn,.card-actions .copy-share-icon{flex-basis:36px!important;width:36px!important;height:36px!important;min-height:36px!important}}
-/* Login-inspired directory cards */
-#sites .card{position:relative;min-height:390px;border-radius:24px!important;border:1px solid var(--line);overflow:hidden;isolation:isolate;box-shadow:0 18px 38px #0008!important;background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--accent) 28%,#171717),#0b0b0b 75%)}
-#sites .card .thumb{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent;z-index:0;overflow:hidden}
-#sites .card .thumb>img{width:100%;height:100%;object-fit:cover}
-#sites .card .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002 0%,#0004 35%,#000b 65%,#080808 100%);pointer-events:none}
-#sites .card .thumb>svg{position:absolute;top:18%;left:50%;transform:translateX(-50%);width:60px!important;height:60px!important;opacity:.85;z-index:1}
-#sites .card .thumb .card-icon-row,#sites .card .thumb .f3gz-card-icons{z-index:3}
-#sites .cardbody{position:relative;z-index:2;flex:none;margin:auto 14px 14px;padding:18px!important;min-height:0;text-align:center;align-items:center;gap:8px;background:#101010c9;border:1px solid #ffffff24;border-radius:17px;backdrop-filter:blur(12px);box-shadow:0 8px 24px #0008}
-#sites .cardbody h3{margin:0;font-size:20px!important;text-shadow:0 2px 10px #000}
-#sites .cardbody>p{min-height:0;max-height:2.9em;margin:0 0 3px;color:#ddd!important}
-#sites .cardbody>button:not(.primary){align-self:center!important;margin:0!important}
-#sites .category-tags{justify-content:center}
-#sites .card-actions{width:100%;margin-top:4px}
-#sites .card .small{margin:0;color:#bbb;font-size:11px}
-@media(max-width:600px){#sites .card{min-height:350px;border-radius:20px!important}#sites .cardbody{margin:10px;padding:14px!important;border-radius:14px}#sites .cardbody h3{font-size:18px!important}}
 </style>
 <div id="jailbreakInstructions" role="dialog" aria-modal="true" aria-labelledby="jailbreakInstructionsTitle" hidden><div class="instruction-panel">
 <button type="button" class="instruction-close" aria-label="Close instructions">×</button>
