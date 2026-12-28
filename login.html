@@ -6,9 +6,8 @@
 <meta name="theme-color" content="#0b0d12">
 <title>F3GZ Finder · Guest access</title>
 <style>
-/* Fallback keeps the login usable if the external stylesheet is unavailable. */
 /* F3GZ Finder login — adapted from the supplied desktop login */
-:root{color-scheme:dark;--login-accent:#0078d4;--login-bg:#050714;--login-glow:#1e264d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root{color-scheme:dark;--login-accent:#b0b0b0;--login-bg:#000;--login-glow:#000;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
 body{color:#fff;background:var(--login-bg)}
@@ -27,20 +26,56 @@ button{cursor:pointer}
 form{display:flex;flex-direction:column;align-items:center}
 .login-input{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);padding:10px 16px;border-radius:4px;color:white;font-size:14px;outline:none;width:min(260px,100%);min-height:42px;text-align:center;margin-bottom:10px}
 .login-input::placeholder{color:rgba(255,255,255,.6)}
-.login-input:focus{border-color:var(--login-accent);box-shadow:0 0 0 2px #0078d433}
+.login-input:focus{border-color:var(--login-accent);box-shadow:0 0 0 2px #ffffff33}
 .login-btn{margin-top:5px;background:var(--login-accent);color:white;border:none;padding:8px 24px;border-radius:4px;min-height:38px;min-width:105px;font-size:14px;transition:filter .2s}
 .login-btn:hover{filter:brightness(1.12)}
 .login-btn:disabled{opacity:.65;cursor:wait}
-.login-hint{max-width:280px;margin:15px auto 0;color:#aeb9d2;font-size:11px;line-height:1.5}
-.status{min-height:1em;margin:12px 0 0;color:#d4e4ff;font-size:13px;overflow-wrap:anywhere}
-.login-note{margin:12px 0 0;color:#aeb9d2;font-size:11px}
-.staff-link{position:absolute;bottom:24px;background:none;border:0;color:#aeb9d2;font-size:11px;padding:8px}
+.login-hint{max-width:280px;margin:15px auto 0;color:#aaa;font-size:11px;line-height:1.5}
+.status{min-height:1em;margin:12px 0 0;color:#ddd;font-size:13px;overflow-wrap:anywhere}
+.login-note{margin:12px 0 0;color:#aaa;font-size:11px}
+.staff-link{position:absolute;bottom:24px;background:none;border:0;color:#aaa;font-size:11px;padding:8px}
 .staff-link:hover,.text-button:hover{color:#fff}
-.text-button{background:none;border:0;color:#aeb9d2;font-size:12px;margin-top:14px;padding:8px}
+.text-button{background:none;border:0;color:#aaa;font-size:12px;margin-top:14px;padding:8px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:480px){.login-brand{top:20px;left:20px}.login-screen{padding:65px 20px}.avatar-placeholder{width:105px;height:105px;margin-bottom:20px}.avatar-placeholder svg{width:45px;height:45px}}
 @media(max-height:520px){.login-screen{padding:60px 20px}.avatar-placeholder{width:80px;height:80px;margin-bottom:12px}.avatar-placeholder svg{width:38px;height:38px}.login-subtitle{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Overlapping F3GZ preview cards */
+.login-screen{justify-content:flex-start;isolation:isolate;overflow:hidden;padding:96px 20px 58px;background:#000}
+.login-screen:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 18%,color-mix(in srgb,var(--login-accent) 12%,#090909),#000 64%);pointer-events:none}
+.login-brand{top:25px;left:32px;font-size:29px}
+.login-brand span{color:var(--login-accent)}
+.login-content{width:min(100%,420px);position:relative;z-index:1}
+.login-visual{width:min(100%,700px);height:340px;position:relative;margin:0 auto 14px;perspective:1000px;pointer-events:none}
+.login-visual:after{content:"";position:absolute;inset:62% 0 -4%;z-index:4;background:linear-gradient(transparent,#000 93%)}
+.login-preview{position:absolute;width:43%;height:245px;top:32px;overflow:hidden;border:2px solid color-mix(in srgb,var(--login-accent) 70%,#222);border-radius:22px;background:#101010;box-shadow:0 20px 45px #000b;animation:loginFloat 5s ease-in-out infinite;transform:var(--pose)}
+.preview-left{left:8%;--pose:rotate(-12deg) translateY(18px);z-index:1}
+.preview-center{left:29%;--pose:rotate(-3deg) translateY(0);z-index:2;animation-delay:-1.4s}
+.preview-right{left:49%;--pose:rotate(7deg) translateY(32px);z-index:3;animation-delay:-2.8s}
+@keyframes loginFloat{0%,100%{transform:var(--pose) translateY(0)}50%{transform:var(--pose) translateY(-9px)}}
+.preview-cover{height:145px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.preview-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent,#0009)}
+.cover-left{background:repeating-linear-gradient(135deg,#161616 0 12px,#222 13px 14px)}
+.cover-center{background:radial-gradient(circle at 70% 20%,color-mix(in srgb,var(--login-accent) 55%,#141414),#101010 70%)}
+.cover-right{background:linear-gradient(135deg,#0a0a0a,color-mix(in srgb,var(--login-accent) 45%,#080808),#050505)}
+.preview-cover>span{z-index:1;font-size:clamp(20px,4vw,39px);line-height:.95;font-weight:900;letter-spacing:-.06em;color:#fff;text-shadow:0 3px 12px #000}
+.preview-cover small{font-size:.4em;letter-spacing:.3em}
+.preview-body{display:flex;align-items:center;gap:8px;padding:12px;color:white;font-size:10px;white-space:nowrap}
+.preview-body>div{min-width:0;flex:1;overflow:hidden}
+.preview-body b,.preview-body small{display:block;overflow:hidden;text-overflow:ellipsis}
+.preview-body small{color:#aaa;margin-top:3px;font-size:8px}
+.preview-avatar{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--login-accent);color:#fff;font-weight:800;flex:none}
+.preview-tag{font-size:7px;padding:3px 5px;border:1px solid #ffffff35;border-radius:8px}
+.login-prompt{font-size:30px;font-weight:750;letter-spacing:-.035em;margin:0 0 6px}
+.login-subtitle{font-size:14px;margin:0 0 22px;color:#aaa}
+.login-input{width:min(320px,100%);min-height:50px;border-radius:10px;background:#111;border-color:#333}
+.login-input:focus{border-color:var(--login-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--login-accent) 20%,transparent)}
+.login-btn{min-height:48px;width:min(320px,100%);border-radius:10px;background:var(--login-accent);font-weight:700;color:#fff}
+.staff-link{position:static;margin-top:auto;padding-top:30px}
+@media(max-width:600px){.login-screen{padding:82px 18px 40px}.login-brand{top:20px;left:20px}.login-visual{height:250px;margin-bottom:8px}.login-preview{width:49%;height:185px;top:23px;border-radius:16px}.preview-left{left:2%}.preview-center{left:25%}.preview-right{left:48%}.preview-cover{height:105px}.preview-body{padding:8px;gap:5px}.preview-avatar{width:21px;height:21px}.preview-body b{font-size:8px}.preview-body small,.preview-tag{font-size:6px}.preview-tag{display:none}.login-prompt{font-size:26px}.staff-link{padding-top:20px}}
+@media(max-height:650px) and (min-width:601px){.login-screen{padding-top:70px}.login-visual{height:230px}.login-preview{height:180px;top:15px}.preview-cover{height:105px}}
+@media(prefers-reduced-motion:reduce){.login-preview{animation:none}}
 
 </style>
 <link rel="stylesheet" href="/login.css?v=3">
@@ -52,7 +87,7 @@ form{display:flex;flex-direction:column;align-items:center}
 <main class="login-screen" id="loginScreen" hidden>
   <a class="login-brand" href="/" aria-label="F3GZ Finder home">f3gz<span>.</span></a>
   <section class="login-content" aria-label="F3GZ guest access">
-    <div class="avatar-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+    <div class="login-visual" aria-hidden="true"><div class="login-preview preview-left"><div class="preview-cover cover-left"><span>F3GZ</span></div><div class="preview-body"><span class="preview-avatar">F</span><div><b>F3GZ Community</b><small>Discover your next server</small></div><span class="preview-tag">Verified</span></div></div><div class="login-preview preview-center"><div class="preview-cover cover-center"><span>PLAY<br>TOGETHER.</span></div><div class="preview-body"><span class="preview-avatar">D</span><div><b>Discord Servers</b><small>Find communities you'll love</small></div><span class="preview-tag">Explore</span></div></div><div class="login-preview preview-right"><div class="preview-cover cover-right"><span>F3GZ<br><small>FINDER</small></span></div><div class="preview-body"><span class="preview-avatar">W</span><div><b>Websites &amp; Projects</b><small>Explore something new</small></div><span class="preview-tag">Discover</span></div></div></div>
     <div id="memberAuth">
       <h1 class="login-prompt">Profile</h1>
       <p class="login-subtitle">F3GZ Finder</p>
