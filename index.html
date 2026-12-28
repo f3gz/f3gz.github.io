@@ -2215,6 +2215,21 @@ const adminNav=document.createElement("button");adminNav.className="admin-nav hi
 .card-actions .fav-btn:hover,.card-actions .copy-share-icon:hover{color:var(--accent);background:var(--panel2)!important}
 .card .badge{border-radius:7px;font-size:10px}
 @media(max-width:600px){.cardbody{padding:14px!important}.card-actions{gap:6px!important}.card-actions .fav-btn,.card-actions .copy-share-icon{flex-basis:36px!important;width:36px!important;height:36px!important;min-height:36px!important}}
+/* Login-inspired directory cards */
+#sites .card{position:relative;min-height:390px;border-radius:24px!important;border:1px solid var(--line);overflow:hidden;isolation:isolate;box-shadow:0 18px 38px #0008!important;background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--accent) 28%,#171717),#0b0b0b 75%)}
+#sites .card .thumb{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent;z-index:0;overflow:hidden}
+#sites .card .thumb>img{width:100%;height:100%;object-fit:cover}
+#sites .card .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002 0%,#0004 35%,#000b 65%,#080808 100%);pointer-events:none}
+#sites .card .thumb>svg{position:absolute;top:18%;left:50%;transform:translateX(-50%);width:60px!important;height:60px!important;opacity:.85;z-index:1}
+#sites .card .thumb .card-icon-row,#sites .card .thumb .f3gz-card-icons{z-index:3}
+#sites .cardbody{position:relative;z-index:2;flex:none;margin:auto 14px 14px;padding:18px!important;min-height:0;text-align:center;align-items:center;gap:8px;background:#101010c9;border:1px solid #ffffff24;border-radius:17px;backdrop-filter:blur(12px);box-shadow:0 8px 24px #0008}
+#sites .cardbody h3{margin:0;font-size:20px!important;text-shadow:0 2px 10px #000}
+#sites .cardbody>p{min-height:0;max-height:2.9em;margin:0 0 3px;color:#ddd!important}
+#sites .cardbody>button:not(.primary){align-self:center!important;margin:0!important}
+#sites .category-tags{justify-content:center}
+#sites .card-actions{width:100%;margin-top:4px}
+#sites .card .small{margin:0;color:#bbb;font-size:11px}
+@media(max-width:600px){#sites .card{min-height:350px;border-radius:20px!important}#sites .cardbody{margin:10px;padding:14px!important;border-radius:14px}#sites .cardbody h3{font-size:18px!important}}
 </style>
 <div id="jailbreakInstructions" role="dialog" aria-modal="true" aria-labelledby="jailbreakInstructionsTitle" hidden><div class="instruction-panel">
 <button type="button" class="instruction-close" aria-label="Close instructions">×</button>
