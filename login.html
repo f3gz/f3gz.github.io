@@ -82,14 +82,14 @@ form{display:flex;flex-direction:column;align-items:center}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-</head>
+<style>.login-visual .preview-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.login-visual .preview-cover>span{position:relative;z-index:2}.login-visual .preview-cover>span[hidden]{display:none!important}.login-visual .preview-body>div{min-width:0}.login-visual .preview-body small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}</style></head>
 <body>
 <main class="login-screen" id="loginScreen" hidden>
   <a class="login-brand" href="/" aria-label="F3GZ Finder home">f3gz<span>.</span></a>
   <section class="login-content" aria-label="F3GZ guest access">
     <div class="login-visual" aria-hidden="true"><div class="login-preview preview-left"><div class="preview-cover cover-left"><span>F3GZ</span></div><div class="preview-body"><span class="preview-avatar">F</span><div><b>F3GZ Community</b><small>Discover your next server</small></div><span class="preview-tag">Verified</span></div></div><div class="login-preview preview-center"><div class="preview-cover cover-center"><span>PLAY<br>TOGETHER.</span></div><div class="preview-body"><span class="preview-avatar">D</span><div><b>Discord Servers</b><small>Find communities you'll love</small></div><span class="preview-tag">Explore</span></div></div><div class="login-preview preview-right"><div class="preview-cover cover-right"><span>F3GZ<br><small>FINDER</small></span></div><div class="preview-body"><span class="preview-avatar">W</span><div><b>Websites &amp; Projects</b><small>Explore something new</small></div><span class="preview-tag">Discover</span></div></div></div>
     <div id="memberAuth">
-      <h1 class="login-prompt">Profile</h1>
+      
       <p class="login-subtitle">F3GZ Finder</p>
       <form id="guestForm">
         <label class="sr-only" for="authUsername">Username</label>
@@ -120,6 +120,16 @@ form{display:flex;flex-direction:column;align-items:center}
 const firebaseConfig={apiKey:"AIzaSyAVpDXQ1yzSWznfcderJr0etKV8y6Jyofw",authDomain:"orbit-e6740.firebaseapp.com",projectId:"orbit-e6740",storageBucket:"orbit-e6740.firebasestorage.app",messagingSenderId:"91306561959",appId:"1:91306561959:web:f1a667fdb6cfe163a3a682",measurementId:"G-2GJX1V0459"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
+
+// Rotate three distinct public listing previews without changing authentication.
+(()=>{const cards=[...document.querySelectorAll(".login-preview")];let pool=[],previous=new Set(),loading=false;
+const safeImage=v=>{try{const u=new URL(v,location.origin);return ["https:","http:"].includes(u.protocol)||u.protocol==="data:"&&/^data:image\//i.test(v)?u.href:""}catch{return ""}};
+function render(site,card){const name=String(site.name||"Community");const title=card.querySelector(".preview-body b"),desc=card.querySelector(".preview-body small"),avatar=card.querySelector(".preview-avatar"),tag=card.querySelector(".preview-tag"),cover=card.querySelector(".preview-cover");title.textContent=name;desc.textContent=site.description||site.category||"Explore on F3GZ";tag.textContent=site.verified?"Verified":site.type==="website"?"Website":"Discord";avatar.textContent=name[0].toUpperCase();const url=safeImage(site.image);cover.querySelectorAll("img").forEach(i=>i.remove());const fallback=cover.querySelector(":scope > span");if(url){const img=new Image();img.alt="";img.loading="eager";img.onload=()=>{fallback.hidden=true};img.onerror=()=>{img.remove();fallback.hidden=false};img.src=url;cover.prepend(img)}fallback.textContent=name;card.setAttribute("aria-label",name);}
+function rotate(){if(!pool.length)return;const fresh=pool.filter(x=>!previous.has(x.id));const candidates=[...fresh,...pool.filter(x=>previous.has(x.id))];for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}const picked=candidates.slice(0,cards.length);picked.forEach((site,i)=>render(site,cards[i]));previous=new Set(picked.map(x=>x.id));}
+async function load(){if(loading)return;loading=true;try{const snap=await db.collection("websites").get();pool=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name);rotate()}catch(e){console.warn("Login previews unavailable",e)}finally{loading=false}}
+load();setInterval(()=>{if(pool.length)rotate();else load()},300000);
+})();
+
 const params=new URLSearchParams(location.search);
 function safeNext(){try{const u=new URL(params.get("next")||"/",location.origin);if(u.origin===location.origin&&u.pathname!=="/login.html"&&u.pathname!=="/login")return u.pathname+u.search+u.hash}catch{}return "/";}
 const next=safeNext();
