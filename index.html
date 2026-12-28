@@ -2202,6 +2202,19 @@ const adminNav=document.createElement("button");adminNav.className="admin-nav hi
 @keyframes detailBackdropOut{to{opacity:0}}
 @keyframes detailExit{to{opacity:0;transform:translateY(18px) scale(.975)}}
 @media(prefers-reduced-motion:reduce){#siteDetailModal.is-closing,#siteDetailModal.is-closing .site-detail-card{animation-duration:.01ms}}
+/* Directory visual cleanup */
+.card{border-radius:18px!important;box-shadow:none!important;overflow:hidden}
+.cardbody{padding:15px!important;gap:8px!important}
+.cardbody h3{margin:2px 0;font-size:18px;letter-spacing:-.03em}
+.cardbody>p{margin:0 0 6px;line-height:1.45}
+.cardbody>button:not(.primary){align-self:flex-start!important;width:auto!important;min-height:0!important;padding:2px 0!important;margin:0 0 8px!important;border:0!important;background:none!important;color:var(--muted);font-size:12px;font-weight:500;text-align:left}
+.cardbody>button:not(.primary):hover{color:var(--accent)}
+.card-actions{gap:8px!important;align-items:center!important}
+.card-actions .primary{border-radius:10px!important;min-height:40px!important;font-size:13px!important;font-weight:600!important}
+.card-actions .fav-btn,.card-actions .copy-share-icon{flex:0 0 40px!important;width:40px!important;height:40px!important;min-height:40px!important;border:0!important;background:transparent!important;color:var(--muted);padding:0!important;box-shadow:none!important}
+.card-actions .fav-btn:hover,.card-actions .copy-share-icon:hover{color:var(--accent);background:var(--panel2)!important}
+.card .badge{border-radius:7px;font-size:10px}
+@media(max-width:600px){.cardbody{padding:14px!important}.card-actions{gap:6px!important}.card-actions .fav-btn,.card-actions .copy-share-icon{flex-basis:36px!important;width:36px!important;height:36px!important;min-height:36px!important}}
 </style>
 <div id="jailbreakInstructions" role="dialog" aria-modal="true" aria-labelledby="jailbreakInstructionsTitle" hidden><div class="instruction-panel">
 <button type="button" class="instruction-close" aria-label="Close instructions">×</button>
