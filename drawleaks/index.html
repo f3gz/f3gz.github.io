@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d"><meta name="description" content="Drawspace leaks sources — media and files.">
+<title>Drawspace Leaks Sources</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090d;color:#f5f4fa;font:15px system-ui,sans-serif}button,a{font:inherit}button{cursor:pointer}header{padding:20px 6vw;border-bottom:1px solid #25232d;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:.08em}main{max-width:1200px;margin:auto;padding:64px 24px}h1{font-size:clamp(42px,8vw,92px);line-height:.94;letter-spacing:-.065em;margin:0;max-width:900px}.accent{color:#a997ff}.intro{color:#aaa7b6;max-width:650px;line-height:1.6;margin:24px 0}.share,.filter{border:1px solid #34313e;border-radius:10px;padding:10px 15px;background:#17151e;color:white}.share:hover,.filter:hover,.filter.active{background:#a997ff;color:#09090d;border-color:#a997ff}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:38px 0 24px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}.card{background:#121119;border:1px solid #282531;border-radius:16px;overflow:hidden}.card img,.card video{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#08080b}.fileicon{display:grid;place-items:center;aspect-ratio:16/10;font-size:42px;color:#a997ff}.body{padding:18px}.body h2{font-size:18px;margin:0 0 8px}.body p{color:#aaa7b6;line-height:1.5}.body a{color:#b9aaff;overflow-wrap:anywhere}.empty{border:1px dashed #34313e;border-radius:16px;padding:35px;color:#aaa7b6;grid-column:1/-1}.empty code{color:#d1c7ff}footer{padding:30px 6vw;color:#85818f;border-top:1px solid #25232d}#status{color:#b9aaff;margin-left:12px} :focus-visible{outline:2px solid #b9aaff;outline-offset:3px}
+</style></head>
+<body>
+<header><span class="brand">DRAWSPACE / SOURCES</span><button class="share" id="share">Share page ↗</button></header>
+<main><h1>DRAWSPACE LEAKS <span class="accent">SOURCES.</span></h1><p class="intro">Browse shared images, videos, and downloadable files in one place.</p>
+<nav class="toolbar" aria-label="Media filters"><button class="filter active" data-type="all">All</button><button class="filter" data-type="image">Images</button><button class="filter" data-type="video">Videos</button><button class="filter" data-type="file">Files</button><span id="status" role="status"></span></nav>
+<section class="grid" id="grid" aria-live="polite"></section></main>
+<footer>Drawspace Leaks Sources · Shared media and files</footer>
+<script>
+// Add your files to /drawleaks/media/ in GitHub, then add entries below.
+// Example: {type:"image",title:"Screenshot",description:"",url:"media/screenshot.png"}
+// Video example: {type:"video",title:"Clip",description:"",url:"media/clip.mp4"}
+// File example: {type:"file",title:"Document",description:"",url:"media/document.pdf"}
+const SOURCES = [];
+const grid=document.getElementById("grid"),status=document.getElementById("status");
+function safeUrl(value){try{const u=new URL(value,location.href);if(u.origin!==location.origin||!u.pathname.startsWith(new URL("./media/",location.href).pathname))return null;return u.href}catch{return null}}
+function render(filter="all"){grid.replaceChildren();const items=SOURCES.filter(x=>["image","video","file"].includes(x.type)&&(filter==="all"||x.type===filter));for(const x of items){const url=safeUrl(x.url);if(!url)continue;const card=document.createElement("article");card.className="card";let media;if(x.type==="image"){media=document.createElement("img");media.src=url;media.alt=x.title;media.loading="lazy";}else if(x.type==="video"){media=document.createElement("video");media.src=url;media.controls=true;media.preload="metadata";}else{media=document.createElement("div");media.className="fileicon";media.textContent="↓";}const body=document.createElement("div");body.className="body";const title=document.createElement("h2");title.textContent=x.title;const desc=document.createElement("p");desc.textContent=x.description||"";const link=document.createElement("a");link.href=url;link.textContent=x.type==="file"?"Download file":"Open original";if(x.type==="file")link.download="";body.append(title,desc,link);card.append(media,body);grid.append(card);}if(!grid.children.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=filter==="all"?"No sources have been published yet.":"No items in this category.";grid.append(empty);}}
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b));});render(b.dataset.type);});
+document.getElementById("share").onclick=async()=>{const url=new URL("./",location.href).href;try{if(navigator.share){await navigator.share({title:document.title,url});return;}if(!navigator.clipboard)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(url);status.textContent="Link copied!";}catch{status.textContent=url;}};
+render();
+</script></body></html>
