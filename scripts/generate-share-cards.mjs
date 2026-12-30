@@ -56,8 +56,9 @@ for(const [base,items] of groups){
    "<meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:title\" content=\""+esc(title)+" | F3GZ Finder\">",
    "<meta name=\"twitter:description\" content=\""+esc(description+verified)+"\"><meta name=\"twitter:image\" content=\""+esc(image)+"\">",
    "<link rel=\"canonical\" href=\""+url+"\">",
-   "<link rel=\"stylesheet\" href=\"/cards/detail.css\">",
-   "<style></style></head><body><main><a class=\"back\" href=\"/\">← Back to F3GZ Finder</a><div id=\"app\" class=\"state\" data-id=\""+esc(site.id)+"\">Loading listing…</div></main><script src=\"https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js\"></script><script src=\"https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js\"></script><script src=\"/cards/detail.js\"></script></body></html>"
+   "<meta http-equiv=\"refresh\" content=\"0;url="+destination+"\">",
+   "<script>location.replace("+JSON.stringify(destination)+");</script>",
+   "</head><body><main><h1>"+esc(title)+"</h1><p>"+esc(description)+"</p><p><a href=\""+destination+"\">View this listing on F3GZ Finder</a></p></main></body></html>"
   ];
   fs.writeFileSync(path.join(folder,"index.html"),lines.join("\n"),"utf8");
   generatedSlugs.push(slug);
