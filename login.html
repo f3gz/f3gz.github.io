@@ -189,6 +189,7 @@ function isDefaultTarget(value){try{const u=new URL(value,location.origin);const
 let next="/";
 try{const stored=sessionStorage.getItem(RETURN_KEY);if(params.has("next")){next=safeTarget(params.get("next"));if(isDefaultTarget(next))next="/";sessionStorage.setItem(RETURN_KEY,next);if(!params.has("admin")&&location.search)history.replaceState(history.state,"","/login.html"+location.hash);}else if(stored){next=safeTarget(stored);if(isDefaultTarget(next))next="/";}}catch{next=safeTarget(params.get("next"));if(isDefaultTarget(next))next="/";}
 const usernamePattern=/^[A-Za-z][A-Za-z0-9_]{5,23}$/;
+function usernameError(name){if(!usernamePattern.test(name))return "Choose 6–24 letters, numbers, or underscores, starting with a letter.";const compact=name.toLowerCase().replace(/_/g,"");if(new Set(compact).size===1||/([a-z0-9])\1{4,}/.test(compact))return "Please choose a username without long repeated letters or numbers.";return ""; }
 const ADMIN_EMAILS=new Set(["free.zyfaro@gmail.com","mehmetrustem31@gmail.com"]);
 const isAdminEmail=email=>ADMIN_EMAILS.has(String(email||"").trim().toLowerCase());
 let registrationInProgress=false,redirecting=false;
@@ -223,7 +224,7 @@ auth.onAuthStateChanged(async user=>{
 $("guestForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const username=$("authUsername").value.trim();
- if(!usernamePattern.test(username))return msg("authStatus","Choose 6–24 letters, numbers, or underscores, starting with a letter.");
+ const error=usernameError(username);if(error)return msg("authStatus",error);
  registrationInProgress=true;setBusy($("authContinueGuest"),true);msg("authStatus","Connecting your guest account…");
  try{
   await persistenceReady;
