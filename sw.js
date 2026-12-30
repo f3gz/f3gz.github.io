@@ -1,4 +1,4 @@
-const CACHE_NAME="f3gz-finder-shell-v2";
+const CACHE_NAME="f3gz-finder-shell-v3";
 const APP_SHELL=["/","/index.html","/manifest.json","/f3gz-app-icon.svg"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
@@ -10,6 +10,7 @@ self.addEventListener("fetch",event=>{
   const request=event.request;
   const url=new URL(request.url);
   if(request.method!=="GET"||url.origin!==self.location.origin)return;
+  if(url.pathname.startsWith("/cards/"))return;
   if(request.mode==="navigate"){
     event.respondWith(fetch(request).then(response=>{
       if((url.pathname==="/"||url.pathname==="/index.html")&&response.ok){const copy=response.clone();return caches.open(CACHE_NAME).then(cache=>cache.put("/index.html",copy)).catch(()=>{}).then(()=>response);}
