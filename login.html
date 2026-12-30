@@ -141,7 +141,7 @@ html::-webkit-scrollbar{width:6px}html::-webkit-scrollbar-track{background:#1010
       <p class="login-subtitle">F3GZ Finder</p>
       <form id="guestForm">
         <label class="sr-only" for="authUsername">Username</label>
-        <input type="text" class="login-input" id="authUsername" maxlength="24" minlength="6" placeholder="Enter Username..." autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <input type="text" class="login-input" id="authUsername" maxlength="26" minlength="4" placeholder="Enter Username..." autocomplete="username" autocapitalize="none" spellcheck="false" required>
         <button class="login-btn" id="authContinueGuest" type="submit">Continue as guest</button>
       </form>
       <p class="login-hint">6–24 characters. Start with a letter; use letters, numbers or underscores.</p>
@@ -188,8 +188,8 @@ function safeTarget(value){try{const u=new URL(value||"/",location.origin);if(u.
 function isDefaultTarget(value){try{const u=new URL(value,location.origin);const p=u.searchParams;return u.pathname==="/"&&!u.hash&&[...p.keys()].every(k=>k==="tab"||k==="directory")&&(!p.has("tab")||p.get("tab")==="home")&&(!p.has("directory")||p.get("directory")==="discord")}catch{return false}}
 let next="/";
 try{const stored=sessionStorage.getItem(RETURN_KEY);if(params.has("next")){next=safeTarget(params.get("next"));if(isDefaultTarget(next))next="/";sessionStorage.setItem(RETURN_KEY,next);if(!params.has("admin")&&location.search)history.replaceState(history.state,"","/login.html"+location.hash);}else if(stored){next=safeTarget(stored);if(isDefaultTarget(next))next="/";}}catch{next=safeTarget(params.get("next"));if(isDefaultTarget(next))next="/";}
-const usernamePattern=/^[A-Za-z][A-Za-z0-9_]{5,23}$/;
-function usernameError(name){if(!usernamePattern.test(name))return "Choose 6–24 letters, numbers, or underscores, starting with a letter.";const compact=name.toLowerCase().replace(/_/g,"");if(new Set(compact).size===1||/([a-z0-9])\1{4,}/.test(compact))return "Please choose a username without long repeated letters or numbers.";return ""; }
+const usernamePattern=/^[A-Za-z][A-Za-z0-9_]{3,25}$/;
+function usernameError(name){if(!usernamePattern.test(name))return "Choose 4–26 standard letters, numbers, or underscores, starting with a letter.";const compact=name.toLowerCase().replace(/_/g,"");if(new Set(compact).size===1||/([a-z0-9])\1{3,}/.test(compact))return "Please choose a username without repeating the same letter or number four or more times.";return ""; }
 const ADMIN_EMAILS=new Set(["free.zyfaro@gmail.com","mehmetrustem31@gmail.com"]);
 const isAdminEmail=email=>ADMIN_EMAILS.has(String(email||"").trim().toLowerCase());
 let registrationInProgress=false,redirecting=false;

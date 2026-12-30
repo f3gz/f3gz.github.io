@@ -1703,7 +1703,7 @@ function startPresence(uid,username){
   const heartbeat=async()=>{
     if(document.visibilityState==="hidden")return;
     try{
-      await ref.set({uid,username:String(username).slice(0,24),online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+      await ref.set({uid,username:String(username).slice(0,26),online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
     }catch(e){console.warn("Presence heartbeat failed:",e.message);}
   };
   heartbeat();
