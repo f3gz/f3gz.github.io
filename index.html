@@ -1233,22 +1233,7 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 #f3gzMaintenance .maintenance-footer{margin-top:24px;font-size:13px;color:#737373}
 #maintenanceRetry{margin-top:18px;padding:10px 20px;border:1px solid #333;border-radius:10px;background:#181818;color:#fff;cursor:pointer}
 @media(max-width:480px){#f3gzMaintenance .maintenance-card{padding:32px 22px;border-radius:22px}}
-</style><style id="f3gzNewsIndicatorStyle">
-.f3gz-news-count{position:absolute;top:-5px;right:-5px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:2px solid #0a0a0a;border-radius:20px;background:#e52b3b;color:white;font-size:11px;font-weight:800;line-height:1;z-index:3}
-.f3gz-news-count[hidden],#f3gzNewsGuide[hidden]{display:none!important}
-.nav-menu>button[data-tab="announcements"]{position:relative}.nav-menu>button .f3gz-news-count{position:static;margin-left:auto;border:0;min-width:23px;height:23px}
-#f3gzNewsGuide{position:fixed;inset:0;z-index:19000;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:auto}
-#f3gzNewsFocus{position:fixed;z-index:2;display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;border:2px solid #e52b3b;border-radius:13px;background:#181818;color:#fff;box-shadow:0 0 0 3px #000,0 0 24px #e52b3b66;font:inherit;font-size:14px;font-weight:700;padding:0 10px;cursor:pointer}
-#f3gzNewsFocus svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#f3gzNewsFocus.open{justify-content:flex-start;padding:0 13px;background:#242424}
-#f3gzNewsFocus .f3gz-news-count{position:absolute;top:-5px;right:-5px}
-#f3gzNewsFocus.open .f3gz-news-count{position:static;margin-left:auto;border:0}
-#f3gzNewsArrow{position:fixed;z-index:3;pointer-events:none;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:750;white-space:nowrap;transform:translate(-100%,-50%);animation:f3gzNewsPoint 1.1s ease-in-out infinite alternate;text-shadow:0 1px 4px #000}
-#f3gzNewsArrow svg{width:35px;height:25px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes f3gzNewsPoint{to{margin-left:-7px}}
-@media(prefers-reduced-motion:reduce){#f3gzNewsArrow{animation:none}}
-</style>
-</head>
+</style></head>
 <body class="auth-locked">
 
 <div id="f3gzToastHost" aria-live="polite" aria-atomic="false"></div>
@@ -1257,13 +1242,12 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 <canvas id="f3gzNewYearFireworks" aria-hidden="true"></canvas>
 
 
-<div id="f3gzNewsGuide" hidden><button id="f3gzNewsFocus" type="button" aria-label="Open menu"></button><div id="f3gzNewsArrow" aria-hidden="true"><span>New announcement</span><svg viewBox="0 0 36 24"><path d="M2 12h30m-9-9 9 9-9 9"/></svg></div></div>
 <header>
 <a id="f3gzHomeLogo" class="logo" href="https://f3gz.github.io/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io</text></svg></a><nav id="topNav">
 
-<div class="f3gz-search-wrap"><button id="f3gzSearchToggle" type="button" aria-label="Search listings" title="Search" aria-expanded="false" aria-controls="f3gzSearchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button><div id="f3gzSearchPanel" hidden><input id="search" type="search" autocomplete="off" placeholder="Search websites or Discord servers..." aria-label="Search websites or Discord servers"><div id="f3gzSearchResults" aria-live="polite"></div></div></div><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="Open menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><svg class="menu-lines-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="f3gz-news-count" id="f3gzNewsToggleCount" hidden></span></button>
+<div class="f3gz-search-wrap"><button id="f3gzSearchToggle" type="button" aria-label="Search listings" title="Search" aria-expanded="false" aria-controls="f3gzSearchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button><div id="f3gzSearchPanel" hidden><input id="search" type="search" autocomplete="off" placeholder="Search websites or Discord servers..." aria-label="Search websites or Discord servers"><div id="f3gzSearchResults" aria-live="polite"></div></div></div><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="Open menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu"><svg class="menu-lines-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div id="navMenu" class="nav-menu" role="group" aria-label="Main navigation">
-<button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News<span class="f3gz-news-count" id="f3gzNewsMenuCount" hidden></span></button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM15 3v5h5M9 13h7M9 17h7"/></svg>Report</button><button data-tab="about" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>About</button>
+<button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM15 3v5h5M9 13h7M9 17h7"/></svg>Report</button><button data-tab="about" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>About</button>
 </div></nav></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Manage site effects and music.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3>
 <label class="f3gz-settings-option"><span>New Year fireworks<small>Colourful fireworks across the screen</small></span><input id="f3gzFireworksToggle" type="checkbox"></label></section><section id="f3gzTabMusic" class="f3gz-settings-section" hidden><h3>Background music</h3>
 <div id="f3gzCodepenMusic" class="f3gz-codepen-music">
@@ -1504,26 +1488,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeNavMenu();if($
 function f3gzSetShareParams(values={}){const u=new URL(location.href);Object.entries(values).forEach(([k,v])=>{if(v===null||v===undefined||v==="")u.searchParams.delete(k);else u.searchParams.set(k,v)});history.replaceState({}, "", u.pathname+u.search+u.hash)}
 function f3gzOpenSharedTab(tab){const allowed=["home","jailbreaks","announcements","submit","report","about"];if(!allowed.includes(tab))tab="home";document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));const target=$(tab);if(target)target.classList.add("active");closeNavMenu()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{f3gzOpenSharedTab(b.dataset.tab);f3gzSetShareParams({tab:b.dataset.tab})});
-
-
-// F3GZ announcement unread indicator and guided navigation.
-const f3gzNewsState={items:[],unread:[],ready:false,dismissed:false};
-const f3gzNewsStorageKey="f3gz_news_seen_v1";
-function f3gzNewsSeen(){try{const v=JSON.parse(localStorage.getItem(f3gzNewsStorageKey)||"null");return Array.isArray(v)?v:null}catch{return f3gzNewsState.seen||null}}
-function f3gzSaveNewsSeen(ids){const v=[...new Set(ids)].slice(0,500);f3gzNewsState.seen=v;try{localStorage.setItem(f3gzNewsStorageKey,JSON.stringify(v))}catch{}}
-function f3gzPositionNewsArrow(){const arrow=$("f3gzNewsArrow"),focus=$("f3gzNewsFocus"),open=navMenu.classList.contains("open"),target=open?navMenu.querySelector('[data-tab="announcements"]'):navToggle;if(!arrow||!focus||!target)return;const r=target.getBoundingClientRect();focus.style.left=r.left+"px";focus.style.top=r.top+"px";focus.style.width=r.width+"px";focus.style.height=r.height+"px";focus.classList.toggle("open",open);focus.innerHTML=target.innerHTML;focus.setAttribute("aria-label",open?"Open News":"Open menu");arrow.style.left=Math.max(110,r.left-12)+"px";arrow.style.top=(r.top+r.height/2)+"px";}
-$("f3gzNewsFocus").onclick=()=>{if(navMenu.classList.contains("open"))navMenu.querySelector('[data-tab="announcements"]').click();else navToggle.click()};
-function f3gzHideNewsGuide(dismiss=false){if(dismiss)f3gzNewsState.dismissed=true;$("f3gzNewsGuide").hidden=true;document.body.classList.remove("f3gz-news-guide")}
-function f3gzShowNewsGuide(){if(!f3gzNewsState.unread.length||f3gzNewsState.dismissed||document.body.classList.contains("auth-locked")||document.body.classList.contains("maintenance-blocked")||!$("f3gzLoader").classList.contains("done")||$("announcements").classList.contains("active"))return;$("f3gzNewsGuide").hidden=false;document.body.classList.add("f3gz-news-guide");f3gzPositionNewsArrow()}
-function f3gzRefreshNewsIndicator(){const count=f3gzNewsState.unread.length;for(const id of ["f3gzNewsToggleCount","f3gzNewsMenuCount"]){const badge=$(id);badge.hidden=!count;badge.textContent=count>99?"99+":String(count)}navToggle.setAttribute("aria-label",count?"Open menu, "+count+" unread announcements":"Open menu");if(!count)f3gzHideNewsGuide();else f3gzShowNewsGuide()}
-function f3gzReadNews(){if(!f3gzNewsState.ready)return;f3gzSaveNewsSeen([...f3gzNewsState.items,...(f3gzNewsSeen()||[])]);f3gzNewsState.unread=[];f3gzHideNewsGuide();f3gzRefreshNewsIndicator()}
-const f3gzOriginalOpenTab=f3gzOpenSharedTab;
-f3gzOpenSharedTab=function(tab){if(tab==="announcements")f3gzReadNews();return f3gzOriginalOpenTab(tab)};
-new MutationObserver(()=>{f3gzShowNewsGuide();if(document.body.classList.contains("f3gz-news-guide"))f3gzPositionNewsArrow()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
-new MutationObserver(()=>{if(document.body.classList.contains("f3gz-news-guide"))f3gzPositionNewsArrow()}).observe(navMenu,{attributes:true,attributeFilter:["class"]});
-window.addEventListener("resize",f3gzPositionNewsArrow);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")f3gzHideNewsGuide(true)});
-db.collection("announcements").orderBy("createdAt","desc").limit(100).onSnapshot(snap=>{const docs=snap.docs.filter(d=>d.data().type!=="updateLog");const ids=docs.map(d=>d.id);let seen=f3gzNewsSeen();if(seen===null){seen=ids.slice(1);f3gzSaveNewsSeen(seen)}f3gzNewsState.items=ids;f3gzNewsState.unread=ids.filter(id=>!seen.includes(id));f3gzNewsState.ready=true;if($("announcements").classList.contains("active"))f3gzReadNews();else f3gzRefreshNewsIndicator()},e=>console.warn("Announcement indicator:",e));
 
 // Authentication state is managed by the full-page F3GZ account flow below.
 async function ensureAuth(){if(!auth.currentUser)throw Error("Please log in to continue.");return auth.currentUser}
