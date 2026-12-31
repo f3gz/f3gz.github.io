@@ -1242,25 +1242,38 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 #sites .card .card-actions .fav-btn[aria-label="Remove favorite"]{color:#e0e0e0!important}
 </style>
 <style id="f3gz-animated-navigation">
-body>#navMenu{display:flex!important;position:fixed!important;z-index:1000!important;top:auto!important;right:50%!important;bottom:12px!important;left:auto!important;transform:translateX(50%)!important;width:min(32.05em,calc(100vw - 16px))!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0 2.85em!important;gap:0!important;align-items:center;justify-content:center;background:#101010!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:min(1.5em,4.5vw);--f3gz-duration:.7s}
-body>#navMenu>button[data-tab]{all:unset!important;box-sizing:border-box!important;flex-grow:1;flex-basis:0;z-index:2;display:flex!important;position:relative;cursor:pointer;border-radius:50%;align-items:center;justify-content:center;padding:.55em 0 .85em!important;min-width:0!important;color:white!important;font-size:inherit!important;transform:none;transition:transform var(--f3gz-time,var(--f3gz-duration))!important}
-body>#navMenu>button[data-tab]::before{content:"";position:absolute;z-index:-1;width:4.2em;height:4.2em;border-radius:50%;background:#292929;transform:scale(0);transition:background-color var(--f3gz-duration),transform var(--f3gz-duration)}
-body>#navMenu>button[data-tab].f3gz-nav-active{transform:translate3d(0,-.8em,0)!important}
-body>#navMenu>button[data-tab].f3gz-nav-active::before{transform:scale(1)}
-body>#navMenu>button[data-tab] svg{width:2.6em!important;height:2.6em!important;stroke:white!important;fill:transparent!important;stroke-width:1pt!important;stroke-miterlimit:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400}
-body>#navMenu>button[data-tab].f3gz-nav-active svg{animation:f3gz-nav-stroke 1.5s reverse}
+body>header #navMenu{display:flex!important;position:absolute!important;z-index:1000!important;top:4px!important;right:50%!important;bottom:auto!important;left:auto!important;transform:translateX(50%)!important;width:min(32.05em,calc(100vw - 16px))!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0 2.85em!important;gap:0!important;align-items:center;justify-content:center;background:#101010!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:min(1.5em,4.5vw);--f3gz-duration:.7s}
+body>header #navMenu>button[data-tab]{all:unset!important;box-sizing:border-box!important;flex-grow:1;flex-basis:0;z-index:2;display:flex!important;position:relative;cursor:pointer;border-radius:50%;align-items:center;justify-content:center;padding:.55em 0 .85em!important;min-width:0!important;color:white!important;font-size:inherit!important;transform:none;transition:transform var(--f3gz-time,var(--f3gz-duration))!important}
+body>header #navMenu>button[data-tab]::before{content:"";position:absolute;z-index:-1;width:4.2em;height:4.2em;border-radius:50%;background:#292929;transform:scale(0);transition:background-color var(--f3gz-duration),transform var(--f3gz-duration)}
+body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translate3d(0,.8em,0)!important}
+body>header #navMenu>button[data-tab].f3gz-nav-active::before{transform:scale(1)}
+body>header #navMenu>button[data-tab] svg{width:2.6em!important;height:2.6em!important;stroke:white!important;fill:transparent!important;stroke-width:1pt!important;stroke-miterlimit:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400}
+body>header #navMenu>button[data-tab].f3gz-nav-active svg{animation:f3gz-nav-stroke 1.5s reverse}
 @keyframes f3gz-nav-stroke{100%{stroke-dashoffset:400}}
-body>#navMenu>button[data-tab]:focus-visible{outline:1px solid #aaa}
-body>#navMenu .f3gz-nav-notch{position:absolute;left:0;bottom:99%;top:auto;width:10.9em;height:2.4em;overflow:visible;pointer-events:none;z-index:1;will-change:transform;transition:transform var(--f3gz-time,var(--f3gz-duration))}
-body>#navMenu .f3gz-nav-notch path{fill:#101010}
-body>#navMenu>.admin-nav:not(.hidden){position:absolute;bottom:100%;right:0;width:auto!important;padding:10px!important;background:#101010;color:#aaa}
-@media(max-width:50em){body>#navMenu{font-size:min(.8em,3.8vw)}}
-@media(prefers-reduced-motion:reduce){body>#navMenu>button[data-tab],body>#navMenu>button[data-tab]::before,body>#navMenu .f3gz-nav-notch{transition:none!important}body>#navMenu>button[data-tab].f3gz-nav-active svg{animation:none}}
+body>header #navMenu>button[data-tab]:focus-visible{outline:1px solid #aaa}
+body>header #navMenu .f3gz-nav-notch{position:absolute;left:0;top:99%;bottom:auto;width:10.9em;height:2.4em;overflow:visible;pointer-events:none;z-index:1;will-change:transform;transition:transform var(--f3gz-time,var(--f3gz-duration))}
+body>header #navMenu .f3gz-nav-notch path{fill:#101010;transform:rotate(180deg);transform-origin:center}
+body>header #navMenu>.admin-nav:not(.hidden){position:absolute;top:100%;right:0;width:auto!important;padding:10px!important;background:#101010;color:#aaa}
+@media(max-width:50em){body>header #navMenu{font-size:min(.8em,3.8vw)}}
+@media(prefers-reduced-motion:reduce){body>header #navMenu>button[data-tab],body>header #navMenu>button[data-tab]::before,body>header #navMenu .f3gz-nav-notch{transition:none!important}body>header #navMenu>button[data-tab].f3gz-nav-active svg{animation:none}}
 body.auth-locked>#navMenu{display:none!important}
-body>#navMenu .f3gz-nav-label{display:none!important}
-body>#navMenu>.admin-nav.hidden{display:none!important}
-body:not(.auth-locked){padding-bottom:110px}
-@media(max-width:50em){body:not(.auth-locked){padding-bottom:76px}}
+body>header #navMenu .f3gz-nav-label{display:none!important}
+body>header #navMenu>.admin-nav.hidden{display:none!important}
+
+
+body>header{height:78px!important;min-height:78px!important;box-sizing:border-box!important}
+body>header>#navMenu{font-size:min(1.5em,3vw);margin:0!important}
+body>header>nav{z-index:2000!important}
+body:not(.auth-locked){padding-bottom:0!important;padding-top:100px!important}
+html{scroll-padding-top:100px!important}
+@media(max-width:900px){
+ body>header{height:118px!important;min-height:118px!important;align-items:flex-start!important;padding-top:6px!important}
+ body>header>#navMenu{top:54px!important;font-size:min(1.1em,4vw)}
+ body>header>nav{margin-left:auto!important}
+ body>header #f3gzSearchPanel{top:calc(100% + 58px)}
+ body:not(.auth-locked){padding-top:140px!important}
+ html{scroll-padding-top:140px!important}
+}
 </style>
 </head>
 <body class="auth-locked">
@@ -1275,9 +1288,9 @@ body:not(.auth-locked){padding-bottom:110px}
 <a id="f3gzHomeLogo" class="logo" href="https://f3gz.github.io/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io</text></svg></a><nav id="topNav">
 
 <div class="f3gz-search-wrap"><button id="f3gzSearchToggle" type="button" aria-label="Search listings" title="Search" aria-expanded="false" aria-controls="f3gzSearchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button><div id="f3gzSearchPanel" hidden><input id="search" type="search" autocomplete="off" placeholder="Search websites or Discord servers..." aria-label="Search websites or Discord servers"><div id="f3gzSearchResults" aria-live="polite"></div></div></div>
-</nav></header><div id="navMenu" class="nav-menu open" role="group" aria-label="Main navigation">
+</nav><div id="navMenu" class="nav-menu open" role="group" aria-label="Main navigation">
 <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit</button><button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM15 3v5h5M9 13h7M9 17h7"/></svg>Report</button><button data-tab="about" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>About</button>
-</div><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Manage site effects and music.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3>
+</div></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Manage site effects and music.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3>
 <label class="f3gz-settings-option"><span>New Year fireworks<small>Colourful fireworks across the screen</small></span><input id="f3gzFireworksToggle" type="checkbox"></label></section><section id="f3gzTabMusic" class="f3gz-settings-section" hidden><h3>Background music</h3>
 <div id="f3gzCodepenMusic" class="f3gz-codepen-music">
   <div class="player-block">
