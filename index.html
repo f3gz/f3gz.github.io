@@ -1241,6 +1241,20 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 #sites .card .card-actions .f3gz-card-open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #sites .card .card-actions .fav-btn[aria-label="Remove favorite"]{color:#e0e0e0!important}
 </style>
+<style id="f3gz-animated-navigation">
+body>header #navMenu.open{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:0!important;width:min(330px,calc(100vw - 24px))!important;padding:13px 9px 7px!important;overflow:visible!important;background:#101010!important;border:1px solid #303030!important;border-radius:18px!important;box-shadow:0 14px 40px #000b!important}
+body>header #navMenu>button[data-tab]{position:relative;isolation:isolate;display:grid!important;place-items:center;flex:1 1 0;width:auto!important;min-width:0;min-height:44px!important;height:44px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#888!important;font-size:0!important;transform:translateY(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s!important;z-index:2}
+body>header #navMenu>button[data-tab]::before{content:"";position:absolute;z-index:-1;width:42px;height:42px;border-radius:50%;background:#202020;border:1px solid #454545;transform:scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translateY(-12px);color:#fff!important}
+body>header #navMenu>button[data-tab].f3gz-nav-active::before{transform:scale(1)}
+body>header #navMenu>button[data-tab] svg{width:22px!important;height:22px!important;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body>header #navMenu>button[data-tab]:hover{color:#fff!important}
+body>header #navMenu>button[data-tab]:focus-visible{outline:1px solid #aaa;outline-offset:2px}
+body>header #navMenu .f3gz-nav-notch{position:absolute;top:-17px;left:0;width:90px;height:18px;pointer-events:none;transform:translateX(var(--f3gz-notch-x,0px));transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:1;overflow:visible}
+body>header #navMenu .f3gz-nav-notch path{fill:#101010}
+body>header #navMenu>.admin-nav:not(.hidden){flex:0 0 100%;width:100%;margin-top:6px;background:#171717;border:1px solid #303030;color:#aaa}
+@media(prefers-reduced-motion:reduce){body>header #navMenu>button[data-tab],body>header #navMenu>button[data-tab]::before,body>header #navMenu .f3gz-nav-notch{transition:none!important}}
+</style>
 </head>
 <body class="auth-locked">
 
@@ -1489,12 +1503,22 @@ const validUrl=s=>{try{let u=new URL(s);return u.protocol==="https:"||u.protocol
 let isAdmin=false,websites=[],mode="all",directoryType="discord";
 const directoryPages={discord:1,website:1},DIRECTORY_PAGE_SIZE=6;
 const navToggle=$("navMenuToggle"),navMenu=$("navMenu");
+const f3gzNavNotch=document.createElementNS("http://www.w3.org/2000/svg","svg");
+f3gzNavNotch.setAttribute("viewBox","0 0 90 18");f3gzNavNotch.setAttribute("class","f3gz-nav-notch");f3gzNavNotch.setAttribute("aria-hidden","true");
+f3gzNavNotch.innerHTML='<path d="M0 18C18 18 20 0 45 0s27 18 45 18Z"/>';
+navMenu.prepend(f3gzNavNotch);
+window.f3gzSetNavActive=function(tab){const buttons=[...navMenu.querySelectorAll("button[data-tab]")];const active=buttons.find(b=>b.dataset.tab===tab);buttons.forEach(b=>{b.classList.toggle("f3gz-nav-active",b===active);if(b===active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(active&&navMenu.classList.contains("open")){const menu=navMenu.getBoundingClientRect(),item=active.getBoundingClientRect();navMenu.style.setProperty("--f3gz-notch-x",item.left+item.width/2-menu.left-45+"px")}};
+const f3gzInitialNavTab=new URLSearchParams(location.search).get("tab")||"home";
+window.f3gzSetNavActive(f3gzInitialNavTab);
+navToggle.addEventListener("click",()=>requestAnimationFrame(()=>window.f3gzSetNavActive(navMenu.querySelector(".f3gz-nav-active")?.dataset.tab||"home")));
+window.addEventListener("resize",()=>window.f3gzSetNavActive(navMenu.querySelector(".f3gz-nav-active")?.dataset.tab||"home"));
+
 function closeNavMenu(){navMenu.classList.remove("open");navToggle.setAttribute("aria-expanded","false")}
 navToggle.onclick=()=>{const open=!navMenu.classList.contains("open");navMenu.classList.toggle("open",open);navToggle.setAttribute("aria-expanded",String(open))};
 document.addEventListener("click",e=>{if(!$("topNav").contains(e.target))closeNavMenu()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeNavMenu();if($("siteDetailModal"))closeSiteDetails()}});
 function f3gzSetShareParams(values={}){const u=new URL(location.href);Object.entries(values).forEach(([k,v])=>{if(v===null||v===undefined||v==="")u.searchParams.delete(k);else u.searchParams.set(k,v)});history.replaceState({}, "", u.pathname+u.search+u.hash)}
-function f3gzOpenSharedTab(tab){const allowed=["home","jailbreaks","announcements","submit","report","about"];if(!allowed.includes(tab))tab="home";document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));const target=$(tab);if(target)target.classList.add("active");closeNavMenu()}
+function f3gzOpenSharedTab(tab){const allowed=["home","jailbreaks","announcements","submit","report","about"];if(!allowed.includes(tab))tab="home";window.f3gzSetNavActive?.(tab);document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));const target=$(tab);if(target)target.classList.add("active");closeNavMenu()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{f3gzOpenSharedTab(b.dataset.tab);f3gzSetShareParams({tab:b.dataset.tab})});
 
 // Authentication state is managed by the full-page F3GZ account flow below.
