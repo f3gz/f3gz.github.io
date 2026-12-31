@@ -1267,6 +1267,19 @@ body>header #f3gzSearchPanel{position:absolute!important;top:65px!important;righ
 @media(max-width:360px){body>header{width:calc(100% - 16px)!important;padding-inline:4px!important}body>header>#navMenu.menu>button.menu__item{gap:2px!important}body>header>#navMenu.menu>button.menu__item>.icon{width:26px!important;height:26px!important}}
 @media(prefers-reduced-motion:reduce){body>header>#navMenu.menu *{animation:none!important;transition:none!important}}
 </style>
+<style id="f3gz-header-search-fix">
+body>header{--menu-bg:color-mix(in srgb,var(--panel) 76%,transparent)}
+body>header #f3gzSearchPanel:not([hidden]){position:absolute!important;display:block!important;top:calc(100% + 8px)!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;z-index:1001!important;pointer-events:auto!important;transform:none!important;margin:0!important}
+body>header #f3gzSearchPanel[hidden]{display:none!important}
+body>header #f3gzSearchPanel input{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+body>header #f3gzSearchResults{overflow-x:hidden}
+body>header>#topNav{position:static!important;width:0!important;height:0!important}
+body>header>#topNav .f3gz-search-wrap{position:static!important;width:0!important;height:0!important;margin:0!important}
+body>header>.logo{justify-self:center!important;width:min(150px,60%)!important;max-width:150px!important;margin:0!important}
+body>header>.logo svg{width:100%!important;max-width:none!important;height:32px!important;max-height:32px!important}
+@media(min-width:700px){body>header{grid-template-columns:minmax(130px,180px) minmax(0,1fr)!important;grid-template-areas:"logo tabs"!important;grid-template-rows:auto!important;gap:12px!important;padding:0 12px!important;align-items:center!important}body>header>.logo{justify-self:start!important;width:100%!important;max-width:180px!important}body>header>.logo svg{height:40px!important;max-height:40px!important}body>header>#navMenu.menu{min-width:0!important}}
+@media(max-width:699px){body>header{gap:6px!important;padding-bottom:8px!important}body>header>#navMenu.menu{margin:0!important}}
+</style>
 </head>
 <body class="auth-locked">
 
@@ -1455,7 +1468,7 @@ function f3gzRenderLogo(value){
  if(!f3gzLogoText||!f3gzLogoShadow)return;
  const label=typeof value==="string"&&value.trim()?value.trim().slice(0,40):"f3gz.github.io";
  f3gzLogoText.textContent=label;f3gzLogoShadow.textContent=label;
- const fit=()=>{try{f3gzLogoSvg.setAttribute("viewBox","0 0 "+Math.max(540,Math.ceil(f3gzLogoText.getComputedTextLength()+24))+" 82")}catch(_){}};
+ const fit=()=>{try{const box=f3gzLogoText.getBBox();f3gzLogoSvg.setAttribute("viewBox",(box.x-4)+" 0 "+(box.width+8)+" 82")}catch(_){}};
  fit();document.fonts?.ready.then(fit).catch(()=>{});
 }
 db.collection("siteSettings").doc("branding").onSnapshot(s=>f3gzRenderLogo(s.exists?s.data().logoText:null),e=>console.warn("F3GZ logo settings unavailable",e));
@@ -1607,7 +1620,7 @@ function f3gzSearch(){const q=$("search").value.trim().toLowerCase(),box=$("f3gz
 const searchToggle=$("f3gzSearchToggle"),searchPanel=$("f3gzSearchPanel");function closeF3gzSearch(){searchPanel.hidden=true;searchToggle.setAttribute("aria-expanded","false");const current=document.querySelector(".section.active")?.id||new URLSearchParams(location.search).get("tab")||"home";f3gzSetNavActive(current)}
 searchToggle.onclick=()=>{if(!searchPanel.hidden){closeF3gzSearch();return}searchPanel.hidden=false;searchToggle.setAttribute("aria-expanded","true");const buttons=[...navMenu.querySelectorAll(".menu__item")];buttons.forEach(b=>b.classList.toggle("active",b===searchToggle));offsetMenuBorder(searchToggle);$("search").focus()};
 $("search").oninput=f3gzSearch;$("f3gzSearchResults").onclick=e=>{const b=e.target.closest("[data-search-id]");if(b){closeF3gzSearch();showSiteDetails(b.dataset.searchId)}};
-document.addEventListener("click",e=>{if(!e.target.closest(".f3gz-search-wrap")&&!e.target.closest("#f3gzSearchToggle")&&!searchPanel.hidden)closeF3gzSearch()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!searchPanel.hidden){closeF3gzSearch();searchToggle.focus()}});
+document.addEventListener("click",e=>{if(!searchPanel.contains(e.target)&&!searchToggle.contains(e.target)&&!searchPanel.hidden)closeF3gzSearch()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!searchPanel.hidden){closeF3gzSearch();searchToggle.focus()}});
 // The Jailbreaks section is intentionally a simple, manually curated list.
 function renderJailbreakDirectory(){
   const entries=[
