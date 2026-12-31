@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<title>404 — F3GZ Finder</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#050505;color:#f5f5f5}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:24px}
+main{width:min(100%,470px);text-align:center}
+.icon{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 24px;border:1px solid #292929;border-radius:18px;background:#111;color:#bdbdbd}
+.icon svg{width:27px;height:27px}
+.code{font-size:clamp(76px,20vw,112px);font-weight:750;line-height:1;letter-spacing:-.09em;margin:0 0 14px}
+h1{font-size:25px;letter-spacing:-.04em;margin:0 0 10px}
+p{font-size:14px;line-height:1.65;color:#929292;margin:0 auto 28px;max-width:340px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 17px;border-radius:10px;font-size:13px;font-weight:650;text-decoration:none;transition:background .2s}
+.home{background:#f5f5f5;color:#080808}
+.home:hover{background:#ccc}
+.back{background:#111;color:#eee;border:1px solid #292929}
+.back:hover{background:#222}
+a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.footer{margin-top:40px;color:#555;font-size:11px;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<main>
+<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4m-7-7 4 4m0-4-4 4"/></svg></div>
+<div class="code">404</div>
+<h1>Page not found.</h1>
+<p>The page you're looking for doesn't exist, or the link may be incorrect.</p>
+<div class="actions"><a class="home" href="/">Go to homepage</a><a class="back" href="javascript:history.back()" id="back">Go back</a></div>
+<div class="footer">F3GZ FINDER · ERROR 404</div>
+</main>
+<script>if(history.length<2)document.getElementById('back').remove();</script>
+</body>
+</html>
