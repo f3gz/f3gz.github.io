@@ -1280,6 +1280,20 @@ body>header #navMenu{flex-direction:row!important;flex-wrap:nowrap!important;ali
 body>header #navMenu>button[data-tab]{flex:1 1 0!important;width:auto!important;height:auto!important;flex-direction:row!important;gap:0!important;white-space:nowrap!important}
 body>header #navMenu .f3gz-nav-label{display:none!important}
 body>header #navMenu>button[data-tab] svg{display:block!important;flex:0 0 auto!important}
+
+/* Top navigation replaces the header; search remains available in Discover. */
+body>header{height:86px!important;min-height:86px!important;padding:0!important;border:0!important;background:transparent!important;display:block!important}
+body>header>.logo,body>header>nav{display:none!important}
+body>header #navMenu{top:10px!important;right:50%!important;width:min(32.05em,calc(100vw - 16px))!important;font-size:min(1.5em,4.5vw)!important}
+body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translate3d(0,-.8em,0)!important}
+body>header #navMenu .f3gz-nav-notch{top:auto!important;bottom:99%!important}
+body>header #navMenu .f3gz-nav-notch path{transform:none!important}
+body>header #navMenu>.admin-nav:not(.hidden){top:100%!important}
+body.auth-locked>header{display:none!important}
+body:not(.auth-locked){padding-top:106px!important}
+html{scroll-padding-top:106px!important}
+.f3gz-header-search{display:flex;justify-content:flex-end;margin-bottom:12px}
+@media(max-width:900px){body>header{height:70px!important;min-height:70px!important}body>header #navMenu{top:10px!important;font-size:min(.8em,3.8vw)!important}body:not(.auth-locked){padding-top:82px!important}html{scroll-padding-top:82px!important}}
 </style>
 </head>
 <body class="auth-locked">
@@ -1293,7 +1307,6 @@ body>header #navMenu>button[data-tab] svg{display:block!important;flex:0 0 auto!
 <header>
 <a id="f3gzHomeLogo" class="logo" href="https://f3gz.github.io/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io</text></svg></a><nav id="topNav">
 
-<div class="f3gz-search-wrap"><button id="f3gzSearchToggle" type="button" aria-label="Search listings" title="Search" aria-expanded="false" aria-controls="f3gzSearchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button><div id="f3gzSearchPanel" hidden><input id="search" type="search" autocomplete="off" placeholder="Search websites or Discord servers..." aria-label="Search websites or Discord servers"><div id="f3gzSearchResults" aria-live="polite"></div></div></div>
 </nav><div id="navMenu" class="nav-menu open" role="group" aria-label="Main navigation">
 <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span class="f3gz-nav-label">Discover</span></button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7"/></svg><span class="f3gz-nav-label">News</span></button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="f3gz-nav-label">Submit</span></button><button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM15 3v5h5M9 13h7M9 17h7"/></svg><span class="f3gz-nav-label">Report</span></button><button data-tab="about" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span class="f3gz-nav-label">About</span></button>
 </div></header><div id="f3gzSettingsModal" class="f3gz-settings-backdrop" role="dialog" aria-modal="true"><div class="f3gz-settings-panel"><div class="f3gz-settings-head"><div><h2>F3GZ Settings</h2><p>Manage site effects and music.</p></div><button id="f3gzSettingsClose" type="button" aria-label="Close settings">×</button></div><div class="f3gz-settings-tabs"><button data-stab="effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8"/><circle cx="12" cy="12" r="4"/></svg>Site effects</button><button data-stab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Music</button></div><section id="f3gzTabEffects" class="f3gz-settings-section" hidden><h3>Site effects</h3>
@@ -1367,7 +1380,8 @@ body>header #navMenu>button[data-tab] svg{display:block!important;flex:0 0 auto!
   </div>
 </div>
 </section></div></div>
-<main>
+<main><div class="f3gz-header-search"><div class="f3gz-search-wrap"><button id="f3gzSearchToggle" type="button" aria-label="Search listings" title="Search" aria-expanded="false" aria-controls="f3gzSearchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button><div id="f3gzSearchPanel" hidden><input id="search" type="search" autocomplete="off" placeholder="Search websites or Discord servers..." aria-label="Search websites or Discord servers"><div id="f3gzSearchResults" aria-live="polite"></div></div></div>
+</div>
 <section id="home" class="section active">
 <div class="directory-switch" role="group" aria-label="Directory type">
 <button type="button" id="showDiscordDirectory" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 13 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-5.3-12.6Z"/><circle cx="8.8" cy="12.8" r="1"/><circle cx="15.2" cy="12.8" r="1"/></svg>Discord Servers</button>
