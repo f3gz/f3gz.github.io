@@ -529,8 +529,6 @@ body>header{
   transform:translate3d(0,0,0)!important;
   margin:0!important;
 }
-body>header>.logo,body>header>nav{position:relative;z-index:2}
-
 /* -- f3gz project -- compact, pinned header */
 header{
   position:fixed!important;
@@ -1243,8 +1241,7 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 </style>
 <style id="f3gz-codepen-tabs">
 body:not(.auth-locked){padding-top:0!important}html{scroll-padding-top:0!important}
-body>header{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"tabs" "logo"!important;grid-template-rows:auto auto!important;justify-items:center!important;align-items:center!important;gap:12px!important;width:calc(100% - 24px)!important;box-sizing:border-box!important;margin:30px auto 0!important;padding:0 8px 12px!important;height:auto!important;min-height:0!important;overflow:visible!important;--menu-bg:#101010}
-body>header>.logo{grid-area:logo;justify-self:center!important;min-width:0!important;width:min(280px,85%)!important;max-width:280px!important}
+body>header{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"tabs"!important;grid-template-rows:auto!important;justify-items:center!important;align-items:center!important;gap:12px!important;width:calc(100% - 24px)!important;box-sizing:border-box!important;margin:30px auto 0!important;padding:0 8px 12px!important;height:auto!important;min-height:0!important;overflow:visible!important;--menu-bg:#101010}
 body>header>#topNav{display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:0!important;overflow:visible!important;pointer-events:none}
 body>header>#navMenu.menu{grid-area:tabs;display:flex!important;flex-direction:row!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:0!important;gap:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;font-size:10px!important;--duration:.7s}
 body>header>#navMenu.menu>button.menu__item{all:unset!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;position:relative!important;flex:1 1 0!important;min-width:0!important;min-height:58px!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:6px 0!important;border-radius:50%!important;z-index:100!important;cursor:pointer!important;color:#eee!important;overflow:visible!important;transition:transform var(--duration)!important}
@@ -1275,9 +1272,7 @@ body>header #f3gzSearchPanel input{width:100%!important;max-width:100%!important
 body>header #f3gzSearchResults{overflow-x:hidden}
 body>header>#topNav{position:static!important;width:0!important;height:0!important}
 body>header>#topNav .f3gz-search-wrap{position:static!important;width:0!important;height:0!important;margin:0!important}
-body>header>.logo{justify-self:center!important;width:min(150px,60%)!important;max-width:150px!important;margin:0!important}
-body>header>.logo svg{width:100%!important;max-width:none!important;height:32px!important;max-height:32px!important}
-@media(min-width:700px){body>header{grid-template-columns:minmax(130px,180px) minmax(0,1fr)!important;grid-template-areas:"logo tabs"!important;grid-template-rows:auto!important;gap:12px!important;padding:0 12px!important;align-items:center!important}body>header>.logo{justify-self:start!important;width:100%!important;max-width:180px!important}body>header>.logo svg{height:40px!important;max-height:40px!important}body>header>#navMenu.menu{min-width:0!important}}
+@media(min-width:700px){body>header{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"tabs"!important;grid-template-rows:auto!important;gap:12px!important;padding:0 12px!important;align-items:center!important}body>header>#navMenu.menu{min-width:0!important}}
 @media(max-width:699px){body>header{gap:6px!important;padding-bottom:8px!important}body>header>#navMenu.menu{margin:0!important}}
 </style>
 </head>
@@ -1290,7 +1285,7 @@ body>header>.logo svg{width:100%!important;max-width:none!important;height:32px!
 
 
 <header>
-<a id="f3gzHomeLogo" class="logo" href="https://f3gz.github.io/" aria-label="F3GZ home"><svg viewBox="0 0 540 82" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="8" y="61" class="f3gz-logo-shadow">f3gz.github.io</text><text x="8" y="61" class="f3gz-logo-text">f3gz.github.io</text></svg></a><nav id="topNav">
+<nav id="topNav">
 
 <div class="f3gz-search-wrap"><div id="f3gzSearchPanel" hidden><input id="search" type="search" autocomplete="off" placeholder="Search websites or Discord servers..." aria-label="Search websites or Discord servers"><div id="f3gzSearchResults" aria-live="polite"></div></div></div>
 </nav><div id="navMenu" class="nav-menu menu" role="group" aria-label="Main navigation">
@@ -1460,19 +1455,6 @@ prompt, not secure authentication.
 */
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
-const f3gzLogoLink=document.getElementById("f3gzHomeLogo");
-const f3gzLogoSvg=f3gzLogoLink?.querySelector("svg");
-const f3gzLogoText=f3gzLogoSvg?.querySelector(".f3gz-logo-text");
-const f3gzLogoShadow=f3gzLogoSvg?.querySelector(".f3gz-logo-shadow");
-function f3gzRenderLogo(value){
- if(!f3gzLogoText||!f3gzLogoShadow)return;
- const label=typeof value==="string"&&value.trim()?value.trim().slice(0,40):"f3gz.github.io";
- f3gzLogoText.textContent=label;f3gzLogoShadow.textContent=label;
- const fit=()=>{try{const box=f3gzLogoText.getBBox();f3gzLogoSvg.setAttribute("viewBox",(box.x-4)+" 0 "+(box.width+8)+" 82")}catch(_){}};
- fit();document.fonts?.ready.then(fit).catch(()=>{});
-}
-db.collection("siteSettings").doc("branding").onSnapshot(s=>f3gzRenderLogo(s.exists?s.data().logoText:null),e=>console.warn("F3GZ logo settings unavailable",e));
-
 /* F3GZ SITE CACHE RESET — broadcast a refresh version without touching guest or Firebase data. */
 let f3gzCacheResetVersion=null;
 db.collection("siteSettings").doc("cacheReset").onSnapshot(snap=>{
