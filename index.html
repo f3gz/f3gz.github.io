@@ -1294,6 +1294,21 @@ body:not(.auth-locked){padding-top:106px!important}
 html{scroll-padding-top:106px!important}
 .f3gz-header-search{display:flex;justify-content:flex-end;margin-bottom:12px}
 @media(max-width:900px){body>header{height:70px!important;min-height:70px!important}body>header #navMenu{top:10px!important;font-size:min(.8em,3.8vw)!important}body:not(.auth-locked){padding-top:82px!important}html{scroll-padding-top:82px!important}}
+
+/* Single top tab bar: no legacy header shell or clipped active tab. */
+body>header{position:fixed!important;inset:0 0 auto 0!important;height:92px!important;min-height:92px!important;max-height:92px!important;background:#101010!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+body>header #navMenu{top:30px!important;width:min(32.05em,100vw)!important;background:transparent!important;overflow:visible!important;box-sizing:border-box!important}
+body>header #navMenu>button[data-tab]{overflow:visible!important;flex-direction:row!important}
+body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translate3d(0,-.8em,0)!important}
+body>header #navMenu .f3gz-nav-notch{top:auto!important;bottom:99%!important;overflow:visible!important}
+body>header #navMenu .f3gz-nav-notch path{fill:#101010!important}
+body:not(.auth-locked){padding-top:104px!important}
+html{scroll-padding-top:104px!important}
+.f3gz-header-search{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0 0 12px!important}
+.f3gz-header-search>.admin-nav:not(.hidden){position:static!important;display:inline-grid!important;width:42px!important;height:42px!important;min-width:42px!important;padding:10px!important;background:#101010!important;border:1px solid #303030!important;border-radius:14px!important;color:#aaa!important}
+.f3gz-header-search>.admin-nav.hidden{display:none!important}
+.f3gz-header-search>.admin-nav span{display:none!important}
+@media(max-width:900px){body>header{height:78px!important;min-height:78px!important;max-height:78px!important}body>header #navMenu{top:28px!important;font-size:min(.8em,3.8vw)!important}body:not(.auth-locked){padding-top:90px!important}html{scroll-padding-top:90px!important}}
 </style>
 </head>
 <body class="auth-locked">
@@ -1809,7 +1824,7 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",()=>{stopPresence()});
   /* CREATED BY F3GZ  */
-const adminNav=document.createElement("button");adminNav.className="admin-nav hidden";adminNav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6zM9 12l2 2 4-4"/></svg><span>Admin</span>';adminNav.setAttribute("aria-label","Admin");adminNav.title="Admin";adminNav.onclick=()=>{if(isAdmin){const tab=window.open("/admin.html","_blank","noopener");if(!tab)alert("Allow pop-ups to open the admin panel.");}};document.querySelector("#navMenu").appendChild(adminNav);
+const adminNav=document.createElement("button");adminNav.className="admin-nav hidden";adminNav.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6zM9 12l2 2 4-4"/></svg><span>Admin</span>';adminNav.setAttribute("aria-label","Admin");adminNav.title="Admin";adminNav.onclick=()=>{if(isAdmin){const tab=window.open("/admin.html","_blank","noopener");if(!tab)alert("Allow pop-ups to open the admin panel.");}};document.querySelector(".f3gz-header-search").prepend(adminNav);
 </script>
 <script>
 /* F3GZ music player — adapted from the open-source Bato Web Agency CodePen player.
