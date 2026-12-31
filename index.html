@@ -1242,18 +1242,20 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 #sites .card .card-actions .fav-btn[aria-label="Remove favorite"]{color:#e0e0e0!important}
 </style>
 <style id="f3gz-animated-navigation">
-body>header #navMenu.open{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:0!important;width:min(330px,calc(100vw - 24px))!important;padding:13px 9px 7px!important;overflow:visible!important;background:#101010!important;border:1px solid #303030!important;border-radius:18px!important;box-shadow:0 14px 40px #000b!important}
-body>header #navMenu>button[data-tab]{position:relative;isolation:isolate;display:grid!important;place-items:center;flex:1 1 0;width:auto!important;min-width:0;min-height:44px!important;height:44px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#888!important;font-size:0!important;transform:translateY(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s!important;z-index:2}
-body>header #navMenu>button[data-tab]::before{content:"";position:absolute;z-index:-1;width:42px;height:42px;border-radius:50%;background:#202020;border:1px solid #454545;transform:scale(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translateY(-12px);color:#fff!important}
+body>header #navMenu.open{display:flex!important;position:fixed!important;top:auto!important;right:50%!important;bottom:12px!important;left:auto!important;transform:translateX(50%)!important;width:min(32.05em,calc(100vw - 16px))!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0 2.85em!important;gap:0!important;align-items:center;justify-content:center;background:#101010!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:min(1.5em,4.5vw);--f3gz-duration:.7s}
+body>header #navMenu>button[data-tab]{all:unset!important;box-sizing:border-box!important;flex-grow:1;flex-basis:0;z-index:2;display:flex!important;position:relative;cursor:pointer;border-radius:50%;align-items:center;justify-content:center;padding:.55em 0 .85em!important;min-width:0!important;color:white!important;font-size:inherit!important;transform:none;transition:transform var(--f3gz-time,var(--f3gz-duration))!important}
+body>header #navMenu>button[data-tab]::before{content:"";position:absolute;z-index:-1;width:4.2em;height:4.2em;border-radius:50%;background:#292929;transform:scale(0);transition:background-color var(--f3gz-duration),transform var(--f3gz-duration)}
+body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translate3d(0,-.8em,0)!important}
 body>header #navMenu>button[data-tab].f3gz-nav-active::before{transform:scale(1)}
-body>header #navMenu>button[data-tab] svg{width:22px!important;height:22px!important;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-body>header #navMenu>button[data-tab]:hover{color:#fff!important}
-body>header #navMenu>button[data-tab]:focus-visible{outline:1px solid #aaa;outline-offset:2px}
-body>header #navMenu .f3gz-nav-notch{position:absolute;top:-17px;left:0;width:90px;height:18px;pointer-events:none;transform:translateX(var(--f3gz-notch-x,0px));transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:1;overflow:visible}
+body>header #navMenu>button[data-tab] svg{width:2.6em!important;height:2.6em!important;stroke:white!important;fill:transparent!important;stroke-width:1pt!important;stroke-miterlimit:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400}
+body>header #navMenu>button[data-tab].f3gz-nav-active svg{animation:f3gz-nav-stroke 1.5s reverse}
+@keyframes f3gz-nav-stroke{100%{stroke-dashoffset:400}}
+body>header #navMenu>button[data-tab]:focus-visible{outline:1px solid #aaa}
+body>header #navMenu .f3gz-nav-notch{position:absolute;left:0;bottom:99%;top:auto;width:10.9em;height:2.4em;overflow:visible;pointer-events:none;z-index:1;will-change:transform;transition:transform var(--f3gz-time,var(--f3gz-duration))}
 body>header #navMenu .f3gz-nav-notch path{fill:#101010}
-body>header #navMenu>.admin-nav:not(.hidden){flex:0 0 100%;width:100%;margin-top:6px;background:#171717;border:1px solid #303030;color:#aaa}
-@media(prefers-reduced-motion:reduce){body>header #navMenu>button[data-tab],body>header #navMenu>button[data-tab]::before,body>header #navMenu .f3gz-nav-notch{transition:none!important}}
+body>header #navMenu>.admin-nav:not(.hidden){position:absolute;bottom:100%;right:0;width:auto!important;padding:10px!important;background:#101010;color:#aaa}
+@media(max-width:50em){body>header #navMenu.open{font-size:min(.8em,3.8vw)}}
+@media(prefers-reduced-motion:reduce){body>header #navMenu>button[data-tab],body>header #navMenu>button[data-tab]::before,body>header #navMenu .f3gz-nav-notch{transition:none!important}body>header #navMenu>button[data-tab].f3gz-nav-active svg{animation:none}}
 </style>
 </head>
 <body class="auth-locked">
@@ -1504,15 +1506,12 @@ let isAdmin=false,websites=[],mode="all",directoryType="discord";
 const directoryPages={discord:1,website:1},DIRECTORY_PAGE_SIZE=6;
 const navToggle=$("navMenuToggle"),navMenu=$("navMenu");
 const f3gzNavNotch=document.createElementNS("http://www.w3.org/2000/svg","svg");
-f3gzNavNotch.setAttribute("viewBox","0 0 90 18");f3gzNavNotch.setAttribute("class","f3gz-nav-notch");f3gzNavNotch.setAttribute("aria-hidden","true");
-f3gzNavNotch.innerHTML='<path d="M0 18C18 18 20 0 45 0s27 18 45 18Z"/>';
-navMenu.prepend(f3gzNavNotch);
-window.f3gzSetNavActive=function(tab){const buttons=[...navMenu.querySelectorAll("button[data-tab]")];const active=buttons.find(b=>b.dataset.tab===tab);buttons.forEach(b=>{b.classList.toggle("f3gz-nav-active",b===active);if(b===active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(active&&navMenu.classList.contains("open")){const menu=navMenu.getBoundingClientRect(),item=active.getBoundingClientRect();navMenu.style.setProperty("--f3gz-notch-x",item.left+item.width/2-menu.left-45+"px")}};
-const f3gzInitialNavTab=new URLSearchParams(location.search).get("tab")||"home";
-window.f3gzSetNavActive(f3gzInitialNavTab);
-navToggle.addEventListener("click",()=>requestAnimationFrame(()=>window.f3gzSetNavActive(navMenu.querySelector(".f3gz-nav-active")?.dataset.tab||"home")));
-window.addEventListener("resize",()=>window.f3gzSetNavActive(navMenu.querySelector(".f3gz-nav-active")?.dataset.tab||"home"));
-
+f3gzNavNotch.setAttribute("viewBox","0 0 202.9 45.5");f3gzNavNotch.setAttribute("class","f3gz-nav-notch");f3gzNavNotch.setAttribute("aria-hidden","true");
+const f3gzDefs=document.createElementNS("http://www.w3.org/2000/svg","defs");const f3gzClip=document.createElementNS("http://www.w3.org/2000/svg","clipPath");f3gzClip.setAttribute("id","f3gz-menu-clip");f3gzClip.setAttribute("clipPathUnits","objectBoundingBox");f3gzClip.setAttribute("transform","scale(0.0049285362247413 0.021978021978022)");f3gzClip.innerHTML='<path d="M6.7 45.5c5.7.1 14.1-.4 23.3-4 5.7-2.3 9.9-5 18.1-10.5 10.7-7.1 11.8-9.2 20.6-14.3 5-2.9 9.2-5.2 15.2-7 7.1-2.1 13.3-2.3 17.6-2.1 4.2-.2 10.5.1 17.6 2.1 6.1 1.8 10.2 4.1 15.2 7 8.8 5 9.9 7.1 20.6 14.3 8.3 5.5 12.4 8.2 18.1 10.5 9.2 3.6 17.6 4.2 23.3 4H6.7z"/>';f3gzDefs.append(f3gzClip);f3gzNavNotch.append(f3gzDefs);const f3gzShape=document.createElementNS("http://www.w3.org/2000/svg","rect");f3gzShape.setAttribute("width","202.9");f3gzShape.setAttribute("height","45.5");f3gzShape.setAttribute("clip-path","url(#f3gz-menu-clip)");f3gzNavNotch.append(f3gzShape);navMenu.prepend(f3gzNavNotch);
+window.f3gzSetNavActive=function(tab){const buttons=[...navMenu.querySelectorAll("button[data-tab]")];const active=buttons.find(b=>b.dataset.tab===tab)||buttons[0];buttons.forEach(b=>{b.classList.toggle("f3gz-nav-active",b===active);if(b===active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(active&&navMenu.classList.contains("open")){const menu=navMenu.getBoundingClientRect(),item=active.getBoundingClientRect();f3gzNavNotch.style.transform="translate3d("+Math.floor(item.left-menu.left-(f3gzNavNotch.getBoundingClientRect().width-item.width)/2)+"px,0,0)"}};
+window.f3gzSetNavActive(new URLSearchParams(location.search).get("tab")||"home");
+navToggle.addEventListener("click",()=>{navMenu.style.setProperty("--f3gz-time","none");requestAnimationFrame(()=>{window.f3gzSetNavActive(navMenu.querySelector(".f3gz-nav-active")?.dataset.tab||"home");requestAnimationFrame(()=>navMenu.style.removeProperty("--f3gz-time"))})});
+window.addEventListener("resize",()=>{navMenu.style.setProperty("--f3gz-time","none");window.f3gzSetNavActive(navMenu.querySelector(".f3gz-nav-active")?.dataset.tab||"home");requestAnimationFrame(()=>navMenu.style.removeProperty("--f3gz-time"))});
 function closeNavMenu(){navMenu.classList.remove("open");navToggle.setAttribute("aria-expanded","false")}
 navToggle.onclick=()=>{const open=!navMenu.classList.contains("open");navMenu.classList.toggle("open",open);navToggle.setAttribute("aria-expanded",String(open))};
 document.addEventListener("click",e=>{if(!$("topNav").contains(e.target))closeNavMenu()});
