@@ -1242,73 +1242,29 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 #sites .card .card-actions .fav-btn[aria-label="Remove favorite"]{color:#e0e0e0!important}
 </style>
 <style id="f3gz-animated-navigation">
-body>header #navMenu{display:flex!important;position:absolute!important;z-index:1000!important;top:4px!important;right:50%!important;bottom:auto!important;left:auto!important;transform:translateX(50%)!important;width:min(32.05em,calc(100vw - 16px))!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0 2.85em!important;gap:0!important;align-items:center;justify-content:center;background:#101010!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:min(1.5em,4.5vw);--f3gz-duration:.7s}
-body>header #navMenu>button[data-tab]{all:unset!important;box-sizing:border-box!important;flex-grow:1;flex-basis:0;z-index:2;display:flex!important;position:relative;cursor:pointer;border-radius:50%;align-items:center;justify-content:center;padding:.55em 0 .85em!important;min-width:0!important;color:white!important;font-size:inherit!important;transform:none;transition:transform var(--f3gz-time,var(--f3gz-duration))!important}
-body>header #navMenu>button[data-tab]::before{content:"";position:absolute;z-index:-1;width:4.2em;height:4.2em;border-radius:50%;background:#292929;transform:scale(0);transition:background-color var(--f3gz-duration),transform var(--f3gz-duration)}
-body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translate3d(0,.8em,0)!important}
-body>header #navMenu>button[data-tab].f3gz-nav-active::before{transform:scale(1)}
-body>header #navMenu>button[data-tab] svg{width:2.6em!important;height:2.6em!important;stroke:white!important;fill:transparent!important;stroke-width:1pt!important;stroke-miterlimit:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400}
+/* Replace the legacy header completely, without a second positioned shell. */
+body>header{display:contents!important;position:static!important;transform:none!important}
+body>header>.logo,body>header>nav{display:none!important}
+body>header #navMenu{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;position:fixed!important;inset:22px auto auto 50%!important;transform:translateX(-50%)!important;z-index:10000!important;width:min(32.05em,100vw)!important;height:auto!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:0 2.85em!important;gap:0!important;background:#101010!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;font-size:24px!important;--f3gz-duration:.7s}
+body>header #navMenu>button[data-tab]{all:unset!important;box-sizing:border-box!important;display:flex!important;flex:1 1 0!important;min-width:0!important;align-items:center!important;justify-content:center!important;position:relative!important;z-index:2!important;padding:.55em 0 .85em!important;border-radius:50%!important;cursor:pointer!important;color:white!important;font-size:inherit!important;white-space:nowrap!important;overflow:visible!important;transition:transform var(--f3gz-time,var(--f3gz-duration))!important}
+body>header #navMenu>button[data-tab]::before{content:""!important;position:absolute!important;z-index:-1!important;width:4.2em!important;height:4.2em!important;border-radius:50%!important;background:#292929!important;transform:scale(0);transition:transform var(--f3gz-duration)!important}
+body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translateY(-.8em)!important}
+body>header #navMenu>button[data-tab].f3gz-nav-active::before{transform:scale(1)!important}
+body>header #navMenu>button[data-tab] svg{display:block!important;flex:none!important;width:2.6em!important;height:2.6em!important;stroke:white!important;fill:none!important;stroke-width:1pt!important;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400}
 body>header #navMenu>button[data-tab].f3gz-nav-active svg{animation:f3gz-nav-stroke 1.5s reverse}
 @keyframes f3gz-nav-stroke{100%{stroke-dashoffset:400}}
-body>header #navMenu>button[data-tab]:focus-visible{outline:1px solid #aaa}
-body>header #navMenu .f3gz-nav-notch{position:absolute;left:0;top:99%;bottom:auto;width:10.9em;height:2.4em;overflow:visible;pointer-events:none;z-index:1;will-change:transform;transition:transform var(--f3gz-time,var(--f3gz-duration))}
-body>header #navMenu .f3gz-nav-notch path{fill:#101010;transform:rotate(180deg);transform-origin:center}
-body>header #navMenu>.admin-nav:not(.hidden){position:absolute;top:100%;right:0;width:auto!important;padding:10px!important;background:#101010;color:#aaa}
-@media(max-width:50em){body>header #navMenu{font-size:min(.8em,3.8vw)}}
-@media(prefers-reduced-motion:reduce){body>header #navMenu>button[data-tab],body>header #navMenu>button[data-tab]::before,body>header #navMenu .f3gz-nav-notch{transition:none!important}body>header #navMenu>button[data-tab].f3gz-nav-active svg{animation:none}}
-body.auth-locked>#navMenu{display:none!important}
 body>header #navMenu .f3gz-nav-label{display:none!important}
-body>header #navMenu>.admin-nav.hidden{display:none!important}
-
-
-body>header{height:78px!important;min-height:78px!important;box-sizing:border-box!important}
-body>header>#navMenu{font-size:min(1.5em,3vw);margin:0!important}
-body>header>nav{z-index:2000!important}
-body:not(.auth-locked){padding-bottom:0!important;padding-top:100px!important}
-html{scroll-padding-top:100px!important}
-@media(max-width:900px){
- body>header{height:118px!important;min-height:118px!important;align-items:flex-start!important;padding-top:6px!important}
- body>header>#navMenu{top:54px!important;font-size:min(1.1em,4vw)}
- body>header>nav{margin-left:auto!important}
- body>header #f3gzSearchPanel{top:calc(100% + 58px)}
- body:not(.auth-locked){padding-top:140px!important}
- html{scroll-padding-top:140px!important}
-}
-
-/* Explicitly override the legacy dropdown's column layout. */
-body>header #navMenu{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important}
-body>header #navMenu>button[data-tab]{flex:1 1 0!important;width:auto!important;height:auto!important;flex-direction:row!important;gap:0!important;white-space:nowrap!important}
-body>header #navMenu .f3gz-nav-label{display:none!important}
-body>header #navMenu>button[data-tab] svg{display:block!important;flex:0 0 auto!important}
-
-/* Top navigation replaces the header; search remains available in Discover. */
-body>header{height:86px!important;min-height:86px!important;padding:0!important;border:0!important;background:transparent!important;display:block!important}
-body>header>.logo,body>header>nav{display:none!important}
-body>header #navMenu{top:10px!important;right:50%!important;width:min(32.05em,calc(100vw - 16px))!important;font-size:min(1.5em,4.5vw)!important}
-body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translate3d(0,-.8em,0)!important}
-body>header #navMenu .f3gz-nav-notch{top:auto!important;bottom:99%!important}
-body>header #navMenu .f3gz-nav-notch path{transform:none!important}
-body>header #navMenu>.admin-nav:not(.hidden){top:100%!important}
-body.auth-locked>header{display:none!important}
-body:not(.auth-locked){padding-top:106px!important}
-html{scroll-padding-top:106px!important}
-.f3gz-header-search{display:flex;justify-content:flex-end;margin-bottom:12px}
-@media(max-width:900px){body>header{height:70px!important;min-height:70px!important}body>header #navMenu{top:10px!important;font-size:min(.8em,3.8vw)!important}body:not(.auth-locked){padding-top:82px!important}html{scroll-padding-top:82px!important}}
-
-/* Single top tab bar: no legacy header shell or clipped active tab. */
-body>header{position:fixed!important;inset:0 0 auto 0!important;height:92px!important;min-height:92px!important;max-height:92px!important;background:#101010!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
-body>header #navMenu{top:30px!important;width:min(32.05em,100vw)!important;background:transparent!important;overflow:visible!important;box-sizing:border-box!important}
-body>header #navMenu>button[data-tab]{overflow:visible!important;flex-direction:row!important}
-body>header #navMenu>button[data-tab].f3gz-nav-active{transform:translate3d(0,-.8em,0)!important}
-body>header #navMenu .f3gz-nav-notch{top:auto!important;bottom:99%!important;overflow:visible!important}
+body>header #navMenu .f3gz-nav-notch{position:absolute!important;left:0;top:auto!important;bottom:99%!important;width:10.9em!important;height:2.4em!important;overflow:visible!important;pointer-events:none!important;z-index:1;transition:transform var(--f3gz-time,var(--f3gz-duration))}
 body>header #navMenu .f3gz-nav-notch path{fill:#101010!important}
-body:not(.auth-locked){padding-top:104px!important}
-html{scroll-padding-top:104px!important}
-.f3gz-header-search{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0 0 12px!important}
+body.auth-locked #navMenu{display:none!important}
+body:not(.auth-locked){padding-top:0!important;padding-bottom:0!important}
+body:not(.auth-locked)>main{margin-top:112px!important}
+html{scroll-padding-top:112px!important}
+.f3gz-header-search{display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;margin:0 0 12px!important}
 .f3gz-header-search>.admin-nav:not(.hidden){position:static!important;display:inline-grid!important;width:42px!important;height:42px!important;min-width:42px!important;padding:10px!important;background:#101010!important;border:1px solid #303030!important;border-radius:14px!important;color:#aaa!important}
-.f3gz-header-search>.admin-nav.hidden{display:none!important}
-.f3gz-header-search>.admin-nav span{display:none!important}
-@media(max-width:900px){body>header{height:78px!important;min-height:78px!important;max-height:78px!important}body>header #navMenu{top:28px!important;font-size:min(.8em,3.8vw)!important}body:not(.auth-locked){padding-top:90px!important}html{scroll-padding-top:90px!important}}
+.f3gz-header-search>.admin-nav.hidden,.f3gz-header-search>.admin-nav span{display:none!important}
+@media(max-width:900px){body>header #navMenu{font-size:clamp(10px,3.2vw,13px)!important;top:18px!important}body:not(.auth-locked)>main{margin-top:82px!important}html{scroll-padding-top:82px!important}}
+@media(prefers-reduced-motion:reduce){body>header #navMenu>button,body>header #navMenu>button::before,body>header #navMenu .f3gz-nav-notch{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="auth-locked">
