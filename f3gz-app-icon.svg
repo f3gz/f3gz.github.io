@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e34b55"/><stop offset="1" stop-color="#762b38"/></linearGradient></defs>
-<rect width="512" height="512" rx="112" fill="#0b0e14"/>
-<rect x="28" y="28" width="456" height="456" rx="96" fill="url(#g)" opacity=".18"/>
-<path d="M90 112h332v62H155v70h232v62H155v94H90z" fill="url(#g)"/>
-<text x="256" y="424" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="800" fill="#f5f7fb" letter-spacing="8">FINDER</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+<path fill="#252944" d="M176 88h410v24h30v92h-30v26h-30v26h-30v16H384v40h156v32h24v68h-24v24h-22v24h-22v22h-22v22h-22v130h-24v28H224v-22h-24v-24h-24z"/>
+<path fill="#3de0f4" d="M202 112h383v22H202zM202 134h383v69H338v22H202z"/>
+<path fill="#07899c" d="M202 225h23v23h-23zM247 225h23v23h-23zM292 225h23v23h-23zM225 270h23v23h-23zM270 270h23v23h-23zM202 315h23v23h-23zM247 315h23v23h-23zM292 315h23v23h-23zM337 315h23v23h-23zM202 338h338v67H315v180h-90V405h-23z"/>
+<path fill="#37dff2" d="M202 338h23v22h-23zM247 338h23v22h-23zM292 338h23v22h-23zM337 338h23v22h-23zM225 360h23v22h-23zM270 360h23v22h-23zM315 360h23v22h-23zM360 360h23v22h-23zM405 360h23v22h-23zM450 360h23v22h-23zM495 360h23v22h-23zM225 405h22v45h-22zM270 405h22v45h-22zM225 518h22v22h-22zM270 540h22v22h-22z"/>
+<path fill="#252944" d="M315 405h225v23h-23v23h-23v23h-23v23H362v134h-47z"/>
 </svg>
