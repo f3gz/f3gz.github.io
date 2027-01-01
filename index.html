@@ -2510,6 +2510,37 @@ window.f3gzOpenJailbreak=function(event,card){
   color:#fff!important;
 }
 </style>
+<style id="f3gz-card-row-alignment-fix">
+/* Equal-height directory cards keep the primary actions on one shared baseline. */
+#sites{
+  display:grid!important;
+  align-items:stretch!important;
+  grid-auto-rows:1fr!important;
+}
+#sites>.card{
+  height:100%!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+#sites>.card>.cardbody{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+#sites>.card>.cardbody>p{
+  flex:0 0 3.1em!important;
+  height:3.1em!important;
+  min-height:3.1em!important;
+  max-height:3.1em!important;
+  overflow:hidden!important;
+}
+#sites>.card>.cardbody>.card-actions{
+  margin-top:auto!important;
+  flex-shrink:0!important;
+}
+</style>
 
 <style id="f3gz-iphone-cover-image-fix">
 /* iOS Safari: give cover images a definite box instead of relying on percentage height in flow. */
