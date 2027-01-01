@@ -1241,6 +1241,79 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 #sites .card .card-actions .f3gz-card-open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #sites .card .card-actions .fav-btn[aria-label="Remove favorite"]{color:#e0e0e0!important}
 </style>
+
+<style id="f3gz-iphone-layout-fix">
+/* iPhone layout fixes: keep directory controls in one row and prevent horizontal overflow. */
+@media (max-width: 620px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body > header { width:100%; min-width:0; gap:7px; padding:9px 12px; }
+  body > header .logo { flex:1 1 auto; min-width:0; max-width:calc(100vw - 120px); }
+  body > header .logo img { display:block; width:100%; max-width:100%; max-height:54px; object-fit:contain; object-position:left center; }
+  body > header nav { flex:0 0 auto; min-width:0; display:flex; align-items:center; gap:6px; }
+  .f3gz-search-wrap { flex:0 0 auto; margin:0; }
+  #f3gzSearchToggle, #navMenuToggle { width:42px; height:42px; min-width:42px; min-height:42px; padding:0; }
+  #f3gzSearchPanel { position:fixed; top:calc(60px + env(safe-area-inset-top)); left:12px; right:12px; width:auto; max-width:none; }
+  #f3gzSearchPanel input { width:100%; min-width:0; }
+  main { width:100%; max-width:100%; padding:12px 14px 50px; }
+  #home > .directory-switch {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+    width:100%;
+    margin:10px 0 16px;
+  }
+  #home > .directory-switch > button,
+  #home > .directory-switch > .host-external-btn {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    min-width:0;
+    min-height:76px;
+    padding:9px 5px;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    font-size:clamp(10px,2.8vw,12px);
+    line-height:1.2;
+    border-radius:12px;
+  }
+  #home > .directory-switch > button svg,
+  #home > .directory-switch > .host-external-btn svg {
+    width:20px;
+    height:20px;
+    flex:0 0 20px;
+  }
+  #home > .directory-switch > button#showJailbreakDirectory {
+    font-size:clamp(9px,2.55vw,11px);
+  }
+  .card .thumb {
+    height:auto;
+    aspect-ratio:16 / 9;
+    min-height:0;
+    overflow:hidden;
+  }
+  .card .thumb > img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+  }
+  .directory-tools { width:100%; min-width:0; }
+  .directory-tools > * { min-width:0; max-width:100%; }
+}
+@media (max-width:380px) {
+  body > header .logo { max-width:calc(100vw - 112px); }
+  body > header .logo img { max-height:46px; }
+  #f3gzSearchToggle, #navMenuToggle { width:39px; height:39px; min-width:39px; min-height:39px; }
+  #home > .directory-switch { gap:5px; }
+  #home > .directory-switch > button,
+  #home > .directory-switch > .host-external-btn { padding:8px 3px; min-height:72px; }
+}
+</style>
 </head>
 <body class="auth-locked">
 
