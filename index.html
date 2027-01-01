@@ -2490,5 +2490,14 @@ window.f3gzOpenJailbreak=function(event,card){
 }
 @media(prefers-reduced-motion:reduce){#sites .card{transition:none!important}#sites .card:hover{transform:none!important}}
 </style>
+
+<style id="f3gz-iphone-cover-image-fix">
+/* iOS Safari: give cover images a definite box instead of relying on percentage height in flow. */
+#sites .card .thumb{position:relative!important;display:block!important;isolation:isolate!important;min-height:150px!important;overflow:hidden!important}
+#sites .card .thumb>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;object-position:center;z-index:1!important}
+#sites .card .thumb:has(>img)::after{z-index:2!important;pointer-events:none!important}
+#sites .card .thumb .f3gz-card-icon-row,#sites .card .thumb .verified-cover-badge{position:absolute;z-index:3!important}
+@media(max-width:600px){#sites .card .thumb{height:150px!important;min-height:150px!important}}
+</style>
 </body>
 </html>
