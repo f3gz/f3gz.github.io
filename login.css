@@ -82,3 +82,15 @@ form{display:flex;flex-direction:column;align-items:center}
 .preview-tag{font-size:9px;padding:4px 7px}
 @media(max-width:600px){.login-visual{height:220px}.login-preview{height:155px;padding:12px}.preview-body{gap:6px}.preview-body b{font-size:13px}.preview-body small{font-size:8px}.preview-avatar{width:23px;height:23px;font-size:11px}.preview-badges{margin-top:9px;gap:4px}.preview-badges img,.preview-verified{width:15px;height:15px}.preview-tag{display:inline-flex;font-size:7px;padding:3px 5px}}
 @media(max-height:650px) and (min-width:601px){.login-visual{height:210px}.login-preview{height:170px}}
+
+
+/* Monochrome legal consent on guest login */
+.terms-consent{width:min(320px,100%);display:flex;align-items:flex-start;gap:10px;text-align:left;margin:12px auto 14px;color:#bdbdbd;font-size:12px;line-height:1.55;cursor:pointer}
+.terms-consent input{appearance:none;-webkit-appearance:none;flex:0 0 23px;width:23px;height:23px;margin:0;border:2px solid #777;border-radius:2px;background:transparent;cursor:pointer;display:grid;place-items:center}
+.terms-consent input:checked{background:#ededed;border-color:#ededed}
+.terms-consent input:checked:after{content:"";width:6px;height:11px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-3px}
+.terms-consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.terms-consent a{color:#e5e5e5;text-decoration:underline;text-underline-offset:3px}
+.terms-consent a:hover{color:#fff}
+#authContinueGuest:disabled{background:#555;color:#eee;opacity:1;cursor:not-allowed;filter:none}
+#authContinueGuest:not(:disabled){background:#eee;color:#111}
