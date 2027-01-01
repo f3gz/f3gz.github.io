@@ -142,7 +142,8 @@ html::-webkit-scrollbar{width:6px}html::-webkit-scrollbar-track{background:#1010
       <form id="guestForm">
         <label class="sr-only" for="authUsername">Username</label>
         <input type="text" class="login-input" id="authUsername" maxlength="26" minlength="4" placeholder="Enter Username..." autocomplete="username" autocapitalize="none" spellcheck="false" required>
-        <button class="login-btn" id="authContinueGuest" type="submit">Continue as guest</button>
+        <label class="terms-consent" for="acceptTerms"><input type="checkbox" id="acceptTerms" required><span>I accept and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> and <a href="/license/" target="_blank" rel="noopener">License</a>.</span></label>
+        <button class="login-btn" id="authContinueGuest" type="submit" disabled>Continue</button>
       </form>
       <p class="login-hint">4–26 characters. Start with a letter; use standard letters, numbers or underscores. No character repeated four or more times in a row.</p>
       <p id="authStatus" class="status" role="status" aria-live="polite"></p>
