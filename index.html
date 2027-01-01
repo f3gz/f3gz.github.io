@@ -1241,6 +1241,66 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 #sites .card .card-actions .f3gz-card-open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #sites .card .card-actions .fav-btn[aria-label="Remove favorite"]{color:#e0e0e0!important}
 </style>
+<style>
+/* F3GZ DASHBOARD LAYOUT — 10.1 concept */
+:root{--f3gz-red:#e34b55;--f3gz-sidebar:218px}
+@media(min-width:901px){
+ body{background:#090909}
+ header{position:sticky;top:0;height:76px;box-sizing:border-box;padding:10px 28px 10px 25px;display:flex;justify-content:flex-start;gap:24px;background:rgba(9,9,9,.96);border-bottom:1px solid #242424;z-index:60}
+ header .logo{flex:0 0 205px;width:205px}
+ header .logo svg{width:100%;height:auto}
+ header nav{flex:1;justify-content:flex-start;min-width:0}
+ header .f3gz-search-wrap{width:min(100%,680px);margin-left:4px}
+ header #f3gzSearchToggle{display:none}
+ header #f3gzSearchPanel{display:block!important;position:static;width:100%;padding:0;background:transparent;border:0;box-shadow:none}
+ header #f3gzSearchPanel input{width:100%;height:46px;border-radius:24px;background:#111;border:1px solid #292929;padding:0 19px 0 46px}
+ header #f3gzSearchResults{display:none}
+ header .nav-menu-toggle{display:none}
+ header .nav-menu{display:flex!important;position:fixed;left:0;right:auto;top:76px;bottom:0;width:var(--f3gz-sidebar);max-height:none;padding:22px 13px 18px;box-sizing:border-box;border:0;border-right:1px solid #252525;border-radius:0;background:#0b0b0b;box-shadow:none;backdrop-filter:none;z-index:55;gap:8px}
+ header .nav-menu>button{min-height:51px;padding:13px 16px;border:1px solid transparent;border-radius:13px;background:transparent;color:#c8c8c8;font-size:14px}
+ header .nav-menu>button:hover{background:#171717;border-color:#292929;color:#fff}
+ header .nav-menu>button[data-tab="home"]{background:linear-gradient(100deg,#3a171a,#211113);border-left:3px solid var(--f3gz-red);color:#fff}
+ header .nav-menu>button svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ main{max-width:none;width:auto;margin:0 0 0 var(--f3gz-sidebar);padding:34px clamp(24px,3vw,54px) 70px}
+ main>.section{max-width:1500px;margin:0 auto}
+ #home{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+ #home:before{content:"Discover";display:block;font-size:30px;font-weight:800;letter-spacing:-.8px;margin:0 0 4px;padding-left:17px;border-left:4px solid var(--f3gz-red);line-height:1.2}
+ #home:after{content:"Explore Discord communities, websites and useful resources.";display:block;color:#a4a4a4;font-size:14px;margin:-2px 0 25px 21px;grid-row:2}
+ #home .directory-switch{grid-row:3;display:flex;gap:9px;margin:0 0 18px}
+ #home #directoryHeading{grid-row:4;margin:0 0 14px;font-size:21px}
+ #home #sites{grid-row:5;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ #home #sites>.card:first-child{grid-column:span 2;min-height:285px}
+ #home #sites>.card:first-child .thumb{height:165px}
+ #home #sites>.card{background:#101010;border-color:#292929;border-radius:16px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+ #home #sites>.card:hover{transform:translateY(-3px);border-color:#633238;background:#131010}
+ #home .directory-switch button{border-radius:24px;padding:10px 17px;background:#151515;border:1px solid #292929;color:#ddd}
+ #home .directory-switch button.primary{background:#e34b55;border-color:#e34b55;color:#13090a}
+ #home #directoryPagination{grid-row:6}
+ .section:not(#home){max-width:1120px}
+ footer{margin-left:var(--f3gz-sidebar);background:#090909;border-color:#242424}
+}
+@media(min-width:901px) and (max-width:1150px){
+ #home #sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home #sites>.card:first-child{grid-column:span 2}
+}
+@media(max-width:900px){
+ header{position:sticky;top:0;z-index:60;padding:11px 15px;background:#090909;border-bottom:1px solid #242424}
+ header .logo{flex:0 1 190px}
+ header .logo svg{width:100%;height:auto}
+ header nav{gap:8px}
+ header .nav-menu{position:fixed;top:68px;left:12px;right:12px;width:auto;max-height:0;overflow:hidden;padding:0;opacity:0;pointer-events:none;border:1px solid transparent;background:#101010}
+ header .nav-menu.open{max-height:75vh;padding:9px;opacity:1;pointer-events:auto;border-color:#303030}
+ main{padding:24px 16px 55px}
+ #home:before{font-size:27px}
+ #home #sites{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #home #sites>.card:first-child{grid-column:span 2}
+}
+@media(max-width:560px){
+ #home #sites{grid-template-columns:1fr}
+ #home #sites>.card:first-child{grid-column:auto}
+ header .logo{flex-basis:145px}
+}
+</style>
 </head>
 <body class="auth-locked">
 
