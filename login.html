@@ -142,8 +142,8 @@ html::-webkit-scrollbar{width:6px}html::-webkit-scrollbar-track{background:#1010
       <form id="guestForm">
         <label class="sr-only" for="authUsername">Username</label>
         <input type="text" class="login-input" id="authUsername" maxlength="26" minlength="4" placeholder="Enter Username..." autocomplete="username" autocapitalize="none" spellcheck="false" required>
-        <label class="terms-consent" for="acceptTerms"><input type="checkbox" id="acceptTerms" required><span>I accept and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> and <a href="/license/" target="_blank" rel="noopener">License</a>.</span></label>
-        <button class="login-btn" id="authContinueGuest" type="submit" disabled>Continue</button>
+        <label class="terms-consent" for="acceptTerms"><input type="checkbox" id="acceptTerms"><span>I accept and agree to the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> and <a href="/license/" target="_blank" rel="noopener">License</a>.</span></label>
+        <button class="login-btn" id="authContinueGuest" type="submit">Continue</button>
       </form>
       <p class="login-hint">4–26 characters. Start with a letter; use standard letters, numbers or underscores. No character repeated four or more times in a row.</p>
       <p id="authStatus" class="status" role="status" aria-live="polite"></p>
@@ -224,6 +224,7 @@ auth.onAuthStateChanged(async user=>{
 });
 $("guestForm").addEventListener("submit",async e=>{
  e.preventDefault();
+ if(!$("acceptTerms").checked){msg("authStatus","You haven’t agreed to the Terms of Service yet. Please check the box to continue.");$("acceptTerms").focus();return;}
  const username=$("authUsername").value.trim();
  const error=usernameError(username);if(error)return msg("authStatus",error);
  registrationInProgress=true;setBusy($("authContinueGuest"),true);msg("authStatus","Connecting your guest account…");
