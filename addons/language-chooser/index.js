@@ -6,6 +6,15 @@
   {id:"de",native:"Deutsch"},{id:"pt",native:"Português"},{id:"ja",native:"日本語"},
   {id:"ko",native:"한국어"},{id:"ar",native:"العربية"}
  ];
+ const FALLBACK={
+ es:{"Discover":"Descubrir","News":"Noticias","Submit":"Enviar","Report":"Reportar","About":"Acerca de","Search":"Buscar","Choose language":"Elegir idioma","Discord Servers":"Servidores de Discord","Websites":"Sitios web","View full details":"Ver todos los detalles","Open":"Abrir","Featured":"Destacado","Discord":"Discord","No listings found.":"No se encontraron listados.","F3GZ Settings":"Configuración de F3GZ","Site effects":"Efectos del sitio","Music":"Música"},
+ fr:{"Discover":"Découvrir","News":"Actualités","Submit":"Soumettre","Report":"Signaler","About":"À propos","Search":"Rechercher","Choose language":"Choisir la langue","Discord Servers":"Serveurs Discord","Websites":"Sites web","View full details":"Voir tous les détails","Open":"Ouvrir","Featured":"À la une","Discord":"Discord","No listings found.":"Aucun résultat trouvé.","F3GZ Settings":"Paramètres F3GZ","Site effects":"Effets du site","Music":"Musique"},
+ de:{"Discover":"Entdecken","News":"Neuigkeiten","Submit":"Einreichen","Report":"Melden","About":"Über uns","Search":"Suchen","Choose language":"Sprache auswählen","Discord Servers":"Discord-Server","Websites":"Websites","View full details":"Alle Details ansehen","Open":"Öffnen","Featured":"Empfohlen","Discord":"Discord","No listings found.":"Keine Einträge gefunden.","F3GZ Settings":"F3GZ-Einstellungen","Site effects":"Websiteeffekte","Music":"Musik"},
+ pt:{"Discover":"Explorar","News":"Notícias","Submit":"Enviar","Report":"Denunciar","About":"Sobre","Search":"Pesquisar","Choose language":"Escolher idioma","Discord Servers":"Servidores Discord","Websites":"Sites","View full details":"Ver todos os detalhes","Open":"Abrir","Featured":"Em destaque","Discord":"Discord","No listings found.":"Nenhum resultado encontrado.","F3GZ Settings":"Configurações F3GZ","Site effects":"Efeitos do site","Music":"Música"},
+ ja:{"Discover":"見つける","News":"お知らせ","Submit":"送信","Report":"報告","About":"概要","Search":"検索","Choose language":"言語を選択","Discord Servers":"Discordサーバー","Websites":"ウェブサイト","View full details":"詳細を見る","Open":"開く","Featured":"注目","Discord":"Discord","No listings found.":"項目が見つかりません。","F3GZ Settings":"F3GZ設定","Site effects":"サイト効果","Music":"音楽"},
+ ko:{"Discover":"둘러보기","News":"소식","Submit":"제출","Report":"신고","About":"소개","Search":"검색","Choose language":"언어 선택","Discord Servers":"Discord 서버","Websites":"웹사이트","View full details":"전체 세부정보 보기","Open":"열기","Featured":"추천","Discord":"Discord","No listings found.":"검색 결과가 없습니다.","F3GZ Settings":"F3GZ 설정","Site effects":"사이트 효과","Music":"음악"},
+ ar:{"Discover":"استكشف","News":"الأخبار","Submit":"إرسال","Report":"إبلاغ","About":"حول","Search":"بحث","Choose language":"اختر اللغة","Discord Servers":"خوادم Discord","Websites":"مواقع إلكترونية","View full details":"عرض التفاصيل كاملة","Open":"فتح","Featured":"مميز","Discord":"Discord","No listings found.":"لم يتم العثور على نتائج.","F3GZ Settings":"إعدادات F3GZ","Site effects":"مؤثرات الموقع","Music":"الموسيقى"}
+ };
  const KEY="f3gz_language",CACHE="f3gz_translation_cache_v1";
  const $=id=>document.getElementById(id);
  let active="en",enabled=false,observer=null,working=false,refreshTimer=0,runId=0;
@@ -20,7 +29,7 @@
   working=false;
  }
  async function translateOne(text,lang,id){
-  const key=lang+"|"+text;if(cache[key])return cache[key];
+  const key=lang+"|"+text;if(cache[key])return cache[key];if(FALLBACK[lang]&&FALLBACK[lang][text])return FALLBACK[lang][text];
   const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="+encodeURIComponent(lang)+"&dt=t&q="+encodeURIComponent(text);
   const response=await fetch(url);if(!response.ok)throw Error("Translation service returned "+response.status);
   const data=await response.json();const result=(data[0]||[]).map(x=>x[0]||"").join("");
@@ -40,8 +49,7 @@
   while(walker.nextNode()){const n=walker.currentNode,t=n.nodeValue.trim();if(t&&!skip(n)){rememberNode(n);nodes.push({node:n,text:t})}}
   const attrs=[];document.querySelectorAll("input[placeholder],input[aria-label],button[aria-label],button[title],img[alt],[title]").forEach(el=>["placeholder","aria-label","title","alt"].forEach(a=>{const v=el.getAttribute(a);if(v&&v.trim()&&!el.closest("#f3gzLanguageWrap")){rememberAttr(el,a);attrs.push({el,attr:a,text:v.trim()})}}));
   const unique=[...new Set([...nodes.map(x=>x.text),...attrs.map(x=>x.text)])],translated=new Map();
-  try{await pool(unique,4,async text=>{if(id!==runId)return;translated.set(text,await translateOne(text,active,id))})}
-  catch(e){console.warn("F3GZ translation service unavailable",e)}
+  await pool(unique,4,async text=>{if(id!==runId)return;try{translated.set(text,await translateOne(text,active,id))}catch(e){if(FALLBACK[active]&&FALLBACK[active][text])translated.set(text,FALLBACK[active][text]);else translated.set(text,text);console.warn("F3GZ could not translate one text item",e)}});
   if(id!==runId)return;
   working=true;
   nodes.forEach(x=>{if(x.node.isConnected){const value=translated.get(x.text);if(value)x.node.nodeValue=x.node.nodeValue.replace(x.text,value)}});
