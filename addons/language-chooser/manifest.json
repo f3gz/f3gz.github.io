@@ -1,0 +1,9 @@
+{
+  "id": "language-chooser",
+  "name": "F3GZ Language Chooser",
+  "description": "Adds a language button beside search and translates the main F3GZ Finder interface into eight languages.",
+  "version": "1.0.0",
+  "category": "Main site",
+  "entry": "index.js",
+  "dependencies": []
+}\n

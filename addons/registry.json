@@ -10,6 +10,11 @@
       "id": "spotlight",
       "manifest": "addons/spotlight/manifest.json",
       "enabledByDefault": true
+    },
+    {
+      "id": "language-chooser",
+      "manifest": "addons/language-chooser/manifest.json",
+      "enabledByDefault": true
     }
   ]
-}
+}\n
