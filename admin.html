@@ -1398,8 +1398,8 @@ async function loadAddonManager(){
    if(!entry||typeof entry.id!=="string"||!/^[a-z0-9-]+$/.test(entry.id)||typeof entry.manifest!=="string"||!entry.manifest.startsWith("addons/"+entry.id+"/"))return null;
    const response=await fetch("/"+entry.manifest,{cache:"no-store"});if(!response.ok)return null;
    const manifest=await response.json();
-   if(manifest.id!==entry.id||manifest.entry!=="index.html"||!/^\\d+\\.\\d+\\.\\d+$/.test(manifest.version||""))return null;
-   return{id:manifest.id,name:manifest.name,description:manifest.description,version:manifest.version,category:manifest.category||"General",dependencies:Array.isArray(manifest.dependencies)?manifest.dependencies:[],entry:entry.manifest.replace(/manifest\\.json$/,"")+manifest.entry};
+   if(manifest.id!==entry.id||manifest.entry!=="index.html"||!/^\d+\.\d+\.\d+$/.test(manifest.version||""))return null;
+   return{id:manifest.id,name:manifest.name,description:manifest.description,version:manifest.version,category:manifest.category||"General",dependencies:Array.isArray(manifest.dependencies)?manifest.dependencies:[],entry:entry.manifest.replace(/manifest\.json$/,"")+manifest.entry};
   }))).filter(Boolean);
   const ref=db.collection("siteSettings").doc("addons"),snap=await ref.get(),saved=snap.exists?(snap.data()||{}):{};
   const records=definitions.map(def=>{const state=saved[def.id]||{};return{...def,...state,installed:state.installed===undefined?true:state.installed===true,enabled:state.enabled===undefined?true:state.enabled===true}});
