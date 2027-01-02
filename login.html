@@ -166,17 +166,29 @@ const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById
   if(!manifestResponse.ok)throw Error("Add-on manifest unavailable");
   const manifest=await manifestResponse.json();
   if(manifest.id!=="card-display-login"||manifest.entry!=="index.html")throw Error("Invalid add-on manifest");
-  const setting=await db.collection("siteSettings").doc("addons").get();
-  const state=setting.exists?(setting.data()||{}).cardDisplayLogin:null;
-  if(state&&(state.installed===false||state.enabled===false)){mount.hidden=true;return;}
   const frame=document.createElement("iframe");
   frame.title="F3GZ Finder featured community cards";
   frame.loading="eager";
   frame.setAttribute("sandbox","allow-scripts allow-same-origin");
   frame.src="/addons/card-display-login/"+manifest.entry;
-  frame.style.cssText="display:block;width:100%;height:100%;border:0;background:transparent;overflow:hidden";
-  mount.replaceChildren(frame);
-  mount.classList.add("listings-visible");
+  frame.style.cssText="display:block;width:100%;height:100%;border:0;background:#000;overflow:hidden";
+  const applyAddonState=data=>{
+   const state=(data||{})["card-display-login"];
+   const active=!state||(state.installed!==false&&state.enabled!==false);
+   mount.hidden=!active;
+   if(active){
+    if(!frame.isConnected)mount.replaceChildren(frame);
+    mount.classList.add("listings-visible");
+   }else{
+    mount.classList.remove("listings-visible");
+    frame.remove();
+    mount.replaceChildren();
+   }
+  };
+  db.collection("siteSettings").doc("addons").onSnapshot(
+   snapshot=>applyAddonState(snapshot.exists?snapshot.data():{}),
+   error=>{console.warn("Could not read card display add-on settings.",error);mount.hidden=true;mount.replaceChildren();}
+  );
  }catch(error){console.warn("Card display add-on could not start.",error);mount.hidden=true;}
 })();
 
