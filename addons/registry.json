@@ -5,6 +5,11 @@
       "id": "card-display-login",
       "manifest": "addons/card-display-login/manifest.json",
       "enabledByDefault": true
+    },
+    {
+      "id": "spotlight",
+      "manifest": "addons/spotlight/manifest.json",
+      "enabledByDefault": true
     }
   ]
 }
