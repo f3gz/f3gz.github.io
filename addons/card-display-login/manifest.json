@@ -1,0 +1,9 @@
+{
+  "id": "card-display-login",
+  "name": "Card display login",
+  "description": "Rotating public F3GZ listing cards displayed on the login page.",
+  "version": "1.0.0",
+  "category": "Login experience",
+  "entry": "index.html",
+  "dependencies": []
+}

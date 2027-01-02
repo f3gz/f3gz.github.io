@@ -177,13 +177,32 @@ const firebaseConfig={apiKey:"AIzaSyAVpDXQ1yzSWznfcderJr0etKV8y6Jyofw",authDomai
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
 
-// Rotate three distinct public listing previews without changing authentication.
-(async()=>{const cards=[...document.querySelectorAll(".login-preview")];let pool=[],previous=new Set(),loading=false;try{const setting=await db.collection("siteSettings").doc("addons").get();const module=setting.exists&&setting.data().cardDisplayLogin;if(module&&(module.installed===false||module.enabled===false)){const visual=document.querySelector(".login-visual");if(visual)visual.hidden=true;return}}catch(error){console.warn("Login add-on setting unavailable; keeping default display",error)}
-const awardUrl=v=>{const u=String(v||"");return /^https:\/\/www\.svgrepo\.com\/download\/\d+\/[a-z0-9-]+\.svg$/.test(u)?u:""};
-function render(site,card){const name=String(site.name||"Community");const title=card.querySelector(".preview-body b"),desc=card.querySelector(".preview-body small"),avatar=card.querySelector(".preview-avatar"),badges=card.querySelector(".preview-badges");title.textContent=name;desc.textContent=site.description||site.category||"Explore on F3GZ";avatar.textContent=name[0].toUpperCase();badges.replaceChildren();if(site.verified){const v=document.createElement("span");v.className="preview-verified";v.title="Verified";v.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5 14.6 4.2 17.6 4.1 18.5 7 20.9 8.8 20 11.7 20.9 14.6 18.5 16.4 17.6 19.3 14.6 19.2 12 20.7 9.4 19.2 6.4 19.3 5.5 16.4 3.1 14.6 4 11.7 3.1 8.8 5.5 7 6.4 4.1 9.4 4.2z"/><path fill="none" stroke="#fff" stroke-width="2" d="m8.2 12.1 2.5 2.5 5.2-5.4"/></svg>';badges.append(v)}const seen=new Set();const add=v=>{const u=awardUrl(v);if(!u||seen.has(u))return;seen.add(u);const img=document.createElement("img");img.src=u;img.alt="";img.title="Server badge";badges.append(img)};add(site.coverBadge);(Array.isArray(site.serverBadges)?site.serverBadges:[]).forEach(v=>add(typeof v==="string"?v:v.icon||v.url));const label=document.createElement("span");label.className="preview-tag";label.textContent=site.type==="website"?"Website":"Discord";badges.append(label);card.setAttribute("aria-label",name);}
-function rotate(){if(!pool.length)return;const fresh=pool.filter(x=>!previous.has(x.id));const candidates=[...fresh,...pool.filter(x=>previous.has(x.id))];for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}const picked=candidates.slice(0,cards.length);picked.forEach((site,i)=>render(site,cards[i]));previous=new Set(picked.map(x=>x.id));}
-async function load(){if(loading)return;loading=true;try{const snap=await db.collection("websites").get();pool=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name);rotate()}catch(e){console.warn("Login previews unavailable",e)}finally{loading=false}}
-load();setInterval(()=>{if(pool.length)rotate();else load()},300000);
+// The optional card showcase is loaded from its independent add-on folder.
+(async()=>{
+ const visual=document.querySelector(".login-visual");
+ if(!visual)return;
+ try{
+  const response=await fetch("/addons/registry.json",{cache:"no-store"});
+  if(!response.ok)throw Error("Add-on registry unavailable");
+  const registry=await response.json();
+  const entry=(registry.addons||[]).find(x=>x.id==="card-display-login");
+  if(!entry||entry.enabledByDefault===false)return;
+  const manifestResponse=await fetch("/"+entry.manifest,{cache:"no-store"});
+  if(!manifestResponse.ok)throw Error("Add-on manifest unavailable");
+  const manifest=await manifestResponse.json();
+  if(manifest.id!=="card-display-login"||manifest.entry!=="index.html")throw Error("Invalid add-on manifest");
+  const setting=await db.collection("siteSettings").doc("addons").get();
+  const state=setting.exists?(setting.data()||{}).cardDisplayLogin:null;
+  if(state&&(state.installed===false||state.enabled===false)){visual.hidden=true;return;}
+  const frame=document.createElement("iframe");
+  frame.title="F3GZ Finder community previews";
+  frame.loading="lazy";
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.setAttribute("sandbox","allow-scripts allow-same-origin");
+  frame.src="/addons/card-display-login/index.html";
+  frame.style.cssText="display:block;width:100%;height:100%;border:0;background:transparent;overflow:hidden";
+  visual.replaceChildren(frame);
+ }catch(error){console.warn("Card display add-on could not start; preserving login page.",error);}
 })();
 
 const params=new URLSearchParams(location.search);

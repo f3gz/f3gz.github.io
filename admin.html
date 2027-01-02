@@ -1385,25 +1385,34 @@ async function removeLinkHealthListing(id){
  if(!isAdmin||!confirm("Permanently remove this listing? This cannot be undone."))return;
  try{await db.collection("websites").doc(id).delete();toast("Listing removed.");await loadLinkHealth();await loadAdmin()}catch(e){toast("Could not remove listing: "+e.message,"error")}
 }
-const F3GZ_ADDON_CATALOG=[{id:"cardDisplayLogin",name:"Card display login",description:"Rotating public listing cards displayed on the login page.",version:"1.0.0",category:"Login experience",dependencies:[],entry:"login.html"}];
 async function loadAddonManager(){
  if(!isAdmin)return;
  const host=$("f3gzAddonList");if(!host)return;
  host.innerHTML='<p class="muted">Loading add-on registry…</p>';
  try{
+  const registryResponse=await fetch("/addons/registry.json",{cache:"no-store"});
+  if(!registryResponse.ok)throw Error("Could not read /addons/registry.json");
+  const registry=await registryResponse.json();
+  if(registry.schemaVersion!==1||!Array.isArray(registry.addons))throw Error("Unsupported add-on registry format");
+  const definitions=(await Promise.all(registry.addons.map(async entry=>{
+   if(!entry||typeof entry.id!=="string"||!/^[a-z0-9-]+$/.test(entry.id)||typeof entry.manifest!=="string"||!entry.manifest.startsWith("addons/"+entry.id+"/"))return null;
+   const response=await fetch("/"+entry.manifest,{cache:"no-store"});if(!response.ok)return null;
+   const manifest=await response.json();
+   if(manifest.id!==entry.id||manifest.entry!=="index.html"||!/^\\d+\\.\\d+\\.\\d+$/.test(manifest.version||""))return null;
+   return{id:manifest.id,name:manifest.name,description:manifest.description,version:manifest.version,category:manifest.category||"General",dependencies:Array.isArray(manifest.dependencies)?manifest.dependencies:[],entry:entry.manifest.replace(/manifest\\.json$/,"")+manifest.entry};
+  }))).filter(Boolean);
   const ref=db.collection("siteSettings").doc("addons"),snap=await ref.get(),saved=snap.exists?(snap.data()||{}):{};
-  const records=F3GZ_ADDON_CATALOG.map(def=>{const state=saved[def.id]||{};return{...def,...state,installed:state.installed===undefined?true:state.installed===true,enabled:state.enabled===undefined?true:state.enabled===true}});
+  const records=definitions.map(def=>{const state=saved[def.id]||{};return{...def,...state,installed:state.installed===undefined?true:state.installed===true,enabled:state.enabled===undefined?true:state.enabled===true}});
   host.innerHTML=records.map(item=>{
    const status=!item.installed?"Uninstalled":item.enabled?"Enabled":"Disabled";
    const dependencyText=item.dependencies.length?"Requires: "+item.dependencies.join(", "):"No dependencies";
    const actions=item.installed
-    ?'<button type="button" data-addon-action="toggle" data-addon-id="'+item.id+'">'+(item.enabled?"Disable":"Enable")+'</button><button type="button" class="danger" data-addon-action="uninstall" data-addon-id="'+item.id+'">Uninstall</button>'
-    :'<button type="button" class="primary" data-addon-action="install" data-addon-id="'+item.id+'">Install</button>';
+    ?'<button type="button" data-addon-action="toggle" data-addon-id="'+esc(item.id)+'">'+(item.enabled?"Disable":"Enable")+'</button><button type="button" class="danger" data-addon-action="uninstall" data-addon-id="'+esc(item.id)+'">Uninstall</button>'
+    :'<button type="button" class="primary" data-addon-action="install" data-addon-id="'+esc(item.id)+'">Install</button>';
    return '<article class="item" style="padding:16px 0"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap"><div style="min-width:190px;flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong>'+esc(item.name)+'</strong><span class="badge">'+esc(item.category)+'</span></div><p class="small">'+esc(item.description)+'</p><div class="small">Version '+esc(item.version)+' · '+esc(dependencyText)+'</div><div class="small">Module: '+esc(item.entry)+' · '+(item.installed?"Installed":"Not installed")+'</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="badge">'+status+'</span>'+actions+'</div></div></article>';
-  }).join("")||'<p class="muted">No add-ons are registered.</p>';
+  }).join("")||'<p class="muted">No valid add-ons were found in the registry.</p>';
   host.querySelectorAll("[data-addon-action]").forEach(button=>button.addEventListener("click",async()=>{
-   const id=button.dataset.addonId,action=button.dataset.addonAction,def=F3GZ_ADDON_CATALOG.find(x=>x.id===id);if(!def||!isAdmin)return;
-   const current=records.find(x=>x.id===id);if(!current)return;
+   const id=button.dataset.addonId,action=button.dataset.addonAction,def=definitions.find(x=>x.id===id),current=records.find(x=>x.id===id);if(!def||!current||!isAdmin)return;
    if(action==="uninstall"&&!await f3gzConfirm("Uninstall "+def.name+"? Its optional feature will be disabled for everyone. Core F3GZ features will remain unchanged.",{title:"Uninstall add-on",danger:true,confirmText:"Uninstall"}))return;
    const next=action==="install"?{installed:true,enabled:true}:action==="uninstall"?{installed:false,enabled:false}:{installed:true,enabled:!current.enabled};
    button.disabled=true;button.textContent="Saving…";
@@ -1411,7 +1420,7 @@ async function loadAddonManager(){
     await ref.set({[id]:{installed:next.installed,enabled:next.enabled,version:def.version,category:def.category,dependencies:def.dependencies,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid}},{merge:true});
     toast(def.name+" "+(action==="toggle"?(next.enabled?"enabled":"disabled"):action==="install"?"installed":"uninstalled")+".");
     await loadAddonManager();
-   }catch(error){button.disabled=false;button.textContent=action==="toggle"?(current.enabled?"Disable":"Enable"):action==="install"?"Install":"Uninstall";toast("Could not update add-on: "+error.message,"error");}
+   }catch(error){button.disabled=false;toast("Could not update add-on: "+error.message,"error");}
   }));
  }catch(error){host.innerHTML='<p class="muted">Could not load add-on registry: '+esc(error.message||String(error))+'</p><button type="button" onclick="loadAddonManager()">Try again</button>'}
 }

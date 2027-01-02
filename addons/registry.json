@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "addons": [
+    {
+      "id": "card-display-login",
+      "manifest": "addons/card-display-login/manifest.json",
+      "enabledByDefault": true
+    }
+  ]
+}
