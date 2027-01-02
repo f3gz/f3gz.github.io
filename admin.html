@@ -1409,25 +1409,35 @@ async function saveF3GZSpotlight(clear=false){
  }catch(e){status.textContent="Could not save Spotlight: "+e.message;toast("Could not save Spotlight.","error")}
  finally{button.disabled=false}
 }
-function closeF3GZAddonSettings(){const host=$("f3gzAddonSettingsHost");if(host)host.replaceChildren();}
+function closeF3GZAddonSettings(){
+ const host=$("f3gzAddonSettingsHost");if(host)host.replaceChildren();
+ document.removeEventListener("keydown",f3gzAddonSettingsEscape);
+}
+function f3gzAddonSettingsEscape(event){if(event.key==="Escape")closeF3GZAddonSettings();}
 function openF3GZAddonSettings(def,current){
  const host=$("f3gzAddonSettingsHost");if(!host)return;
- const wrap=document.createElement("div");wrap.className="panel";wrap.style.marginTop="14px";
- const head=document.createElement("div");head.className="row";head.style.justifyContent="space-between";
+ const overlay=document.createElement("div");
+ overlay.setAttribute("role","presentation");
+ overlay.style.cssText="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto";
+ overlay.addEventListener("click",event=>{if(event.target===overlay)closeF3GZAddonSettings();});
+ const dialog=document.createElement("section");dialog.className="panel";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label",def.name+" settings");
+ dialog.style.cssText="width:min(100%,560px);max-height:calc(100vh - 36px);overflow-y:auto;margin:auto;box-shadow:0 20px 70px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.12)";
+ const head=document.createElement("div");head.className="row";head.style.justifyContent="space-between";head.style.alignItems="center";
  const title=document.createElement("div");title.innerHTML='<strong>'+esc(def.name)+' settings</strong><div class="small">Version '+esc(def.version)+' · '+esc(def.category)+'</div>';
- const close=document.createElement("button");close.type="button";close.textContent="Close";close.onclick=closeF3GZAddonSettings;head.append(title,close);wrap.append(head);
- const description=document.createElement("p");description.className="small";description.style.marginTop="12px";description.textContent=def.description||"No description provided.";wrap.append(description);
+ const close=document.createElement("button");close.type="button";close.textContent="Close";close.onclick=closeF3GZAddonSettings;head.append(title,close);dialog.append(head);
+ const description=document.createElement("p");description.className="small";description.style.margin="14px 0";description.textContent=def.description||"No description provided.";dialog.append(description);
  if(def.id==="spotlight"){
-  const field=document.createElement("div");field.className="field";field.innerHTML='<label for="f3gzSpotlightListing">Featured listing</label><select id="f3gzSpotlightListing"><option value="">No listing selected</option></select>';wrap.append(field);
+  const field=document.createElement("div");field.className="field";field.innerHTML='<label for="f3gzSpotlightListing">Featured listing</label><select id="f3gzSpotlightListing"><option value="">No listing selected</option></select>';dialog.append(field);
   const save=document.createElement("button");save.type="button";save.className="primary";save.id="f3gzSpotlightSave";save.textContent="Save Spotlight";save.onclick=()=>saveF3GZSpotlight(false);
   const clear=document.createElement("button");clear.type="button";clear.id="f3gzSpotlightClear";clear.textContent="Clear Spotlight";clear.style.marginLeft="7px";clear.onclick=()=>saveF3GZSpotlight(true);
-  const status=document.createElement("div");status.id="f3gzSpotlightStatus";status.className="small";status.setAttribute("role","status");status.style.marginTop="8px";
-  wrap.append(save,clear,status);
-  host.replaceChildren(wrap);loadF3GZSpotlightAdmin();
+  const status=document.createElement("div");status.id="f3gzSpotlightStatus";status.className="small";status.setAttribute("role","status");status.style.marginTop="10px";
+  dialog.append(save,clear,status);
+  host.replaceChildren(overlay);overlay.append(dialog);loadF3GZSpotlightAdmin();
  }else{
-  const note=document.createElement("p");note.className="small";note.textContent="There are no additional configuration options for this add-on yet. You can enable, disable, or uninstall it from the add-ons list.";wrap.append(note);host.replaceChildren(wrap);
+  const note=document.createElement("p");note.className="small";note.textContent="There are no additional configuration options for this add-on yet. You can enable, disable, or uninstall it from the add-ons list.";dialog.append(note);host.replaceChildren(overlay);overlay.append(dialog);
  }
- wrap.scrollIntoView({behavior:"smooth",block:"nearest"});
+ document.addEventListener("keydown",f3gzAddonSettingsEscape);
+ close.focus();
 }
 async function loadAddonManager(){
  if(!isAdmin)return;
