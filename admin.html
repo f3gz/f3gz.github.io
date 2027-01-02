@@ -1401,7 +1401,7 @@ async function saveF3GZSpotlight(clear=false){
  const id=clear?"":String(select?.value||"");if(!clear&&!id){status.textContent="Choose a listing first, or use Clear Spotlight.";return;}
  try{
   button.disabled=true;status.textContent="Saving Spotlight…";
-  const payload={installed:true,enabled:true,listingId:id,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid};
+  const addonState=await db.collection("siteSettings").doc("addons").get();const spotlightState=addonState.exists?(addonState.data()||{}).spotlight||{}:{};if(spotlightState.installed!==true)throw Error("Install F3GZ Spotlight before configuring it.");const payload={installed:true,enabled:spotlightState.enabled===true,listingId:id,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid};
   if(id){const snap=await db.collection("websites").doc(id).get();if(!snap.exists)throw Error("That listing no longer exists.");}
   await db.collection("siteSettings").doc("addons").set({spotlight:payload},{merge:true});
   status.textContent=id?"Spotlight saved. The homepage will update automatically.":"Spotlight cleared.";
@@ -1416,6 +1416,7 @@ function closeF3GZAddonSettings(){
 function f3gzAddonSettingsEscape(event){if(event.key==="Escape")closeF3GZAddonSettings();}
 function openF3GZAddonSettings(def,current){
  const host=$("f3gzAddonSettingsHost");if(!host)return;
+ if(!current||current.installed!==true){toast("Install this add-on before opening its settings.","error");return;}
  const overlay=document.createElement("div");
  overlay.setAttribute("role","presentation");
  overlay.style.cssText="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto";
@@ -1461,13 +1462,13 @@ async function loadAddonManager(){
    const status=!item.installed?"Uninstalled":item.enabled?"Enabled":"Disabled";
    const dependencyText=item.dependencies.length?"Requires: "+item.dependencies.join(", "):"No dependencies";
    const actions=item.installed
-    ?'<button type="button" data-addon-action="toggle" data-addon-id="'+esc(item.id)+'">'+(item.enabled?"Disable":"Enable")+'</button><button type="button" class="danger" data-addon-action="uninstall" data-addon-id="'+esc(item.id)+'">Uninstall</button>'
+    ?'<button type="button" data-addon-action="settings" data-addon-id="'+esc(item.id)+'">Settings</button><button type="button" data-addon-action="toggle" data-addon-id="'+esc(item.id)+'">'+(item.enabled?"Disable":"Enable")+'</button><button type="button" class="danger" data-addon-action="uninstall" data-addon-id="'+esc(item.id)+'">Uninstall</button>'
     :'<button type="button" class="primary" data-addon-action="install" data-addon-id="'+esc(item.id)+'">Install</button>';
    return '<article class="item" style="padding:13px 0"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div style="min-width:180px;flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong>'+esc(item.name)+'</strong><span class="badge">'+esc(item.category)+'</span><span class="badge">'+status+'</span></div><div class="small" style="margin-top:5px">Version '+esc(item.version)+' · '+esc(dependencyText)+'</div></div><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><button type="button" data-addon-action="settings" data-addon-id="'+esc(item.id)+'">Settings</button>'+actions+'</div></div></article>';
   }).join("")||'<p class="muted">No valid add-ons were found in the registry.</p>';
   host.querySelectorAll("[data-addon-action]").forEach(button=>button.addEventListener("click",async()=>{
    const id=button.dataset.addonId,action=button.dataset.addonAction,def=definitions.find(x=>x.id===id),current=records.find(x=>x.id===id);if(!def||!current||!isAdmin)return;
-   if(action==="settings"){openF3GZAddonSettings(def,current);return;}
+   if(action==="settings"){if(current.installed!==true){toast("Install this add-on before opening its settings.","error");return;}openF3GZAddonSettings(def,current);return;}
    if(action==="uninstall"&&!await f3gzConfirm("Uninstall "+def.name+"? Its optional feature will be disabled for everyone. Core F3GZ features will remain unchanged.",{title:"Uninstall add-on",danger:true,confirmText:"Uninstall"}))return;
    const next=action==="install"?{installed:true,enabled:true}:action==="uninstall"?{installed:false,enabled:false}:{installed:true,enabled:!current.enabled};
    button.disabled=true;button.textContent="Saving…";
