@@ -1,0 +1,9 @@
+{
+  "id": "spotlight",
+  "name": "F3GZ Spotlight",
+  "description": "Feature one existing website or Discord server on the main F3GZ Finder homepage.",
+  "version": "1.0.0",
+  "category": "Main site",
+  "entry": "index.html",
+  "dependencies": []
+}
