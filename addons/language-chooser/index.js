@@ -31,7 +31,7 @@
  async function translateOne(text,lang,id){
   const key=lang+"|"+text;if(cache[key])return cache[key];if(FALLBACK[lang]&&FALLBACK[lang][text])return FALLBACK[lang][text];
   const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="+encodeURIComponent(lang)+"&dt=t&q="+encodeURIComponent(text);
-  const response=await fetch(url);if(!response.ok)throw Error("Translation service returned "+response.status);
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),9000);let response;try{response=await fetch(url,{signal:controller.signal,mode:"cors",cache:"force-cache"})}finally{clearTimeout(timer)}if(!response.ok)throw Error("Translation service returned "+response.status);
   const data=await response.json();const result=(data[0]||[]).map(x=>x[0]||"").join("");
   if(id!==runId)return text;
   if(result){cache[key]=result;try{localStorage.setItem(CACHE,JSON.stringify(cache))}catch(_){}}
@@ -48,12 +48,21 @@
   const nodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){const n=walker.currentNode,t=n.nodeValue.trim();if(t&&!skip(n)){rememberNode(n);nodes.push({node:n,text:t})}}
   const attrs=[];document.querySelectorAll("input[placeholder],input[aria-label],button[aria-label],button[title],img[alt],[title]").forEach(el=>["placeholder","aria-label","title","alt"].forEach(a=>{const v=el.getAttribute(a);if(v&&v.trim()&&!el.closest("#f3gzLanguageWrap")){rememberAttr(el,a);attrs.push({el,attr:a,text:v.trim()})}}));
-  const unique=[...new Set([...nodes.map(x=>x.text),...attrs.map(x=>x.text)])],translated=new Map();
-  await pool(unique,4,async text=>{if(id!==runId)return;try{translated.set(text,await translateOne(text,active,id))}catch(e){if(FALLBACK[active]&&FALLBACK[active][text])translated.set(text,FALLBACK[active][text]);else translated.set(text,text);console.warn("F3GZ could not translate one text item",e)}});
-  if(id!==runId)return;
-  working=true;
-  nodes.forEach(x=>{if(x.node.isConnected){const value=translated.get(x.text);if(value)x.node.nodeValue=x.node.nodeValue.replace(x.text,value)}});
-  attrs.forEach(x=>{if(x.el.isConnected){const value=translated.get(x.text);if(value)x.el.setAttribute(x.attr,value)}});
+  const unique=[...new Set([...nodes.map(x=>x.text),...attrs.map(x=>x.text)])];
+  const applyText=(text,value)=>{
+   if(id!==runId||!value||value===text)return;
+   working=true;
+   nodes.filter(x=>x.text===text&&x.node.isConnected).forEach(x=>{x.node.nodeValue=x.node.nodeValue.replace(x.text,value)});
+   attrs.filter(x=>x.text===text&&x.el.isConnected).forEach(x=>x.el.setAttribute(x.attr,value));
+   working=false;
+  };
+  await pool(unique,8,async text=>{
+   if(id!==runId)return;
+   let value=text;
+   try{value=await translateOne(text,active,id)}
+   catch(e){value=(FALLBACK[active]&&FALLBACK[active][text])||text;console.warn("F3GZ translation request failed:",text,e)}
+   applyText(text,value);
+  });
   working=false;observe();
  }
  function scheduleScan(){if(!enabled||active==="en")return;clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>apply(active),350)}
