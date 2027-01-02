@@ -54,7 +54,7 @@
   const panel=document.createElement("div");panel.id="f3gzLanguagePanel";panel.className="f3gz-language-panel";panel.hidden=true;panel.innerHTML='<div class="f3gz-language-heading">Choose language</div><div class="f3gz-language-current" id="f3gzLanguageCurrent">English</div><div class="f3gz-language-options" role="radiogroup" aria-label="Languages"></div>';
   const options=panel.querySelector(".f3gz-language-options");
   LANGS.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="f3gz-language-option";b.dataset.f3gzLang=item.id;b.setAttribute("role","radio");b.textContent=item.native;b.onclick=()=>{apply(item.id);panel.hidden=true;toggle.setAttribute("aria-expanded","false")};options.append(b)});
-  wrap.append(toggle,panel);search.parentNode.insertBefore(wrap,search.nextSibling);
+  wrap.append(toggle,panel);const anchor=search.closest(".f3gz-search-wrap")||search;anchor.parentNode.insertBefore(wrap,anchor.nextSibling);
   toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",String(!panel.hidden))};
   document.addEventListener("click",e=>{if(!wrap.contains(e.target)){panel.hidden=true;toggle.setAttribute("aria-expanded","false")}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){panel.hidden=true;toggle.setAttribute("aria-expanded","false")}});
@@ -65,11 +65,15 @@
  function setInstalled(value){installed=!!value;const wrap=$("f3gzLanguageWrap");if(installed){build();if(wrap)wrap.hidden=false}else if(wrap)wrap.hidden=true;}
  window.F3GZLanguageChooserSetInstalled=setInstalled;
  function watch(){
-  if(typeof db==="undefined"||!db||!db.collection)return;
-  db.collection("siteSettings").doc("addons").onSnapshot(snap=>{
+  let attempts=0;
+  const connect=()=>{
+   if(typeof db==="undefined"||!db||!db.collection){if(++attempts<80)setTimeout(connect,250);return;}
+   db.collection("siteSettings").doc("addons").onSnapshot(snap=>{
    const data=snap.exists?(snap.data()||{}):{},state=data["language-chooser"]||{};
    setInstalled(state.installed===true&&state.enabled!==false);
-  },err=>{console.warn("F3GZ Language Chooser state unavailable",err);setInstalled(false)});
+   },err=>{console.warn("F3GZ Language Chooser state unavailable",err);setInstalled(false)});
+  };
+  connect();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch,{once:true});else watch();
 })();
