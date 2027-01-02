@@ -50,26 +50,26 @@ form{display:flex;flex-direction:column;align-items:center}
 .login-brand{top:25px;left:32px;font-size:29px}
 .login-brand span{color:var(--login-accent)}
 .login-content{width:min(100%,420px);position:relative;z-index:1}
-.login-visual{width:min(100%,700px);height:340px;position:relative;margin:0 auto 14px;perspective:1000px;pointer-events:none}
-.login-visual:after{content:"";position:absolute;inset:62% 0 -4%;z-index:4;background:linear-gradient(transparent,#000 93%)}
-.login-preview{position:absolute;width:43%;height:245px;top:32px;overflow:hidden;border:2px solid color-mix(in srgb,var(--login-accent) 70%,#222);border-radius:22px;background:#101010;box-shadow:0 20px 45px #000b;animation:loginFloat 5s ease-in-out infinite;transform:var(--pose)}
-.preview-left{left:8%;--pose:rotate(-12deg) translateY(18px);z-index:1}
-.preview-center{left:29%;--pose:rotate(-3deg) translateY(0);z-index:2;animation-delay:-1.4s}
-.preview-right{left:49%;--pose:rotate(7deg) translateY(32px);z-index:3;animation-delay:-2.8s}
-@keyframes loginFloat{0%,100%{transform:var(--pose) translateY(0)}50%{transform:var(--pose) translateY(-9px)}}
-.preview-cover{height:145px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.login-visual{width:min(100%,700px);height:300px;position:relative;margin:60px auto 0;flex-shrink:0;opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}.login-visual.listings-visible{opacity:1;transform:translateY(0)}
+
+
+
+
+
+50%{transform:var(--pose) translateY(-9px)}}
+
 .preview-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent,#0009)}
 .cover-left{background:repeating-linear-gradient(135deg,#161616 0 12px,#222 13px 14px)}
 .cover-center{background:radial-gradient(circle at 70% 20%,color-mix(in srgb,var(--login-accent) 55%,#141414),#101010 70%)}
 .cover-right{background:linear-gradient(135deg,#0a0a0a,color-mix(in srgb,var(--login-accent) 45%,#080808),#050505)}
 .preview-cover>span{z-index:1;font-size:clamp(20px,4vw,39px);line-height:.95;font-weight:900;letter-spacing:-.06em;color:#fff;text-shadow:0 3px 12px #000}
 .preview-cover small{font-size:.4em;letter-spacing:.3em}
-.preview-body{display:flex;align-items:center;gap:8px;padding:12px;color:white;font-size:10px;white-space:nowrap}
+
 .preview-body>div{min-width:0;flex:1;overflow:hidden}
 .preview-body b,.preview-body small{display:block;overflow:hidden;text-overflow:ellipsis}
 .preview-body small{color:#aaa;margin-top:3px;font-size:8px}
-.preview-avatar{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--login-accent);color:#fff;font-weight:800;flex:none}
-.preview-tag{font-size:7px;padding:3px 5px;border:1px solid #ffffff35;border-radius:8px}
+
+
 .login-prompt{font-size:30px;font-weight:750;letter-spacing:-.035em;margin:0 0 6px}
 .login-subtitle{font-size:14px;margin:0 0 22px;color:#aaa}
 .login-input{width:min(320px,100%);min-height:50px;border-radius:10px;background:#111;border-color:#333}
@@ -166,7 +166,7 @@ html::-webkit-scrollbar{width:6px}html::-webkit-scrollbar-track{background:#1010
       <button id="backToGuest" class="text-button" type="button">Back to guest access</button>
     </div>
   </section>
-    <div class="login-visual" aria-hidden="true"><div class="login-preview preview-left"><div class="preview-body"><span class="preview-avatar">F</span><div><b>F3GZ Community</b><small>Discover your next server</small></div></div><div class="preview-badges"></div></div><div class="login-preview preview-center"><div class="preview-body"><span class="preview-avatar">D</span><div><b>Discord Servers</b><small>Find communities you'll love</small></div></div><div class="preview-badges"></div></div><div class="login-preview preview-right"><div class="preview-body"><span class="preview-avatar">W</span><div><b>Websites &amp; Projects</b><small>Explore something new</small></div></div><div class="preview-badges"></div></div></div>
+    <div class="login-visual" id="loginAddonMount" aria-label="Featured community cards"></div>
   <section class="login-faq" aria-labelledby="loginFaqTitle"><h2 id="loginFaqTitle">Frequently Asked Questions</h2><details><summary>What is F3GZ Finder?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>F3GZ Finder is a community directory for discovering Discord servers, websites and useful resources.</p></details><details><summary>Is F3GZ Finder free?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes! You can browse the directory and discover listings for free.</p></details><details><summary>What can I do with F3GZ Finder?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Explore Discord servers, websites and useful tools, check out listing details, or submit a community for consideration.</p></details><details><summary>How do I submit a listing?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Open the Submit section after entering the site and provide your listing information.</p></details><details><summary>Are listings verified?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Some listings have a Verified badge. Always use your own judgment before opening external links or sharing personal information.</p></details><details><summary>How do I report a problem?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Open the Report section after entering the site to report broken links, suspicious websites or incorrect information.</p></details></section>
   <button id="showAdminLogin" class="staff-link" type="button">Administrator login</button>
 </main>
@@ -177,32 +177,32 @@ const firebaseConfig={apiKey:"AIzaSyAVpDXQ1yzSWznfcderJr0etKV8y6Jyofw",authDomai
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
 
-// The optional card showcase is loaded from its independent add-on folder.
+// Login only mounts the optional add-on. All card markup, styles, animation and data rendering live in its folder.
 (async()=>{
- const visual=document.querySelector(".login-visual");
- if(!visual)return;
+ const mount=document.getElementById("loginAddonMount");
+ if(!mount)return;
  try{
-  const response=await fetch("/addons/registry.json",{cache:"no-store"});
-  if(!response.ok)throw Error("Add-on registry unavailable");
-  const registry=await response.json();
-  const entry=(registry.addons||[]).find(x=>x.id==="card-display-login");
-  if(!entry||entry.enabledByDefault===false)return;
+  const registryResponse=await fetch("/addons/registry.json",{cache:"no-store"});
+  if(!registryResponse.ok)throw Error("Add-on registry unavailable");
+  const registry=await registryResponse.json();
+  const entry=(registry.addons||[]).find(item=>item.id==="card-display-login");
+  if(!entry)return;
   const manifestResponse=await fetch("/"+entry.manifest,{cache:"no-store"});
   if(!manifestResponse.ok)throw Error("Add-on manifest unavailable");
   const manifest=await manifestResponse.json();
   if(manifest.id!=="card-display-login"||manifest.entry!=="index.html")throw Error("Invalid add-on manifest");
   const setting=await db.collection("siteSettings").doc("addons").get();
   const state=setting.exists?(setting.data()||{}).cardDisplayLogin:null;
-  if(state&&(state.installed===false||state.enabled===false)){visual.hidden=true;return;}
+  if(state&&(state.installed===false||state.enabled===false)){mount.hidden=true;return;}
   const frame=document.createElement("iframe");
-  frame.title="F3GZ Finder community previews";
-  frame.loading="lazy";
-  frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.title="F3GZ Finder featured community cards";
+  frame.loading="eager";
   frame.setAttribute("sandbox","allow-scripts allow-same-origin");
-  frame.src="/addons/card-display-login/index.html";
+  frame.src="/addons/card-display-login/"+manifest.entry;
   frame.style.cssText="display:block;width:100%;height:100%;border:0;background:transparent;overflow:hidden";
-  visual.replaceChildren(frame);
- }catch(error){console.warn("Card display add-on could not start; preserving login page.",error);}
+  mount.replaceChildren(frame);
+  mount.classList.add("listings-visible");
+ }catch(error){console.warn("Card display add-on could not start.",error);mount.hidden=true;}
 })();
 
 const params=new URLSearchParams(location.search);
