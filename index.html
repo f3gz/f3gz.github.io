@@ -1314,6 +1314,21 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
   #home > .directory-switch > .host-external-btn { padding:8px 3px; min-height:72px; }
 }
 </style>
+<style id="f3gz-spotlight-css">
+.f3gz-spotlight{margin:0 0 24px;padding:16px;border:1px solid #303030;border-radius:15px;background:#101010;color:#fff}
+.f3gz-spotlight[hidden]{display:none!important}
+.f3gz-spotlight-label{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:#bdbdbd;font-size:11px;font-weight:800;letter-spacing:.13em}
+.f3gz-spotlight-mark{display:grid;place-items:center;width:22px;height:22px;border:1px solid #444;border-radius:7px;color:#fff;font-size:14px}
+.f3gz-spotlight-card{display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:17px;align-items:center}
+.f3gz-spotlight-image{min-height:150px;align-self:stretch;border:1px solid #333;border-radius:10px;background:#1a1a1a center/cover no-repeat}
+.f3gz-spotlight-copy{min-width:0}.f3gz-spotlight-type{color:#888;font-size:10px;font-weight:750;letter-spacing:.1em}
+.f3gz-spotlight-copy h3{margin:7px 0;color:#f5f5f5;font-size:clamp(18px,3vw,24px);overflow-wrap:anywhere}
+.f3gz-spotlight-copy p{margin:0;color:#aaa;font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.f3gz-spotlight-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.f3gz-spotlight-actions button{min-height:36px;padding:8px 12px;border:1px solid #3a3a3a;border-radius:8px;background:#1b1b1b;color:#eee;font-size:12px;font-weight:700}
+.f3gz-spotlight-actions button:hover{background:#292929;border-color:#666}
+@media(max-width:560px){.f3gz-spotlight{padding:12px}.f3gz-spotlight-card{grid-template-columns:1fr;gap:12px}.f3gz-spotlight-image{min-height:135px;max-height:175px}.f3gz-spotlight-copy p{-webkit-line-clamp:3}}
+</style>
 </head>
 <body class="auth-locked">
 
@@ -1404,7 +1419,7 @@ html.maintenance-blocked,body.maintenance-blocked{overflow:hidden!important}
 <section id="home" class="section active">
 <div class="directory-switch" role="group" aria-label="Directory type">
 <button type="button" id="showDiscordDirectory" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 13 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-5.3-12.6Z"/><circle cx="8.8" cy="12.8" r="1"/><circle cx="15.2" cy="12.8" r="1"/></svg>Discord Servers</button>
-<button type="button" id="showWebsiteDirectory"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Websites</button><button type="button" id="showJailbreakDirectory" data-tab="jailbreaks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.2 7.4 8 9 4.8-1.6 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>Jailbreaks &amp; Settings</button></div><h2 id="directoryHeading">Discord Servers</h2><div id="sites" class="grid"><div class="empty">Loading...</div></div>
+<button type="button" id="showWebsiteDirectory"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Websites</button><button type="button" id="showJailbreakDirectory" data-tab="jailbreaks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.2 7.4 8 9 4.8-1.6 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>Jailbreaks &amp; Settings</button></div><section id="f3gzSpotlight" class="f3gz-spotlight" hidden aria-label="F3GZ Spotlight"><div class="f3gz-spotlight-label"><span class="f3gz-spotlight-mark">✦</span> F3GZ SPOTLIGHT</div><div class="f3gz-spotlight-card"><div class="f3gz-spotlight-image" id="f3gzSpotlightImage"></div><div class="f3gz-spotlight-copy"><div class="f3gz-spotlight-type" id="f3gzSpotlightType">FEATURED LISTING</div><h3 id="f3gzSpotlightName"></h3><p id="f3gzSpotlightDescription"></p><div class="f3gz-spotlight-actions"><button type="button" id="f3gzSpotlightOpen">Open listing ↗</button><button type="button" id="f3gzSpotlightDetails">View details</button></div></div></div></section><h2 id="directoryHeading">Discord Servers</h2><div id="sites" class="grid"><div class="empty">Loading...</div></div>
 <div id="directoryPagination" class="f3gz-pagination" aria-label="Directory pages"></div>
 </section>
 <section id="jailbreaks" class="section">
@@ -1614,7 +1629,27 @@ function siteShareUrl(site){return "https://f3gz.github.io/cards/"+siteShareSlug
 async function copyShareText(value){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return}const box=document.createElement("textarea");box.value=value;box.style.position="fixed";box.style.opacity="0";document.body.appendChild(box);box.select();const ok=document.execCommand("copy");box.remove();if(!ok)throw Error("Clipboard unavailable")}
 window.copySiteLink=async id=>{const site=websites.find(x=>x.id===id);if(!site)return toast("This listing is no longer available.");try{await copyShareText(siteShareUrl(site));toast("F3GZ share link copied!")}catch(e){toast("Could not copy the share link. Please try again.","error")}};
 window.shareSiteCard=async id=>{const site=websites.find(x=>x.id===id);if(!site)return toast("This listing is no longer available.");const url=siteShareUrl(site),payload={title:(site.name||"Community")+" | F3GZ Finder",text:String(site.description||"Discover this community on F3GZ Finder."),url};try{if(navigator.share&&(!navigator.canShare||navigator.canShare(payload))){await navigator.share(payload)}else{await copyShareText(url);toast("F3GZ share link copied! Share it anywhere.")}}catch(e){if(e.name!=="AbortError")toast("Could not share this card. Try copying its link.","error")}};
-function renderSites(){let list=websites.filter(s=>(String(s.type||"discord").toLowerCase()===directoryType));
+let f3gzSpotlightSettings=null;
+function renderF3GZSpotlight(){
+ const host=$("f3gzSpotlight");if(!host)return;
+ const settings=f3gzSpotlightSettings||{},enabled=settings.installed!==false&&settings.enabled!==false;
+ const siteId=String(settings.listingId||"");const site=websites.find(item=>item.id===siteId);
+ if(!enabled||!site){host.hidden=true;return;}
+ host.hidden=false;
+ $("f3gzSpotlightName").textContent=site.name||"Featured listing";
+ $("f3gzSpotlightDescription").textContent=site.description||"Discover this listing on F3GZ Finder.";
+ $("f3gzSpotlightType").textContent=String(site.type||"discord").toLowerCase()==="website"?"FEATURED WEBSITE":"FEATURED DISCORD SERVER";
+ const image=$("f3gzSpotlightImage");image.style.backgroundImage=site.image?"url("+JSON.stringify(site.image)+")":"";
+ image.style.backgroundColor=site.image?"#111":"#1b1b1b";
+ $("f3gzSpotlightOpen").onclick=()=>openSite(site.id);
+ $("f3gzSpotlightDetails").onclick=()=>showSiteDetails(site.id);
+}
+db.collection("siteSettings").doc("addons").onSnapshot(snap=>{
+ const data=snap.exists?(snap.data()||{}):{},state=data.spotlight||{};
+ f3gzSpotlightSettings=state;renderF3GZSpotlight();
+},error=>{console.warn("F3GZ Spotlight settings unavailable",error);const host=$("f3gzSpotlight");if(host)host.hidden=true;});
+
+function renderSites(){renderF3GZSpotlight();let list=websites.filter(s=>(String(s.type||"discord").toLowerCase()===directoryType));
 /* F3GZ — manual listing order is authoritative for the default directory and Featured filter. Unordered listings follow ordered ones, newest first. */
 function compareListingOrder(a,b){const aOrder=typeof a.sortOrder==="number"&&Number.isFinite(a.sortOrder)?a.sortOrder:999999,bOrder=typeof b.sortOrder==="number"&&Number.isFinite(b.sortOrder)?b.sortOrder:999999;return aOrder-bOrder||siteTime(b)-siteTime(a)||String(a.id).localeCompare(String(b.id));}
 if(mode==="all")list.sort(compareListingOrder);
