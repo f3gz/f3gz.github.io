@@ -30,12 +30,12 @@
  }
  async function pool(items,limit,fn){let next=0;await Promise.all(Array.from({length:limit},async()=>{while(next<items.length){const i=next++;await fn(items[i])}}))}
  async function apply(lang){
-  active=LANGS.some(x=>x.id===lang)?lang:"en";const id=++runId;restore();
+  active=LANGS.some(x=>x.id===lang)?lang:"en";const id=++runId;if(observer)observer.disconnect();restore();
   document.documentElement.lang=active;document.documentElement.dir=active==="ar"?"rtl":"ltr";
   const current=$("f3gzLanguageCurrent");if(current)current.textContent=LANGS.find(x=>x.id===active).native;
   LANGS.forEach(x=>{const b=document.querySelector('[data-f3gz-lang="'+x.id+'"]');if(b)b.setAttribute("aria-checked",String(x.id===active))});
   localStorage.setItem(KEY,active);
-  if(active==="en"){scheduleScan();return}
+  if(active==="en"){observe();return}
   const nodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){const n=walker.currentNode,t=n.nodeValue.trim();if(t&&!skip(n)){rememberNode(n);nodes.push({node:n,text:t})}}
   const attrs=[];document.querySelectorAll("input[placeholder],input[aria-label],button[aria-label],button[title],img[alt],[title]").forEach(el=>["placeholder","aria-label","title","alt"].forEach(a=>{const v=el.getAttribute(a);if(v&&v.trim()&&!el.closest("#f3gzLanguageWrap")){rememberAttr(el,a);attrs.push({el,attr:a,text:v.trim()})}}));
@@ -46,7 +46,7 @@
   working=true;
   nodes.forEach(x=>{if(x.node.isConnected){const value=translated.get(x.text);if(value)x.node.nodeValue=x.node.nodeValue.replace(x.text,value)}});
   attrs.forEach(x=>{if(x.el.isConnected){const value=translated.get(x.text);if(value)x.el.setAttribute(x.attr,value)}});
-  working=false;
+  working=false;observe();
  }
  function scheduleScan(){if(!enabled||active==="en")return;clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>apply(active),350)}
  function observe(){if(observer)observer.disconnect();observer=new MutationObserver(records=>{if(working||!enabled||active==="en")return;if(records.some(r=>r.type==="childList"||r.type==="characterData"||r.type==="attributes"))scheduleScan()});observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]})}
